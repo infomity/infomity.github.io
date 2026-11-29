@@ -59,6 +59,7 @@
         <a href="#screenshots" class="nav-link">Screenshots</a>
         <a href="#coming-soon" class="nav-link">Coming Soon</a>
         <a href="#setup" class="nav-link">Setup</a>
+        <a href="#multi-account" class="nav-link">Accounts</a>
         <a href="./privacy/" class="nav-link" style="color: #34d399; font-weight: 600;">Privacy Policy</a>
       </nav>
 
@@ -479,6 +480,55 @@
         Want it away from home? Install Tailscale on both devices and run <code>remogent pair</code> again.
       </p>
     </div>
+
+    <!-- Multi-Account & Profiles -->
+    <section id="multi-account" style="margin-top: 6rem;">
+      <div style="text-align: center; max-width: 720px; margin: 0 auto 3rem auto;">
+        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Account Sync &amp; Multi-Account Profiles</h2>
+        <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.65;">
+          Switch logins on your PC without restarting the companion, or register isolated per-engine profiles and choose which account runs each chat.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+
+        <div class="card" style="padding: 1.75rem;">
+          <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-color); font-family: var(--font-mono); margin-bottom: 0.75rem;">01</div>
+          <h4 style="margin: 0 0 0.6rem 0; font-size: 1.15rem; color: var(--text-color);">Automatic Account Sync</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0; line-height: 1.65;">
+            When you change accounts on the PC for Claude Code, Codex, Gemini CLI or Antigravity, the companion detects the credential change automatically: idle chats hibernate so the next prompt uses the new login while running turns finish uninterrupted. Open <strong>Settings &rarr; Host diagnostics &rarr; Engine accounts</strong> on your phone to inspect active logins, tap <strong>Reload engines</strong>, or <strong>Restart host</strong>.
+          </p>
+        </div>
+
+        <div class="card" style="padding: 1.75rem;">
+          <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-color); font-family: var(--font-mono); margin-bottom: 0.75rem;">02</div>
+          <h4 style="margin: 0 0 0.6rem 0; font-size: 1.15rem; color: var(--text-color);">Enable Multi-Account Profiles</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0; line-height: 1.65;">
+            On Android, open <strong>Settings &rarr; Agent &amp; chat &rarr; Sessions &amp; timeouts</strong> and turn on <strong>Multi-account profiles</strong> (off by default). Once enabled, <strong>New chat</strong> adds an account selector right beside the engine chip so each chat can target a specific profile, and tapping any engine under <strong>Host diagnostics &rarr; Engine accounts</strong> switches its active default from your phone.
+          </p>
+        </div>
+
+        <div class="card" style="padding: 1.75rem;">
+          <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-color); font-family: var(--font-mono); margin-bottom: 0.75rem;">03</div>
+          <h4 style="margin: 0 0 0.6rem 0; font-size: 1.15rem; color: var(--text-color);">Register PC Profiles</h4>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0 0 0.75rem 0; line-height: 1.6;">
+            Create isolated directories for Claude, Codex &amp; Gemini (concurrent), or snapshot / ADC profiles for Antigravity (<code>agy</code>):
+          </p>
+          <code style="display: block; font-size: 0.76rem; padding: 0.65rem 0.75rem; border-radius: 8px; background: rgba(0, 0, 0, 0.3); overflow-x: auto; white-space: pre; line-height: 1.55;">remogent account add claude work --label "Work"
+remogent account add codex personal
+remogent account add gemini team
+remogent account add agy work --snapshot
+remogent account add agy gcp --adc /path/creds.json</code>
+        </div>
+
+      </div>
+
+      <div class="card" style="margin-top: 1.25rem; padding: 1.25rem 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; font-size: 0.88rem; color: var(--text-secondary);">
+        <div><strong style="color: var(--text-color);">Concurrent isolation:</strong> Claude Code (<code>CLAUDE_CONFIG_DIR</code>), Codex (<code>CODEX_HOME</code>), Gemini CLI (<code>GEMINI_CLI_HOME</code>), and <code>agy --adc</code> run different accounts side by side in separate chats.</div>
+        <div><strong style="color: var(--text-color);">Sequential swap (<code>agy --snapshot</code>):</strong> Consumer Google OAuth shares one OS keyring slot; switching swaps credentials cleanly and hibernates idle <code>agy</code> chats.</div>
+        <div><strong style="color: var(--text-color);">Manage on PC:</strong> Run <code>remogent account list</code>, <code>remogent account use &lt;engine&gt; &lt;name&gt;</code>, or <code>remogent account remove &lt;engine&gt; &lt;name&gt;</code> anytime.</div>
+      </div>
+    </section>
 
     <!-- Privacy Card -->
     <div style="margin-top: 5rem;">
