@@ -271,6 +271,45 @@
       </div>
     </div>
 
+    <!-- App Screenshots Showcase -->
+    <section id="screenshots" style="margin: 5rem 0;">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 2.25rem auto;">
+        <h2 style="font-size: 2.2rem; margin-bottom: 0.65rem;">See Bangla Keyboard in Action</h2>
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin: 0;">
+          Click or swipe any screen to inspect it full-size.
+        </p>
+      </div>
+
+      <div class="screenshot-showcase-shell">
+        <div class="screenshot-track" id="screenshotTrack" role="region" aria-label="Bangla Keyboard Play Store screenshots">
+          <button type="button" class="screenshot-card" data-title="Bangla Phonetic Typing" data-caption="Lowercase phonetic typing with on-device word-frequency suggestions">
+            <div class="screenshot-bezel"><img src="./screenshots/00-phonetic-typing.png" alt="Bangla Phonetic Typing — Lowercase phonetic typing with on-device word-frequency suggestions" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="One-Tap English Switch" data-caption="Swipe the spacebar to toggle between Bangla and English QWERTY">
+            <div class="screenshot-bezel"><img src="./screenshots/01-english-switch.png" alt="One-Tap English Switch — Swipe the spacebar to toggle between Bangla and English QWERTY" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Dark Theme" data-caption="System-aware dark theme with AMOLED black and accent colors">
+            <div class="screenshot-bezel"><img src="./screenshots/02-dark-theme.png" alt="Dark Theme — System-aware dark theme with AMOLED black and accent colors" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Number Row &amp; Bangla Digits" data-caption="Optional top number row with Bangla digit support">
+            <div class="screenshot-bezel"><img src="./screenshots/03-numbers-digits.png" alt="Number Row &amp; Bangla Digits — Optional top number row with Bangla digit support" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Emoji Panel" data-caption="Categorized monochrome emoji picker">
+            <div class="screenshot-bezel"><img src="./screenshots/04-emoji-panel.png" alt="Emoji Panel — Categorized monochrome emoji picker" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Free-Hand Typing Practice" data-caption="Live accuracy and WPM stats while practicing">
+            <div class="screenshot-bezel"><img src="./screenshots/05-typing-practice.png" alt="Free-Hand Typing Practice — Live accuracy and WPM stats while practicing" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Setup &amp; Privacy" data-caption="Setup screen with key sound, haptics, themes and private learning">
+            <div class="screenshot-bezel"><img src="./screenshots/06-setup-privacy.png" alt="Setup &amp; Privacy — Setup screen with key sound, haptics, themes and private learning" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="More Features" data-caption="Physical keyboard, currency alternates, emoji panel and zero network permission">
+            <div class="screenshot-bezel"><img src="./screenshots/07-more-features.png" alt="More Features — Physical keyboard, currency alternates, emoji panel and zero network permission" loading="lazy"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Engineering Telemetry Metrics Strip -->
     <div class="metrics-strip">
       <div class="metric-card">
@@ -549,6 +588,20 @@
       </div>
     </div>
   </footer>
+
+  <!-- Screenshot Lightbox -->
+  <div id="screenshotLightbox" class="screenshot-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="screenshot-lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <div class="screenshot-lightbox-stage">
+      <button type="button" class="screenshot-lightbox-step" id="lightboxPrev" aria-label="Previous screenshot">&#8592;</button>
+      <img id="lightboxImg" class="screenshot-lightbox-img" src="" alt="">
+      <button type="button" class="screenshot-lightbox-step" id="lightboxNext" aria-label="Next screenshot">&#8594;</button>
+    </div>
+    <div class="screenshot-lightbox-meta">
+      <div id="lightboxTitle" style="font-weight: 700; font-size: 1.05rem; color: #f8fafc;"></div>
+      <div id="lightboxCaption" style="font-size: 0.88rem; color: #94a3b8; margin-top: 0.25rem;"></div>
+    </div>
+  </div>
 
   <!-- Sleek Notification Toast -->
   <div id="toastNotification" style="position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: #0f1422; color: #f8fafc; border: 1px solid var(--accent-color); padding: 1rem 1.5rem; border-radius: 12px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(16, 185, 129, 0.3); z-index: 1000; max-width: 90vw; width: 440px; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; opacity: 0; pointer-events: none;">
@@ -1126,6 +1179,60 @@
         toast.style.pointerEvents = 'none';
       }, 4000);
     }
+
+    // Screenshot lightbox
+    (function() {
+      const cards = Array.from(document.querySelectorAll('#screenshotTrack .screenshot-card'));
+      const box = document.getElementById('screenshotLightbox');
+      const img = document.getElementById('lightboxImg');
+      const titleEl = document.getElementById('lightboxTitle');
+      const capEl = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      if (!cards.length || !box || !img) return;
+
+      let active = 0;
+      let touchStartX = null;
+
+      function showAt(idx) {
+        active = (idx + cards.length) % cards.length;
+        const card = cards[active];
+        const cardImg = card.querySelector('img');
+        img.src = cardImg ? cardImg.src : '';
+        img.alt = cardImg ? cardImg.alt : '';
+        titleEl.textContent = card.dataset.title || '';
+        capEl.textContent = card.dataset.caption || '';
+        box.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBox() {
+        box.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach((card, i) => card.addEventListener('click', () => showAt(i)));
+      if (closeBtn) closeBtn.addEventListener('click', closeBox);
+      if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showAt(active - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showAt(active + 1); });
+      box.addEventListener('click', (e) => { if (e.target === box) closeBox(); });
+
+      box.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 45) showAt(active + (dx < 0 ? 1 : -1));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!box.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeBox();
+        else if (e.key === 'ArrowLeft') showAt(active - 1);
+        else if (e.key === 'ArrowRight') showAt(active + 1);
+      });
+    })();
   </script>
 
 </body>
