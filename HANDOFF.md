@@ -17,7 +17,7 @@
 - **Deployment State**: Live on GitHub Pages (`origin/main` commit `eaff896`, `status: "built"`).
 
 ## In-Flight / Active Tasks
-- None.
+- **Bangla Keyboard screenshots showcase**: Added `<section id="screenshots">` with 8 formatted Play Store cards (00–07) and click-to-expand lightbox to `bangla-keyboard/index.html`, mirroring Remogent's showcase pattern. Assets copied from `Bengal_Keyboard/docs/screenshots/formatted-20261129/playstore/` into `bangla-keyboard/screenshots/`. Committed as `0d4bc87`.
 
 ## Important Decisions & Constraints
 - **Alignment & Visual Harmony**: All pages (`index.html`, `bangla-keyboard/index.html`, `remogent/index.html`) follow 1:1 centered hero layouts (`max-width: 860px; margin: 2rem auto; text-align: center;`), centered status pills, centered CTAs, centered section headers (`max-width: 680px; margin: 0 auto 3rem auto;`), and centered card headers/icons-above-titles and descriptions (`.feature-card-header`, `.feature-card-icon`, `.feature-card-desc`, `.app-header-block`, `.metric-card`, setup & FAQ cards).
