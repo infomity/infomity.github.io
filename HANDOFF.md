@@ -10,7 +10,7 @@
   - Play Store URL: `https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard`
   - Showcase: `https://infomity.github.io/bangla-keyboard/`
   - Privacy Policy: `https://infomity.github.io/bangla-keyboard/privacy/`
-- **Remogent**: Live on Google Play (`io.github.infomity.remogent`, v0.1.70 Production; v0.1.95 in Play Store Production review / Internal Testing, Companion `0.2.29`).
+- **Remogent**: Live on Google Play (`io.github.infomity.remogent`, v0.2.1 Production; Companion `0.2.36` on npm `@latest`).
   - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.remogent`
   - Showcase: `https://infomity.github.io/remogent/`
   - Privacy Policy: `https://infomity.github.io/remogent/privacy/`
@@ -40,6 +40,4 @@
 - Verified live GitHub Pages deployment (`commit eaff896`, `status: "built"`) and `HTTP 200` responses for `/`, `/remogent/`, `/bangla-keyboard/`, and `/assets/css/style.css`.
 
 ## Next Actions / Open Items
-1. **Post-Approval Privacy Policy & Showcase Update (Remogent)**:
-   - Once Google Play approves the pending Remogent version (`v0.1.91+`), review `remogent/privacy/index.html` and `remogent/privacy/privacy.txt` for any updates required by the new features (e.g., Antigravity CLI `agy`, local `/proxy/:port/*` web preview, workspace file browser, notification biometric overlay, 8 MB session cap) and proceed accordingly.
-   - Update `remogent/index.html` to promote the `#coming-soon` items to live features once approved on Production.
+- None pending.
