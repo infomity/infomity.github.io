@@ -10,7 +10,7 @@
   - Play Store URL: `https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard`
   - Showcase: `https://infomity.github.io/bangla-keyboard/`
   - Privacy Policy: `https://infomity.github.io/bangla-keyboard/privacy/`
-- **Remogent**: Live on Google Play (`io.github.infomity.remogent`, v0.2.1 Production; v0.2.17 in Play Store Production review; Companion `0.2.36` on npm `@latest`).
+- **Remogent**: Live on Google Play (`io.github.infomity.remogent`, v0.2.1 Production; v0.2.17 in Play Store Production review; Companion `0.2.42` on npm `@latest` and `@beta`).
   - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.remogent`
   - Showcase: `https://infomity.github.io/remogent/`
   - Privacy Policy: `https://infomity.github.io/remogent/privacy/`
