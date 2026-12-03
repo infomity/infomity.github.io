@@ -10,7 +10,7 @@
   - Play Store URL: `https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard`
   - Showcase: `https://infomity.github.io/bangla-keyboard/`
   - Privacy Policy: `https://infomity.github.io/bangla-keyboard/privacy/`
-- **Remogent**: Live on Google Play (`io.github.infomity.remogent`, v0.2.1 Production; Companion `0.2.36` on npm `@latest`).
+- **Remogent**: Live on Google Play (`io.github.infomity.remogent`, v0.2.1 Production; v0.2.17 in Play Store Production review; Companion `0.2.36` on npm `@latest`).
   - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.remogent`
   - Showcase: `https://infomity.github.io/remogent/`
   - Privacy Policy: `https://infomity.github.io/remogent/privacy/`
@@ -40,4 +40,4 @@
 - Verified live GitHub Pages deployment (`commit eaff896`, `status: "built"`) and `HTTP 200` responses for `/`, `/remogent/`, `/bangla-keyboard/`, and `/assets/css/style.css`.
 
 ## Next Actions / Open Items
-- None pending.
+1. Once `v0.2.17` passes Google Play Production review, update `remogent/index.html` status pill to `v0.2.17 LIVE` and update live capability details if needed.
