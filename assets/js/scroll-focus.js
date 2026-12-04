@@ -60,7 +60,13 @@
     return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
   }
 
-  function setFocusState(el, inView, rect, rootTop, delayMs) {
+  function setFocusState(el, inView, rect, topBound, delayMs) {
+    var nextPos = inView ? 'in' : (rect.top < topBound ? 'above' : 'below');
+    var currentPos = el.getAttribute('data-scroll-focus');
+    var currentInView = el.classList.contains('is-in-view');
+
+    if (inView === currentInView && nextPos === currentPos) return;
+
     if (inView) {
       el.style.setProperty('--scroll-delay', delayMs + 'ms');
       el.classList.add('is-in-view');
@@ -68,7 +74,7 @@
     } else {
       el.style.setProperty('--scroll-delay', '0ms');
       el.classList.remove('is-in-view');
-      el.setAttribute('data-scroll-focus', rect.top < rootTop ? 'above' : 'below');
+      el.setAttribute('data-scroll-focus', nextPos);
     }
   }
 
@@ -76,82 +82,51 @@
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var atTop = isAtTop();
     var atBottom = isAtBottom();
-    var topBound = atTop ? 0 : vh * 0.05;
-    var bottomBound = atBottom ? vh : vh * 0.94;
     var enteringIndex = 0;
 
     targets.forEach(function (el) {
       var rect = el.getBoundingClientRect();
       if (rect.width === 0 && rect.height === 0) {
-        el.style.setProperty('--scroll-delay', '0ms');
-        el.classList.remove('is-in-view');
-        el.setAttribute('data-scroll-focus', 'below');
+        setFocusState(el, false, { top: vh }, 0, 0);
         return;
       }
 
-      var overlap = Math.min(rect.bottom, bottomBound) - Math.max(rect.top, topBound);
-      var minOverlap = (atTop || atBottom) ? 1 : Math.min(rect.height * 0.02, 8);
-      var inView = overlap >= minOverlap;
       var wasInView = el.classList.contains('is-in-view');
+      var topBound = atTop ? 0 : (wasInView ? vh * 0.04 : vh * 0.05);
+      var bottomBound = atBottom ? vh : (wasInView ? vh * 0.92 : vh * 0.88);
+      var overlap = Math.min(rect.bottom, bottomBound) - Math.max(rect.top, topBound);
+
+      var inView;
+      if (atBottom && rect.top < vh - 12 && rect.bottom > topBound) {
+        inView = true;
+      } else if (wasInView) {
+        inView = overlap >= Math.min(rect.height * 0.16, 48);
+      } else {
+        // Require the block to be substantially inside the visible viewport before focusing.
+        var enterThreshold = Math.min(rect.height * 0.5, vh * 0.34);
+        inView = overlap >= enterThreshold && rect.top <= vh * 0.82;
+      }
+
       var delay = (inView && !wasInView) ? Math.min(enteringIndex++ * 55, 165) : 0;
       setFocusState(el, inView, rect, topBound, delay);
     });
   }
 
-  var observer = new IntersectionObserver(function (entries) {
-    var atTop = isAtTop();
-    var atBottom = isAtBottom();
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var enteringIndex = 0;
-
-    entries.forEach(function (entry) {
-      var el = entry.target;
-      var rect = entry.boundingClientRect;
-      if (rect.width === 0 && rect.height === 0) return;
-
-      var rootTop = entry.rootBounds ? entry.rootBounds.top : vh * 0.05;
-      var inView = entry.isIntersecting;
-
-      if (!inView && (atTop || atBottom)) {
-        var topBound = atTop ? 0 : vh * 0.05;
-        var bottomBound = atBottom ? vh : vh * 0.94;
-        if (Math.min(rect.bottom, bottomBound) - Math.max(rect.top, topBound) >= 1) {
-          inView = true;
-        }
-      }
-
-      var wasInView = el.classList.contains('is-in-view');
-      var delay = (inView && !wasInView) ? Math.min(enteringIndex++ * 55, 165) : 0;
-      setFocusState(el, inView, rect, rootTop, delay);
-    });
-  }, {
-    root: null,
-    rootMargin: '-5% 0px -6% 0px',
-    threshold: [0, 0.02]
-  });
-
-  targets.forEach(function (el) {
-    observer.observe(el);
-  });
-
-  // Ensure elements at the extreme top/bottom of scroll are focused cleanly.
-  var boundaryTicking = false;
-  var wasAtBoundary = isAtTop() || isAtBottom();
-  window.addEventListener('scroll', function () {
-    var nowAtBoundary = isAtTop() || isAtBottom();
-    if (!nowAtBoundary && !wasAtBoundary) return;
-    wasAtBoundary = nowAtBoundary;
-    if (boundaryTicking) return;
-    boundaryTicking = true;
+  var ticking = false;
+  function scheduleEvaluate() {
+    if (ticking) return;
+    ticking = true;
     window.requestAnimationFrame(function () {
-      boundaryTicking = false;
+      ticking = false;
       evaluateAll();
     });
-  }, { passive: true });
+  }
 
-  window.addEventListener('resize', evaluateAll, { passive: true });
+  window.addEventListener('scroll', scheduleEvaluate, { passive: true });
+  window.addEventListener('resize', scheduleEvaluate, { passive: true });
+  window.addEventListener('load', evaluateAll);
   window.refreshScrollFocus = evaluateAll;
 
-  // Initial synchronous pass so above-the-fold items never stall.
+  // Initial synchronous pass so genuinely visible blocks start focused.
   evaluateAll();
 })();
