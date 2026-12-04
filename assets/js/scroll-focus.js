@@ -79,10 +79,10 @@
   function evaluateAll() {
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var midY = vh * 0.5;
-    var zoneTop = vh * 0.25;
-    var zoneBottom = vh * 0.75;
-    var spanTop = vh * 0.35;
-    var spanBottom = vh * 0.65;
+    var zoneTop = vh * 0.15;
+    var zoneBottom = vh * 0.85;
+    var spanTop = vh * 0.28;
+    var spanBottom = vh * 0.72;
     var atTop = isAtTop();
     var atBottom = isAtBottom();
 

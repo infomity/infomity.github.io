@@ -18,7 +18,7 @@
 
 ## Important Decisions & Constraints
 - **Alignment & Visual Harmony**: All pages (`index.html`, `bangla-keyboard/index.html`, `remogent/index.html`) follow 1:1 centered hero layouts (`max-width: 860px; margin: 2rem auto; text-align: center;`), centered status pills, centered CTAs, centered section headers (`max-width: 680px; margin: 0 auto 3rem auto;`), and centered card headers/icons-above-titles and descriptions (`.feature-card-header`, `.feature-card-icon`, `.feature-card-desc`, `.app-header-block`, `.metric-card`, setup & FAQ cards).
-- **Bidirectional Scroll Fade & Focus**: `assets/js/scroll-focus.js` + `assets/css/style.css` apply symmetric center-band focus dimming (`opacity: 0.22`, `scale: 0.975`, `translate: 0 +/-16px` with `0ms` delay) on `requestAnimationFrame`-throttled scroll/resize/load: blocks focus when their vertical center enters `[25%, 75%]` of viewport height (or when tall blocks span `[35%, 65%]`), keeping up-scroll and down-scroll symmetric. Hero, navbar, `.screenshot-card` items, `.phone-mockup-frame.is-fullscreen`, and `prefers-reduced-motion: reduce` remain crisp/unshifted. `filterCatalog()` in `index.html` calls `window.refreshScrollFocus()` on filter/search changes.
+- **Bidirectional Scroll Fade & Focus**: `assets/js/scroll-focus.js` + `assets/css/style.css` apply symmetric center-band focus dimming (`opacity: 0.22`, `scale: 0.975`, `translate: 0 +/-16px` with `0ms` delay) on `requestAnimationFrame`-throttled scroll/resize/load: blocks focus when their vertical center enters `[15%, 85%]` of viewport height (or when tall blocks span `[28%, 72%]`), keeping up-scroll and down-scroll symmetric. Hero, navbar, `.screenshot-card` items, `.phone-mockup-frame.is-fullscreen`, and `prefers-reduced-motion: reduce` remain crisp/unshifted. `filterCatalog()` in `index.html` calls `window.refreshScrollFocus()` on filter/search changes.
 - **Direct Play Store Links**: Both showcase pages (`bangla-keyboard/index.html` and `remogent/index.html`) feature direct "Get it on Google Play" glow buttons with official SVG play icons pointing to verified app package IDs.
 - **Cross-App Navigation**: Unified top navbar and footer links cross-reference between Home, Apps Catalog, Bangla Keyboard, and Remogent across all pages.
 - **Compliance & Store URLs**: Both product pages serve as the official Play Console Support / App Website URLs and contain direct links to their dedicated, compliant privacy policies.
@@ -31,8 +31,8 @@
 - `remogent/index.html`: AI terminal agent client showcase with 3-step setup guide, Play Store screenshots, and Google Play link.
 - `remogent/privacy/index.html` & `privacy.txt`: Standalone privacy policy detailing zero telemetry, direct P2P connection, and push notifications.
 - `privacy/index.html`: Studio-wide privacy charter linking to both application-specific disclosures.
-- `assets/css/style.css`: Unified ZeBeyond / Obsidian dark theme styling and bidirectional scroll-focus transitions (`?v=20261204c`).
-- `assets/js/scroll-focus.js`: Shared dependency-free symmetric center-band scroll-focus controller (`?v=20261204c`).
+- `assets/css/style.css`: Unified ZeBeyond / Obsidian dark theme styling and bidirectional scroll-focus transitions (`?v=20261204d`).
+- `assets/js/scroll-focus.js`: Shared dependency-free symmetric center-band scroll-focus controller (`?v=20261204d`).
 
 ## Validation
 - Verified `assets/js/scroll-focus.js` with `node --check` (exit 0).
