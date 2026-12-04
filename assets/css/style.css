@@ -1826,3 +1826,56 @@ footer a:hover {
     max-height: 72vh;
   }
 }
+
+/* ==========================================================================
+   Bidirectional Scroll Fade & Viewport Focus
+   ========================================================================== */
+html.has-scroll-focus [data-scroll-focus] {
+  opacity: 0.22;
+  scale: 0.982;
+  translate: 0 18px;
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+  will-change: opacity, translate, scale;
+}
+
+html.has-scroll-focus [data-scroll-focus="above"] {
+  translate: 0 -14px;
+}
+
+html.has-scroll-focus [data-scroll-focus].is-in-view {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition-delay:
+    var(--scroll-delay, 0ms),
+    var(--scroll-delay, 0ms),
+    var(--scroll-delay, 0ms),
+    0ms,
+    0ms,
+    0ms,
+    0ms;
+}
+
+html.has-scroll-focus .phone-mockup-frame.is-fullscreen {
+  opacity: 1 !important;
+  scale: none !important;
+  translate: none !important;
+  will-change: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-scroll-focus [data-scroll-focus] {
+    opacity: 1 !important;
+    scale: none !important;
+    translate: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
