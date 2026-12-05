@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!--
+    Content-Security-Policy is delivered via meta because GitHub Pages
+    cannot serve custom HTTP response headers. Directives unsupported in
+    meta (frame-ancestors, report-uri, sandbox) are intentionally omitted.
+    Update this block in all six pages together if the policy changes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://*.goatcounter.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Statement — Infomity Studio</title>
   <meta name="description" content="Infomity Studio organizational privacy policy and zero-telemetry software commitment.">
@@ -105,7 +112,7 @@
       </div>
       <h1 style="font-size: 2.4rem; font-weight: 800; margin: 0.5rem 0 1rem 0; letter-spacing: -0.02em;">Infomity Studio Privacy Policy</h1>
       <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7;">
-        Last Updated: November 1, 2026 &bull; Published by Infomity
+        Last Updated: December 5, 2026 &bull; Published by Infomity
       </p>
 
       <div class="summary-callout">
@@ -133,12 +140,27 @@
         </li>
       </ul>
 
-      <h2 style="font-size: 1.35rem; font-weight: 700; margin-top: 2rem; color: var(--text-color);">3. Open-Source Transparency</h2>
+      <h2 style="font-size: 1.35rem; font-weight: 700; margin-top: 2rem; color: var(--text-color);">3. Website Page-View Counting</h2>
+      <p style="color: var(--text-secondary); line-height: 1.7;">
+        This section applies <strong>only to this website</strong> (infomity.github.io) and not to any of our applications. To understand which of our project pages are useful, we count aggregate page views using <a href="https://www.goatcounter.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color);">GoatCounter</a>, an open-source analytics tool.
+      </p>
+      <ul style="color: var(--text-secondary); line-height: 1.8;">
+        <li><strong>No cookies.</strong> The counter sets no cookies and writes no identifiers to your device.</li>
+        <li><strong>No cross-site tracking.</strong> No tracking pixels, advertising beacons, fingerprinting, or profiling of any kind. You are not followed to other websites.</li>
+        <li><strong>Aggregate only.</strong> We record the page path, the referring site, and coarse technical information such as browser family and country. These are stored as counts; they are not tied to an identifiable person or used to build a profile.</li>
+        <li><strong>Your opt-outs are honoured.</strong> If your browser sends <em>Do Not Track</em> or <em>Global Privacy Control</em>, you are not counted at all. Traffic from local and private network addresses is excluded.</li>
+        <li><strong>Our applications are unaffected.</strong> The mobile applications listed in section 2 contain no analytics of any kind and remain fully offline; nothing described here applies to them.</li>
+      </ul>
+      <p style="color: var(--text-secondary); line-height: 1.7;">
+        Because no cookies or personal identifiers are involved, this counting does not require a consent banner.
+      </p>
+
+      <h2 style="font-size: 1.35rem; font-weight: 700; margin-top: 2rem; color: var(--text-color);">4. Open-Source Transparency</h2>
       <p style="color: var(--text-secondary); line-height: 1.7;">
         Our public software codebases and technical specifications are published on GitHub for peer inspection and independent verification. You can audit our repositories at <a href="https://github.com/infomity" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color);">github.com/infomity</a>.
       </p>
 
-      <h2 style="font-size: 1.35rem; font-weight: 700; margin-top: 2rem; color: var(--text-color);">4. Publisher Contact Information</h2>
+      <h2 style="font-size: 1.35rem; font-weight: 700; margin-top: 2rem; color: var(--text-color);">5. Publisher Contact Information</h2>
       <p style="color: var(--text-secondary); line-height: 1.7;">
         For privacy questions, verification audits, or legal inquiries, contact:
       </p>
@@ -226,6 +248,7 @@
     }
   </script>
 
+  <script src="../assets/js/analytics.js?v=20261205a" defer></script>
 </body>
 </html>
 
