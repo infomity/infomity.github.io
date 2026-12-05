@@ -35,10 +35,7 @@ production. That is what the dashboard rules below are for.
    matters less than you might expect: GoatCounter sees the *visitor's* IP, not
    yours, so this only helps if you browse through an unusual route.
 
-2. **Ignore by path** (most reliable) — a rule matching paths containing a
-   marker such as `*?nocount*`. Then append `?nocount` to any URL while
-   testing on the live site. This survives a changing home IP and is the
-   approach I recommend.
+2. **Skip yourself per browser** (most reliable) - visit `https://infomity.github.io/#toggle-goatcounter` once in each browser you use. count.js then sets `localStorage.skipgc` and stops counting that browser. Visit it again to re-enable. Do **not** rely on a `?nocount` path rule: `analytics.js` reports only the bucketed path (the query string is dropped from it), so such a rule can never match.
 
 3. **Ignore by user-agent** — optional, only useful if you test from a
    dedicated browser profile with a distinctive UA.
@@ -73,7 +70,7 @@ tunnel, and check the visit is still dropped server-side. Revert afterwards.
 - **Redirect responses are not followed by `sendBeacon`.** GoatCounter replies
   with a 204 to the beacon, which is fine, but note that the image fallback is
   the only path that surfaces failures at all.
-- **The CSP `img-src` directive must include `https://*.goatcounter.com`.** When
+- **The CSP `img-src` directive must include `https://infomity.goatcounter.com`.** When
   `navigator.sendBeacon` is unavailable or blocked, `count.js` falls back to
   creating a 1×1 `<img>` whose `src` is the count endpoint. If `img-src` does
   not allow that host, the fallback is silently blocked and the visit is lost.

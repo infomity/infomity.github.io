@@ -6,9 +6,10 @@
     Content-Security-Policy is delivered via meta because GitHub Pages
     cannot serve custom HTTP response headers. Directives unsupported in
     meta (frame-ancestors, report-uri, sandbox) are intentionally omitted.
-    Update this block in all six pages together if the policy changes.
+    Update this block in the four site pages together if the policy changes.
+    This app privacy page intentionally loads no analytics and has a stricter policy.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://*.goatcounter.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Bangla Keyboard | Infomity</title>
   <meta name="description" content="Official Privacy Policy and Data Safety Disclosure for Bangla Keyboard (com.infomity.banglakeyboard) for Android by Infomity.">
@@ -604,7 +605,6 @@
     }
   </script>
 
-  <script src="../../assets/js/analytics.js?v=20261205a" defer></script>
 </body>
 </html>
 

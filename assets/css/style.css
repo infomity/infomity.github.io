@@ -164,6 +164,7 @@ body::before {
   text-decoration: none;
   color: var(--text-color);
   z-index: 102;
+  flex-shrink: 0;
 }
 
 .navbar-avatar {
@@ -195,12 +196,13 @@ body::before {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.2rem;
 }
 
 .nav-link {
@@ -208,7 +210,7 @@ body::before {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.62rem;
   border-radius: 9999px;
   transition: all 0.2s ease;
   white-space: nowrap;
@@ -224,6 +226,7 @@ body::before {
   align-items: center;
   gap: 0.6rem;
   z-index: 102;
+  flex-shrink: 0;
 }
 
 .theme-toggle-btn {
@@ -292,18 +295,8 @@ body::before {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-@media (max-width: 768px) {
-  .navbar-wrapper {
-    top: 0.75rem;
-    padding: 0 1rem;
-    margin: 0.5rem auto 0 auto;
-  }
-
-  .navbar-container {
-    border-radius: 9999px;
-    padding: 0.5rem 0.85rem 0.5rem 1rem;
-  }
-
+/* Collapse nav into the hamburger dropdown early enough that 9-link pages never overflow */
+@media (max-width: 1160px) {
   .mobile-menu-btn {
     display: inline-flex;
   }
@@ -371,6 +364,19 @@ body::before {
 
   .nav-link:hover::after {
     transform: translateX(3px);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-wrapper {
+    top: 0.75rem;
+    padding: 0 1rem;
+    margin: 0.5rem auto 0 auto;
+  }
+
+  .navbar-container {
+    border-radius: 9999px;
+    padding: 0.5rem 0.85rem 0.5rem 1rem;
   }
 
   .container {

@@ -22,7 +22,7 @@
 - **Direct Play Store Links**: Both showcase pages (`bangla-keyboard/index.html` and `remogent/index.html`) feature direct "Get it on Google Play" glow buttons with official SVG play icons pointing to verified app package IDs.
 - **Cross-App Navigation**: Unified top navbar and footer links cross-reference between Home, Apps Catalog, Bangla Keyboard, and Remogent across all pages.
 - **Compliance & Store URLs**: Both product pages serve as the official Play Console Support / App Website URLs and contain direct links to their dedicated, compliant privacy policies.
-- **Static & Dependency-Free**: Pure HTML5/CSS3/Vanilla JS with zero external tracking SDKs. Theme preference saved in `localStorage`.
+- **Static & Dependency-Free**: Pure HTML5/CSS3/Vanilla JS. Only third-party script is cookie-free GoatCounter page-view counting (`assets/js/analytics.js` -> `gc.zgo.at/count.js`, site code `infomity`, DNT/GPC honoured, disclosed in `privacy/index.html` section 3). Theme preference saved in `localStorage`.
 
 ## Technical Context & Code Map
 - `index.html`: Studio hub page with interactive software catalog, hero showcase buttons, and telemetry metrics.
@@ -39,4 +39,5 @@
 - Verified HTML markup integrity across `index.html`, `bangla-keyboard/index.html`, and `remogent/index.html` with Python `HTMLParser` (exit 0).
 
 ## Next Actions / Open Items
+0. **GoatCounter fixes applied locally, NOT yet committed/pushed** (analytics.js now `?v=20261205b`): app privacy pages (`bangla-keyboard/privacy`, `remogent/privacy`) no longer load analytics and use a stricter CSP; the 4 other pages' CSP is limited to `https://infomity.goatcounter.com`; `?nocount` rule replaced by `#toggle-goatcounter` in `assets/js/GOATCOUNTER-SETUP.md`. Decision: "zero tracker" wording stays (it describes the apps); studio `/privacy/` section 3 discloses website counting. Verified: `node --check` ok, bucket/DNT/GPC/localhost tests pass. Next: review `git diff`, commit, push, then open `https://infomity.github.io/#toggle-goatcounter` once per own browser. Unverified: dashboard receiving hits (needs owner login).
 1. Once `v0.2.18` passes Google Play Production review, update `remogent/index.html` status pill to `v0.2.18 LIVE` and update live capability details if needed.

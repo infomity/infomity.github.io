@@ -32,20 +32,14 @@
 
   /*
    * Decide which bucket the current page belongs to.
-   * Privacy pages roll up into their product section, so the three
-   * landing pages stay the three reported paths. Any future page that
-   * does not match falls through to its own real path, so nothing is
-   * ever silently merged into a wrong bucket.
+   * The studio privacy page rolls up into "/". The app privacy pages load no
+   * analytics at all. Any future page that does not match falls through to
+   * its own real path, so nothing is ever silently merged into a wrong bucket.
    */
   function bucketFor(pathname) {
     var p = normalize(pathname);
 
     if (BUCKETS[p]) { return BUCKETS[p]; }
-
-    var section = p.match(/^\/([^\/]+)\/privacy\/$/);
-    if (section && BUCKETS['/' + section[1] + '/']) {
-      return BUCKETS['/' + section[1] + '/'];
-    }
 
     if (p === '/privacy/') { return BUCKETS['/']; }
 
