@@ -68,12 +68,20 @@ To confirm the dashboard rules work independently of the client guard,
 temporarily disable the `isLocalHost()` early-return, load the site through a
 tunnel, and check the visit is still dropped server-side. Revert afterwards.
 
-## Known gap
+## Known gaps
 
-If someone visits the site with JavaScript disabled, nothing is counted —
-including the ignore rules. That is a property of client-side counting, not a
-bug to fix, but it means your numbers are always a slight undercount and are
-relative rather than absolute.
+- **Redirect responses are not followed by `sendBeacon`.** GoatCounter replies
+  with a 204 to the beacon, which is fine, but note that the image fallback is
+  the only path that surfaces failures at all.
+- **The CSP `img-src` directive must include `https://*.goatcounter.com`.** When
+  `navigator.sendBeacon` is unavailable or blocked, `count.js` falls back to
+  creating a 1×1 `<img>` whose `src` is the count endpoint. If `img-src` does
+  not allow that host, the fallback is silently blocked and the visit is lost.
+  The initial policy omitted this; it has since been corrected.
+- **Test visits are permanent.** Unlike a code change, a counted visit cannot be
+  reverted. Add the ignore rules before browsing the site in testing.
+- **JavaScript disabled means no count at all**, ignore rules included. Numbers
+  are a relative undercount, not an absolute.
 
 ## CSP note
 

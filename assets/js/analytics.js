@@ -62,9 +62,10 @@
 
   /*
    * Skip local/dev hosts so previewing the site never pollutes the
-   * dashboard. This mirrors the server-side ignore rule you should also
-   * set in GoatCounter (Settings -> Ignore visits) in case a local server
-   * is ever exposed through a tunnel that rewrites the hostname.
+   * dashboard. count.js performs its own equivalent filter (localhost,
+   * 127.*, 10.*, 172.16-31.*, 192.168.*, 0.0.0.0, file:), so this is
+   * belt-and-braces; ours additionally covers IPv6 loopback and *.local,
+   * and bails before count.js is even fetched.
    */
   function isLocalHost(hostname) {
     var h = String(hostname || '').toLowerCase();
