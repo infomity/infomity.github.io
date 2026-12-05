@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!--
+    Content-Security-Policy is delivered via meta because GitHub Pages
+    cannot serve custom HTTP response headers. Directives unsupported in
+    meta (frame-ancestors, report-uri, sandbox) are intentionally omitted.
+    Update this block in all six pages together if the policy changes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://*.goatcounter.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Infomity — Intelligent, Privacy-First Software & Edge Tools</title>
   <meta name="description" content="Infomity is an independent software studio engineering intelligent, privacy-first mobile applications, developer tools, and edge-first software architectures.">
@@ -136,7 +143,7 @@
       <div class="metric-card">
         <div class="metric-label">Ad Trackers &amp; SDKs</div>
         <div class="metric-value">0</div>
-        <p class="metric-desc">Zero tracking pixels, analytics beacons, or third-party ad libraries.</p>
+        <p class="metric-desc">Our apps ship zero tracking pixels, analytics beacons, or third-party ad libraries.</p>
       </div>
       <div class="metric-card">
         <div class="metric-label">Edge Compute Latency</div>
@@ -704,6 +711,7 @@
     }
   </script>
   <script src="./assets/js/scroll-focus.js?v=20261204d"></script>
+  <script src="./assets/js/analytics.js?v=20261205a" defer></script>
 
 </body>
 </html>
