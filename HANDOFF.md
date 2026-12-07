@@ -23,6 +23,7 @@
 - **Cross-App Navigation**: Unified top navbar and footer links cross-reference between Home, Apps Catalog, Bangla Keyboard, and Remogent across all pages.
 - **Compliance & Store URLs**: Both product pages serve as the official Play Console Support / App Website URLs and contain direct links to their dedicated, compliant privacy policies.
 - **Static & Dependency-Free**: Pure HTML5/CSS3/Vanilla JS. Only third-party script is cookie-free GoatCounter page-view counting (`assets/js/analytics.js` -> `gc.zgo.at/count.js`, site code `infomity`, DNT/GPC honoured, disclosed in `privacy/index.html` section 3). Theme preference saved in `localStorage`.
+- **Light Theme & Large-Display Type (2026-12-07)**: Semantic per-theme tokens in `assets/css/style.css` (`--btn-primary-*`, `--btn-secondary-*`, `--control-*`, `--accent-solid`, `--status-pill-*`, `--badge-*-*`, `--kick-*`) replace dark-only hardcoded brights (`#34d399`/`#22d3ee`/`#fbbf24`... were 1.5-2.5:1 on light). Light uses 700/800-shade hues on white/tints (all text pairings >=4.5:1), solid white cards, glassy translucent navbar kept intentional in light (`rgba(255,255,255,.62)` + `blur(18px) saturate(160%)`; readability carried by border/text tokens, not opacity — per owner 2026-12-07); dark primary is bright emerald with dark text `#052e22` (white on `#10b981` was 2.54:1). Always-dark phone/terminal mockups intentionally keep pinned bright colors. Typography is fluid (`clamp()` h1/h2/lead) plus capped large-viewport steps at 1440px/1900px for card/metric text inside the fixed 1160px measure — keyed to viewport width, NOT pointer modality; `@media (hover:none),(pointer:coarse)` only suppresses hover-lift and buttons carry 44px min-height. Standalone privacy pages mirror the light token values.
 - **Navbar collapse**: hamburger menu engages at `max-width: 1160px` (9-link pages overflowed between 769-1100px); pill/padding rules stay at 768px. Verified in headless Edge at 1440/1200/1170 (inline nav) and 1150/1100/900 (hamburger). Phone widths (<500px) not verifiable with headless Edge (min window width); the <=768px rules were only moved, not changed.
 
 ## Technical Context & Code Map
@@ -32,12 +33,13 @@
 - `remogent/index.html`: AI terminal agent client showcase with 3-step setup guide, Play Store screenshots, and Google Play link.
 - `remogent/privacy/index.html` & `privacy.txt`: Standalone privacy policy detailing zero telemetry, direct P2P connection, and push notifications.
 - `privacy/index.html`: Studio-wide privacy charter linking to both application-specific disclosures.
-- `assets/css/style.css`: Unified ZeBeyond / Obsidian dark theme styling and bidirectional scroll-focus transitions (`?v=20261205d`).
+- `assets/css/style.css`: Unified ZeBeyond / Obsidian dark theme styling and bidirectional scroll-focus transitions (`?v=20261207a`).
 - `assets/js/scroll-focus.js`: Shared dependency-free symmetric center-band scroll-focus controller (`?v=20261204d`).
 
 ## Validation
 - Verified `assets/js/scroll-focus.js` with `node --check` (exit 0).
 - Verified HTML markup integrity across `index.html`, `bangla-keyboard/index.html`, and `remogent/index.html` with Python `HTMLParser` (exit 0).
+- Light/dark contrast rework (2026-12-07): all shipped-token text pairings computed >=4.5:1 in light (pill 6.78, primary 5.48-7.68, badges 6.37-8.06, muted 5.19-5.43) and dark primary 5.83-7.69; CSS braces balanced (257); verified visually via headless Edge screenshots at 1600px in both themes (light catalog cards/badges/filter pills readable; phone widths <500px remain unverifiable headless, as before).
 
 ## Next Actions / Open Items
 0. **Owner action (cannot be done by an agent):** open `https://infomity.github.io/#toggle-goatcounter` once in each of your own browsers so your visits are not counted, then check stats at `https://infomity.goatcounter.com` (login required). Unverified: dashboard actually receiving hits.

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261205d">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261207a">
 
   <script>
     // Enforce dark obsidian theme by default unless explicitly toggled to light
@@ -49,7 +49,7 @@
     <div class="navbar-container">
       <a href="../" class="navbar-brand">
         <div class="app-icon" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: #10b981;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: var(--accent-color);">
             <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
             <polyline points="2 17 12 22 22 17"></polyline>
             <polyline points="2 12 12 17 22 12"></polyline>
@@ -70,7 +70,7 @@
         <a href="#capabilities" class="nav-link">Capabilities</a>
         <a href="#setup" class="nav-link">Setup</a>
         <a href="#multi-account" class="nav-link">Accounts</a>
-        <a href="./privacy/" class="nav-link" style="color: #34d399; font-weight: 600;">Privacy Policy</a>
+        <a href="./privacy/" class="nav-link" style="color: var(--accent-color); font-weight: 600;">Privacy Policy</a>
       </nav>
 
       <div class="navbar-actions">
@@ -98,11 +98,11 @@
         </div>
       </div>
 
-      <h1 class="gradient-text" style="font-size: 3.2rem; line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.035em;">
+      <h1 class="gradient-text" style="font-size: clamp(2.15rem, 1.35rem + 2.6vw, 3.4rem); line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.035em;">
         AI Agent in Your Pocket &mdash; Drive Your PC's Coding Agents, No Cloud
       </h1>
 
-      <p style="font-size: 1.2rem; color: var(--text-secondary); line-height: 1.7; max-width: 740px; margin: 0 auto 2.25rem auto;">
+      <p style="font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.35rem); color: var(--text-secondary); line-height: 1.7; max-width: 740px; margin: 0 auto 2.25rem auto;">
         Drive your PC's coding agents remotely with live output, diff approvals, and no cloud. Start, watch and approve <strong>Claude Code</strong>, <strong>Gemini CLI</strong>, <strong>Antigravity CLI</strong> and <strong>Codex CLI</strong> sessions &mdash; or open a real PC terminal &mdash; over your own Wi-Fi or Tailscale with pinned TLS and zero telemetry.
       </p>
 
@@ -174,7 +174,7 @@
               </div>
               <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap;">
                 <span style="flex: 1; text-align: center; font-size: 0.78rem; padding: 0.45rem 0.4rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.15); color: var(--text-secondary);">Deny</span>
-                <span style="flex: 1; text-align: center; font-size: 0.78rem; padding: 0.45rem 0.4rem; border-radius: 8px; background: var(--accent-color); color: #04130d; font-weight: 700;">Allow once</span>
+                <span style="flex: 1; text-align: center; font-size: 0.78rem; padding: 0.45rem 0.4rem; border-radius: 8px; background: #10b981; color: #04130d; font-weight: 700;">Allow once</span>
                 <span style="flex: 1; text-align: center; font-size: 0.78rem; padding: 0.45rem 0.4rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.15); color: var(--text-secondary);">For session</span>
               </div>
             </div>
@@ -191,7 +191,7 @@
     <!-- App Screenshots Showcase -->
     <section id="screenshots" style="margin: 5rem 0;">
       <div style="text-align: center; max-width: 680px; margin: 0 auto 2.25rem auto;">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.65rem;">See Remogent in Action</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.65rem;">See Remogent in Action</h2>
         <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin: 0;">
           Click or swipe any screen to inspect it full-size.
         </p>
@@ -257,7 +257,7 @@
     <!-- Bento Grid Capabilities -->
     <div style="margin-top: 5rem;">
       <div style="text-align: center; max-width: 680px; margin: 0 auto 3rem auto;">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Built for Trust, Not Convenience Theatre</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Built for Trust, Not Convenience Theatre</h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem;">
           An agent that can edit files and run commands deserves a transport you can audit and an approval step you control.
         </p>
@@ -269,7 +269,7 @@
         <div class="card bento-col-8" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div class="feature-card-header">
-              <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399;">&#9989;</div>
+              <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--kick-emerald);">&#9989;</div>
               <h3 style="font-size: 1.25rem;">Approve Every Risky Action from Your Phone</h3>
               <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">INTERACTIVE TOOL APPROVALS</span>
               <span class="badge-status badge-status-release">Ask Mode</span>
@@ -280,12 +280,12 @@
             </p>
           </div>
 
-          <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 1rem 1.25rem; font-family: var(--font-mono); font-size: 0.85rem; margin-top: 1.5rem;">
-            <div style="color: var(--text-muted); margin-bottom: 0.5rem;">// One approval, end to end</div>
+          <div style="background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: 10px; padding: 1rem 1.25rem; font-family: var(--font-mono); font-size: 0.85rem; margin-top: 1.5rem;">
+            <div style="color: var(--text-secondary); margin-bottom: 0.5rem;">// One approval, end to end</div>
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-              <span style="color: #94a3b8;">Agent on PC: Write(file)</span>
+              <span style="color: var(--text-secondary);">Agent on PC: Write(file)</span>
               <span style="color: var(--accent-color);">&mdash;&gt; Pinned TLS &mdash;&gt; Phone sheet &mdash;&gt;</span>
-              <span style="color: #34d399; font-weight: bold;">Allow once</span>
+              <span style="color: var(--kick-emerald); font-weight: bold;">Allow once</span>
             </div>
           </div>
         </div>
@@ -293,9 +293,9 @@
         <!-- Bento 2 (4-col): Pinned TLS -->
         <div class="card bento-col-4">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: #22d3ee;">&#128274;</div>
+            <div class="feature-card-icon" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: var(--kick-cyan);">&#128274;</div>
             <h3 style="font-size: 1.2rem;">Pinned TLS + Token</h3>
-            <span style="font-size: 0.8rem; color: #22d3ee; font-family: var(--font-mono); display: block;">QR-BOOTSTRAPPED TRUST</span>
+            <span style="font-size: 0.8rem; color: var(--kick-cyan); font-family: var(--font-mono); display: block;">QR-BOOTSTRAPPED TRUST</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
             The QR carries the host's SHA-256 certificate fingerprint and a random bearer token. The app refuses any other certificate, and unauthenticated requests never reach the session layer.
@@ -305,9 +305,9 @@
         <!-- Bento 3 (4-col): Away from home -->
         <div class="card bento-col-4">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); color: #818cf8;">&#127760;</div>
+            <div class="feature-card-icon" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); color: var(--kick-indigo);">&#127760;</div>
             <h3 style="font-size: 1.2rem;">Home Wi-Fi, Then Tailscale</h3>
-            <span style="font-size: 0.8rem; color: #818cf8; font-family: var(--font-mono); display: block;">MULTI-ADDRESS FALLBACK</span>
+            <span style="font-size: 0.8rem; color: var(--kick-indigo); font-family: var(--font-mono); display: block;">MULTI-ADDRESS FALLBACK</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
             The pairing code can carry backup addresses. The app tries your LAN address first and falls back to the PC's Tailscale address on mobile data by itself, using Tailscale's free plan instead of a paid relay.
@@ -317,9 +317,9 @@
         <!-- Bento 4 (4-col): Sessions -->
         <div class="card bento-col-4">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc;">&#128260;</div>
+            <div class="feature-card-icon" style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: var(--kick-purple);">&#128260;</div>
             <h3 style="font-size: 1.2rem;">Chats That Survive</h3>
-            <span style="font-size: 0.8rem; color: #c084fc; font-family: var(--font-mono); display: block;">GAP-FREE RESYNC &amp; RESUME</span>
+            <span style="font-size: 0.8rem; color: var(--kick-purple); font-family: var(--font-mono); display: block;">GAP-FREE RESYNC &amp; RESUME</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
             Reconnect and the transcript replays exactly where you left off. Transcripts are saved on your PC, and Claude Code and Codex chats resume with their context after a host restart.
@@ -329,9 +329,9 @@
         <!-- Bento 5 (4-col): Keystore -->
         <div class="card bento-col-4">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: #fbbf24;">&#128737;&#65039;</div>
+            <div class="feature-card-icon" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: var(--kick-amber);">&#128737;&#65039;</div>
             <h3 style="font-size: 1.2rem;">Keystore-Backed Secrets</h3>
-            <span style="font-size: 0.8rem; color: #fbbf24; font-family: var(--font-mono); display: block;">ANDROID KEYSTORE &middot; AES-256-GCM</span>
+            <span style="font-size: 0.8rem; color: var(--kick-amber); font-family: var(--font-mono); display: block;">ANDROID KEYSTORE &middot; AES-256-GCM</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
             Host tokens and fingerprints are encrypted on the phone with a hardware-backed master key via Jetpack Security.
@@ -341,9 +341,9 @@
         <!-- Bento 6 (full width): Zero setup -->
         <div class="card bento-col-12">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: #f472b6;">&#9881;&#65039;</div>
+            <div class="feature-card-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: var(--kick-pink);">&#9881;&#65039;</div>
             <h3 style="font-size: 1.2rem;">One-Command Host</h3>
-            <span style="font-size: 0.8rem; color: #f472b6; font-family: var(--font-mono); display: block;">AUTOSTART &middot; DOCTOR</span>
+            <span style="font-size: 0.8rem; color: var(--kick-pink); font-family: var(--font-mono); display: block;">AUTOSTART &middot; DOCTOR</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
             <code>npx @infomity/remogent@latest setup</code> checks your machine, finds your CLIs without PATH editing, and starts the host at every sign-in. It is simply there after pairing.
@@ -362,7 +362,7 @@
             LIVE ON GOOGLE PLAY &bull; v0.2.1 &amp; HOST 0.2.42
           </span>
         </div>
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Live on Google Play (v0.2.1)</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Live on Google Play (v0.2.1)</h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.65;">
           The capabilities below are live in Android <code>v0.2.1</code> on Google Play and Companion <code>0.2.42</code>.
         </p>
@@ -373,7 +373,7 @@
         <!-- Capability 1: Workspace File Browser & @file Picker -->
         <div class="card">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399;">&#128193;</div>
+            <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--kick-emerald);">&#128193;</div>
             <h3 style="font-size: 1.12rem;">Workspace File Browser &amp; @file</h3>
             <span style="font-size: 0.75rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">FILES &amp; CONTEXT</span>
           </div>
@@ -385,9 +385,9 @@
         <!-- Capability 2: In-App Dev Server Web Preview -->
         <div class="card">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: #22d3ee;">&#127760;</div>
+            <div class="feature-card-icon" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: var(--kick-cyan);">&#127760;</div>
             <h3 style="font-size: 1.12rem;">In-App Dev Server Web Preview</h3>
-            <span style="font-size: 0.75rem; color: #22d3ee; font-family: var(--font-mono); display: block;">LOCALHOST PROXY</span>
+            <span style="font-size: 0.75rem; color: var(--kick-cyan); font-family: var(--font-mono); display: block;">LOCALHOST PROXY</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
             Preview web apps running on your PC&rsquo;s <code>localhost</code> dev servers right on your phone over your paired companion proxy, with automatic live-port discovery, one-tap port chips and tappable links in replies.
@@ -397,9 +397,9 @@
         <!-- Capability 3: Live Git Status & Visual Diff Viewer -->
         <div class="card">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); color: #818cf8;">&#128269;</div>
+            <div class="feature-card-icon" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); color: var(--kick-indigo);">&#128269;</div>
             <h3 style="font-size: 1.12rem;">Live Git Status &amp; Diff Viewer</h3>
-            <span style="font-size: 0.75rem; color: #818cf8; font-family: var(--font-mono); display: block;">GIT WORKFLOW</span>
+            <span style="font-size: 0.75rem; color: var(--kick-indigo); font-family: var(--font-mono); display: block;">GIT WORKFLOW</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
             See your active branch and change count in the chat header, open the interactive Git Status sheet (or run <code>/git</code>) to inspect modified and untracked diffs, and review clean unified diffs on edit approvals.
@@ -409,9 +409,9 @@
         <!-- Capability 4: Multi-Chat Approvals, Rules & Biometric Overlay -->
         <div class="card">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: #fbbf24;">&#128272;</div>
+            <div class="feature-card-icon" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: var(--kick-amber);">&#128272;</div>
             <h3 style="font-size: 1.12rem;">Multi-Chat Queue &amp; Rules</h3>
-            <span style="font-size: 0.75rem; color: #fbbf24; font-family: var(--font-mono); display: block;">SECURITY &amp; APPROVALS</span>
+            <span style="font-size: 0.75rem; color: var(--kick-amber); font-family: var(--font-mono); display: block;">SECURITY &amp; APPROVALS</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
             Approve or deny requests straight from the notification shade via a biometric overlay, manage a multi-chat approval queue with Allow/Deny rules, and switch permission modes mid-session.
@@ -421,9 +421,9 @@
         <!-- Capability 5: Templates, Presets, Token Tracking & Smart Chat -->
         <div class="card">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc;">&#10024;</div>
+            <div class="feature-card-icon" style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: var(--kick-purple);">&#10024;</div>
             <h3 style="font-size: 1.12rem;">Templates, TL;DR &amp; Usage</h3>
-            <span style="font-size: 0.75rem; color: #c084fc; font-family: var(--font-mono); display: block;">CHAT EXPERIENCE</span>
+            <span style="font-size: 0.75rem; color: var(--kick-purple); font-family: var(--font-mono); display: block;">CHAT EXPERIENCE</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
             Saved prompt templates, per-project presets, TL;DR summary cards and TL;DR previews in turn-finished notifications, tappable follow-up pills, floating Continue actions, per-turn token &amp; cost footers, smooth upward scroll, and fast large-chat replay.
@@ -433,9 +433,9 @@
         <!-- Capability 6: Session Import, Proxy Discovery & Diagnostics -->
         <div class="card">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: #f472b6;">&#9889;</div>
+            <div class="feature-card-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: var(--kick-pink);">&#9889;</div>
             <h3 style="font-size: 1.12rem;">PC Session Import &amp; 8 MB History</h3>
-            <span style="font-size: 0.75rem; color: #f472b6; font-family: var(--font-mono); display: block;">COMPANION 0.2.42</span>
+            <span style="font-size: 0.75rem; color: var(--kick-pink); font-family: var(--font-mono); display: block;">COMPANION 0.2.42</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
             Import existing PC Claude, Codex &amp; Antigravity chats into Remogent, auto-discover custom proxy models, inspect Host Diagnostics &amp; redacted logs, update your PC companion with one tap from the app, and keep up to 500 chats (30 days / 8 MB each).
@@ -448,7 +448,7 @@
     <!-- Setup -->
     <div id="setup" style="margin-top: 6rem;">
       <div style="text-align: center; max-width: 650px; margin: 0 auto 3rem auto;">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Up and Running in Three Steps</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Up and Running in Three Steps</h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem;">
           You need Node.js 20+ and at least one of <code>claude</code>, <code>gemini</code>, <code>agy</code> or <code>codex</code> installed on the PC, and Android 8.0+ on the phone.
         </p>
@@ -462,7 +462,7 @@
           <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 0.75rem 0; line-height: 1.6;">
             On the PC (Node.js 20 or newer), run one command. It checks your setup, installs the host, starts it and registers it to start at every sign-in, running as you. It ends by showing the pairing QR code.
           </p>
-          <code style="display: block; font-size: 0.82rem; padding: 0.5rem 0.75rem; border-radius: 8px; background: rgba(0, 0, 0, 0.3); overflow-x: auto; white-space: pre; text-align: left;">npx @infomity/remogent@latest setup</code>
+          <code style="display: block; font-size: 0.82rem; padding: 0.5rem 0.75rem; border-radius: 8px; background: var(--bg-secondary); overflow-x: auto; white-space: pre; text-align: left;">npx @infomity/remogent@latest setup</code>
         </div>
 
         <div class="card" style="padding: 1.75rem; text-align: center;">
@@ -491,7 +491,7 @@
     <!-- Multi-Account & Profiles -->
     <section id="multi-account" style="margin-top: 6rem;">
       <div style="text-align: center; max-width: 720px; margin: 0 auto 3rem auto;">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Account Sync &amp; Multi-Account Profiles</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Account Sync &amp; Multi-Account Profiles</h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.65;">
           Switch logins on your PC without restarting the companion, or register isolated per-engine profiles and choose which account runs each chat.
         </p>
@@ -521,7 +521,7 @@
           <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0 0 0.75rem 0; line-height: 1.6;">
             Create isolated directories for Claude, Codex &amp; Gemini (concurrent), or snapshot / ADC profiles for Antigravity (<code>agy</code>):
           </p>
-          <code style="display: block; font-size: 0.76rem; padding: 0.65rem 0.75rem; border-radius: 8px; background: rgba(0, 0, 0, 0.3); overflow-x: auto; white-space: pre; line-height: 1.55;">remogent account add claude work --label "Work"
+          <code style="display: block; font-size: 0.76rem; padding: 0.65rem 0.75rem; border-radius: 8px; background: var(--bg-secondary); overflow-x: auto; white-space: pre; line-height: 1.55;">remogent account add claude work --label "Work"
 remogent account add codex personal
 remogent account add gemini team
 remogent account add agy work --snapshot
@@ -568,7 +568,7 @@ remogent account add agy gcp --adc /path/creds.json</code>
     <!-- FAQ -->
     <div style="margin-top: 5rem; margin-bottom: 3rem;">
       <div style="text-align: center; max-width: 650px; margin: 0 auto 3rem auto;">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Frequently Asked Questions</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Frequently Asked Questions</h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem;">Quick answers about connectivity, cost and platform support.</p>
       </div>
 
@@ -633,7 +633,7 @@ remogent account add agy gcp --adc /path/creds.json</code>
     <div class="footer-container">
       <div class="footer-brand">
         <div class="app-icon" style="width: 36px; height: 36px; border-radius: 9px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: #10b981;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent-color);">
             <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
             <polyline points="2 17 12 22 22 17"></polyline>
             <polyline points="2 12 12 17 22 12"></polyline>

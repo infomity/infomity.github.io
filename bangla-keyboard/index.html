@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261205d">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261207a">
 
   <script>
     // Enforce dark obsidian theme by default unless explicitly toggled to light
@@ -49,7 +49,7 @@
     <div class="navbar-container">
       <a href="../" class="navbar-brand">
         <div class="app-icon" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: #10b981;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: var(--accent-color);">
             <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
             <polyline points="2 17 12 22 22 17"></polyline>
             <polyline points="2 12 12 17 22 12"></polyline>
@@ -67,7 +67,7 @@
         <a href="../remogent/" class="nav-link">Remogent</a>
         <a href="#demo" class="nav-link">Live Demo</a>
         <a href="#setup" class="nav-link">Setup</a>
-        <a href="./privacy/" class="nav-link" style="color: #34d399; font-weight: 600;">Privacy Policy</a>
+        <a href="./privacy/" class="nav-link" style="color: var(--accent-color); font-weight: 600;">Privacy Policy</a>
       </nav>
 
       <div class="navbar-actions">
@@ -97,12 +97,12 @@
       </div>
 
       <!-- Main Headline -->
-      <h1 class="gradient-text" style="font-size: 3.2rem; line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.035em;">
+      <h1 class="gradient-text" style="font-size: clamp(2.15rem, 1.35rem + 2.6vw, 3.4rem); line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.035em;">
         Bengali Input Engine Re-engineered for Speed &amp; Total Privacy
       </h1>
 
       <!-- Subtitle -->
-      <p style="font-size: 1.2rem; color: var(--text-secondary); line-height: 1.7; max-width: 720px; margin: 0 auto 2.25rem auto;">
+      <p style="font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.35rem); color: var(--text-secondary); line-height: 1.7; max-width: 720px; margin: 0 auto 2.25rem auto;">
         An ultra-lightweight, 100% offline Bangla phonetic keyboard for Android by Infomity. Powered by on-device AI4Bharat frequency ranking, sub-15ms input response, and guaranteed zero keystroke logging.
       </p>
 
@@ -284,7 +284,7 @@
     <!-- App Screenshots Showcase -->
     <section id="screenshots" style="margin: 5rem 0;">
       <div style="text-align: center; max-width: 680px; margin: 0 auto 2.25rem auto;">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.65rem;">See Bangla Keyboard in Action</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.65rem;">See Bangla Keyboard in Action</h2>
         <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin: 0;">
           Click or swipe any screen to inspect it full-size.
         </p>
@@ -350,7 +350,7 @@
     <!-- Bento Grid Architecture & Capabilities -->
     <div style="margin-top: 5rem;">
       <div style="text-align: center; max-width: 650px; margin: 0 auto 3rem auto;">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Engineered for Precision &amp; Speed</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Engineered for Precision &amp; Speed</h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem;">
           Every layer of Bangla Keyboard was built from scratch in Kotlin using native Android InputMethodService standards.
         </p>
@@ -362,7 +362,7 @@
         <div class="card bento-col-8" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div class="feature-card-header">
-              <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399;">
+              <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--kick-emerald);">
                 ⚡
               </div>
               <h3 style="font-size: 1.25rem;">Smart Phonetic Disambiguation</h3>
@@ -376,12 +376,12 @@
           </div>
 
           <!-- Code / Mapping Flow Visual -->
-          <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 1rem 1.25rem; font-family: var(--font-mono); font-size: 0.85rem; margin-top: 1.5rem;">
-            <div style="color: var(--text-muted); margin-bottom: 0.5rem;">// Real-time phonetics resolver pipeline</div>
+          <div style="background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: 10px; padding: 1rem 1.25rem; font-family: var(--font-mono); font-size: 0.85rem; margin-top: 1.5rem;">
+            <div style="color: var(--text-secondary); margin-bottom: 0.5rem;">// Real-time phonetics resolver pipeline</div>
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-              <span style="color: #94a3b8;">Input: "kemon acho"</span>
+              <span style="color: var(--text-secondary);">Input: "kemon acho"</span>
               <span style="color: var(--accent-color);">&mdash;&gt; Tokenizer &mdash;&gt; Lexicon Rank &mdash;&gt;</span>
-              <span style="color: #34d399; font-weight: bold;">"কেমন আছো"</span>
+              <span style="color: var(--kick-emerald); font-weight: bold;">"কেমন আছো"</span>
             </div>
           </div>
         </div>
@@ -389,11 +389,11 @@
         <!-- Bento 2 (4-col): Privacy Sandbox -->
         <div class="card bento-col-4">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: #22d3ee;">
+            <div class="feature-card-icon" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: var(--kick-cyan);">
               🔒
             </div>
             <h3 style="font-size: 1.2rem;">Air-Gapped Sandbox</h3>
-            <span style="font-size: 0.8rem; color: #22d3ee; font-family: var(--font-mono); display: block;">MANIFEST-LEVEL ISOLATION</span>
+            <span style="font-size: 0.8rem; color: var(--kick-cyan); font-family: var(--font-mono); display: block;">MANIFEST-LEVEL ISOLATION</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
             The app does not request or possess network sockets. Typing keystrokes, personal communications, and passwords never leave your device.
@@ -403,11 +403,11 @@
         <!-- Bento 3 (4-col): Sensitive Field Guard -->
         <div class="card bento-col-4">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: #fbbf24;">
+            <div class="feature-card-icon" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: var(--kick-amber);">
               🛡️
             </div>
             <h3 style="font-size: 1.2rem;">Password Auto-Shield</h3>
-            <span style="font-size: 0.8rem; color: #fbbf24; font-family: var(--font-mono); display: block;">CONTEXT-AWARE LAYOUT</span>
+            <span style="font-size: 0.8rem; color: var(--kick-amber); font-family: var(--font-mono); display: block;">CONTEXT-AWARE LAYOUT</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
             Detects password, email, and URL input fields automatically, switching instantly to English QWERTY and suppressing suggestion memory for maximum safety.
@@ -417,11 +417,11 @@
         <!-- Bento 4 (4-col): AI4Bharat Lexicon -->
         <div class="card bento-col-4">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc;">
+            <div class="feature-card-icon" style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: var(--kick-purple);">
               📚
             </div>
             <h3 style="font-size: 1.2rem;">AI4Bharat Lexicon</h3>
-            <span style="font-size: 0.8rem; color: #c084fc; font-family: var(--font-mono); display: block;">INDICCORP V2 CORPUS</span>
+            <span style="font-size: 0.8rem; color: var(--kick-purple); font-family: var(--font-mono); display: block;">INDICCORP V2 CORPUS</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
             Derived from the peer-reviewed AI4Bharat Bengali corpus. The statistical word counts and a small next-word pair list are compressed directly into the binary package.
@@ -431,11 +431,11 @@
         <!-- Bento 5 (4-col): Adaptive Theming -->
         <div class="card bento-col-4">
           <div class="feature-card-header">
-            <div class="feature-card-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: #f472b6;">
+            <div class="feature-card-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: var(--kick-pink);">
               🎨
             </div>
             <h3 style="font-size: 1.2rem;">Adaptive Dynamic Theming</h3>
-            <span style="font-size: 0.8rem; color: #f472b6; font-family: var(--font-mono); display: block;">MATERIAL YOU COLOR MATCH</span>
+            <span style="font-size: 0.8rem; color: var(--kick-pink); font-family: var(--font-mono); display: block;">MATERIAL YOU COLOR MATCH</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
             Harmonizes automatically with Android wallpaper palettes, offering true AMOLED pure black, haptic vibration customizer, and adjustable keyboard sizing.
@@ -448,7 +448,7 @@
     <!-- Step-by-Step Setup Guide -->
     <div id="setup" style="margin-top: 6rem;">
       <div style="text-align: center; max-width: 650px; margin: 0 auto 3rem auto;">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Fast 60-Second Setup</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Fast 60-Second Setup</h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem;">
           Get up and running on any Android device running Android 8.0 (API 26) or higher.
         </p>
@@ -530,7 +530,7 @@
     <!-- Frequently Asked Questions -->
     <div style="margin-top: 5rem; margin-bottom: 3rem;">
       <div style="text-align: center; max-width: 650px; margin: 0 auto 3rem auto;">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Frequently Asked Questions</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Frequently Asked Questions</h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem;">
           Everything you need to know about installation, privacy, and Google Play integration.
         </p>
@@ -576,7 +576,7 @@
     <div class="footer-container">
       <div class="footer-brand">
         <div class="app-icon" style="width: 36px; height: 36px; border-radius: 9px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: #10b981;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent-color);">
             <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
             <polyline points="2 17 12 22 22 17"></polyline>
             <polyline points="2 12 12 17 22 12"></polyline>

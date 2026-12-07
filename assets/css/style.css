@@ -35,6 +35,48 @@
   --header-bg: transparent;
   --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
   --shadow-glow: 0 0 35px -5px rgba(16, 185, 129, 0.25);
+  /* Semantic fills: white text on --accent-solid passes AA (5.48:1) in both themes */
+  --accent-solid: #047857;
+  --accent-solid-text: #ffffff;
+  --accent-solid-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+  /* Primary button: bright fill + dark text on dark; deep fill + white text on light.
+     White on bright emerald (#10b981) is only 2.54:1 - never pair them. */
+  --btn-primary-bg: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  --btn-primary-hover-bg: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+  --btn-primary-text: #052e22;
+  --btn-primary-border: rgba(52, 211, 153, 0.45);
+  --btn-primary-shadow: 0 4px 20px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --btn-primary-shadow-hover: 0 8px 30px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  /* Secondary buttons & controls */
+  --control-bg: rgba(255, 255, 255, 0.06);
+  --control-border: rgba(255, 255, 255, 0.14);
+  --control-text: #f8fafc;
+  --control-hover-bg: rgba(16, 185, 129, 0.12);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.04);
+  --btn-secondary-border: rgba(255, 255, 255, 0.14);
+  --btn-secondary-text: #f8fafc;
+  --btn-secondary-hover-bg: rgba(255, 255, 255, 0.09);
+  --btn-secondary-hover-border: #10b981;
+  --btn-secondary-hover-text: #ffffff;
+  --btn-secondary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --btn-card-hover-bg: #f8fafc;
+  --btn-card-hover-text: #07090e;
+  /* Status pill & badges: bright hues are dark-surface-only; light overrides below */
+  --status-pill-bg: rgba(16, 185, 129, 0.1);
+  --status-pill-border: rgba(16, 185, 129, 0.35);
+  --status-pill-text: #34d399;
+  --status-pill-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+  --status-dot: #34d399;
+  --badge-release-fg: #34d399; --badge-release-bg: rgba(16, 185, 129, 0.12); --badge-release-border: rgba(16, 185, 129, 0.3);
+  --badge-beta-fg: #22d3ee; --badge-beta-bg: rgba(6, 182, 212, 0.12); --badge-beta-border: rgba(6, 182, 212, 0.3);
+  --badge-wip-fg: #fbbf24; --badge-wip-bg: rgba(245, 158, 11, 0.12); --badge-wip-border: rgba(245, 158, 11, 0.3);
+  --badge-proto-fg: #c084fc; --badge-proto-bg: rgba(168, 85, 247, 0.12); --badge-proto-border: rgba(168, 85, 247, 0.3);
+  --badge-source-fg: #818cf8; --badge-source-bg: rgba(99, 102, 241, 0.12); --badge-source-border: rgba(99, 102, 241, 0.3);
+  --badge-live-fg: #34d399; --badge-live-bg: rgba(16, 185, 129, 0.15); --badge-live-border: rgba(16, 185, 129, 0.35);
+  /* Feature-card kickers/icons on showcase pages (inline-styled) */
+  --kick-emerald: #34d399; --kick-cyan: #22d3ee; --kick-amber: #fbbf24;
+  --kick-purple: #c084fc; --kick-pink: #f472b6; --kick-indigo: #818cf8;
+  --gradient-accent: linear-gradient(135deg, #34d399 0%, #10b981 50%, #06b6d4 100%);
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 }
@@ -45,28 +87,65 @@
                  radial-gradient(circle at 100% 20%, rgba(6, 182, 212, 0.04) 0%, transparent 50%);
   --bg-secondary: #f1f5f9;
   --paper-bg: #ffffff;
-  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-bg: #ffffff;
   --card-hover-bg: #ffffff;
-  --card-border: rgba(226, 232, 240, 0.9);
-  --card-border-hover: rgba(16, 185, 129, 0.5);
+  --card-border: #d7e0ec;
+  --card-border-hover: rgba(4, 120, 87, 0.55);
   --card-inner-glow: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
   --text-color: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --accent-color: #059669;
-  --accent-hover: #10b981;
-  --accent-glow: rgba(5, 150, 105, 0.15);
-  --accent-cyan: #0284c7;
-  --accent-indigo: #4f46e5;
-  --tag-bg: #f1f5f9;
-  --tag-border: #e2e8f0;
+  --text-muted: #5b6b82;
+  --accent-color: #047857;
+  --accent-hover: #065f46;
+  --accent-glow: rgba(4, 120, 87, 0.18);
+  --accent-cyan: #0369a1;
+  --accent-indigo: #4338ca;
+  --tag-bg: #eef2f7;
+  --tag-border: #d7e0ec;
   --tag-text: #334155;
-  --navbar-bg: rgba(255, 255, 255, 0.30);
-  --navbar-border: rgba(0, 0, 0, 0.08);
+  --navbar-bg: rgba(255, 255, 255, 0.62);
+  --navbar-border: rgba(15, 23, 42, 0.14);
   --navbar-shadow: 0 8px 30px -8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --header-bg: transparent;
-  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
-  --shadow-glow: 0 0 25px -5px rgba(5, 150, 105, 0.15);
+  --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 0 25px -5px rgba(4, 120, 87, 0.2);
+  /* Light semantic tokens: 700/800-shade hues on white/tints (AA >= 4.5:1 for text) */
+  --accent-solid: #047857;
+  --accent-solid-text: #ffffff;
+  --accent-solid-shadow: 0 2px 10px rgba(4, 120, 87, 0.28);
+  --btn-primary-bg: linear-gradient(135deg, #047857 0%, #065f46 100%);
+  --btn-primary-hover-bg: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: rgba(6, 95, 70, 0.35);
+  --btn-primary-shadow: 0 4px 16px rgba(4, 120, 87, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --btn-primary-shadow-hover: 0 8px 24px rgba(4, 120, 87, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --control-bg: #ffffff;
+  --control-border: #b9c6da;
+  --control-text: #0f172a;
+  --control-hover-bg: #ecfdf5;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-border: #b9c6da;
+  --btn-secondary-text: #1e293b;
+  --btn-secondary-hover-bg: #ecfdf5;
+  --btn-secondary-hover-border: #047857;
+  --btn-secondary-hover-text: #065f46;
+  --btn-secondary-shadow: 0 1px 2px rgba(15, 23, 42, 0.07), 0 4px 12px -6px rgba(15, 23, 42, 0.12);
+  --btn-card-hover-bg: #065f46;
+  --btn-card-hover-text: #ffffff;
+  --status-pill-bg: #d1fae5;
+  --status-pill-border: rgba(4, 120, 87, 0.35);
+  --status-pill-text: #065f46;
+  --status-pill-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --status-dot: #059669;
+  --badge-release-fg: #065f46; --badge-release-bg: #d1fae5; --badge-release-border: rgba(6, 95, 70, 0.35);
+  --badge-beta-fg: #075985; --badge-beta-bg: #e0f2fe; --badge-beta-border: rgba(3, 105, 161, 0.35);
+  --badge-wip-fg: #92400e; --badge-wip-bg: #fef3c7; --badge-wip-border: rgba(146, 64, 14, 0.35);
+  --badge-proto-fg: #6b21a8; --badge-proto-bg: #f3e8ff; --badge-proto-border: rgba(107, 33, 168, 0.35);
+  --badge-source-fg: #3730a3; --badge-source-bg: #e0e7ff; --badge-source-border: rgba(55, 48, 163, 0.35);
+  --badge-live-fg: #065f46; --badge-live-bg: #d1fae5; --badge-live-border: rgba(6, 95, 70, 0.35);
+  --kick-emerald: #047857; --kick-cyan: #0369a1; --kick-amber: #92400e;
+  --kick-purple: #6b21a8; --kick-pink: #9d174d; --kick-indigo: #4338ca;
+  --gradient-accent: linear-gradient(135deg, #047857 0%, #065f46 50%, #075985 100%);
 }
 
 *, *::before, *::after {
@@ -100,6 +179,11 @@ a {
 
 a:hover {
   color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
 }
 
 /* Subtle Engineering Grid Overlay */
@@ -155,6 +239,13 @@ body::before {
   padding: 0.65rem 1.25rem;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
+}
+
+/* Intentional glass: light navbar stays translucent; stronger blur + saturation
+   carry the frosted effect while border/text colors carry readability. */
+[data-theme="light"] .navbar-container {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
 }
 
 .navbar-brand {
@@ -230,9 +321,9 @@ body::before {
 }
 
 .theme-toggle-btn {
-  background: var(--tag-bg);
-  border: 1px solid var(--card-border);
-  color: var(--text-color);
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  color: var(--control-text);
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -246,6 +337,7 @@ body::before {
 }
 
 .theme-toggle-btn:hover {
+  background: var(--control-hover-bg);
   border-color: var(--accent-color);
   transform: rotate(15deg);
 }
@@ -253,9 +345,9 @@ body::before {
 /* Mobile Hamburger Menu Toggle Button */
 .mobile-menu-btn {
   display: none;
-  background: var(--tag-bg);
-  border: 1px solid var(--card-border);
-  color: var(--text-color);
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  color: var(--control-text);
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -270,7 +362,7 @@ body::before {
 
 .mobile-menu-btn:hover {
   border-color: var(--accent-color);
-  background: rgba(16, 185, 129, 0.1);
+  background: var(--control-hover-bg);
 }
 
 .hamburger-line {
@@ -385,8 +477,7 @@ body::before {
   }
 
   h1 {
-    font-size: 2.15rem;
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   .status-pill, .hero-status-pill {
@@ -427,12 +518,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: 2.8rem;
+  font-size: clamp(2.15rem, 1.35rem + 2.6vw, 3.4rem);
   line-height: 1.15;
 }
 
 h2 {
-  font-size: 1.85rem;
+  font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem);
   line-height: 1.25;
 }
 
@@ -454,7 +545,7 @@ h3 {
 }
 
 .gradient-accent-text {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #06b6d4 100%);
+  background: var(--gradient-accent);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -470,16 +561,16 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34d399;
+  background: var(--status-pill-bg);
+  border: 1px solid var(--status-pill-border);
+  color: var(--status-pill-text);
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
   font-size: 0.8rem;
   font-family: var(--font-mono);
   font-weight: 600;
   letter-spacing: 0.3px;
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+  box-shadow: var(--status-pill-shadow);
   white-space: nowrap;
 }
 
@@ -487,8 +578,8 @@ h3 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #34d399;
-  box-shadow: 0 0 8px #34d399;
+  background-color: var(--status-dot);
+  box-shadow: 0 0 8px var(--status-dot);
   animation: pulse-dot 2s infinite;
   flex-shrink: 0;
 }
@@ -516,48 +607,48 @@ h3 {
 }
 
 .badge-status-release {
-  background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: var(--badge-release-bg);
+  color: var(--badge-release-fg);
+  border: 1px solid var(--badge-release-border);
 }
 
 .badge-status-beta {
-  background: rgba(6, 182, 212, 0.12);
-  color: #22d3ee;
-  border: 1px solid rgba(6, 182, 212, 0.3);
+  background: var(--badge-beta-bg);
+  color: var(--badge-beta-fg);
+  border: 1px solid var(--badge-beta-border);
 }
 
 .badge-status-wip {
-  background: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: var(--badge-wip-bg);
+  color: var(--badge-wip-fg);
+  border: 1px solid var(--badge-wip-border);
 }
 
 .badge-status-proto {
-  background: rgba(168, 85, 247, 0.12);
-  color: #c084fc;
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: var(--badge-proto-bg);
+  color: var(--badge-proto-fg);
+  border: 1px solid var(--badge-proto-border);
 }
 
 .badge-status-source {
-  background: rgba(99, 102, 241, 0.12);
-  color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  background: var(--badge-source-bg);
+  color: var(--badge-source-fg);
+  border: 1px solid var(--badge-source-border);
 }
 
 .badge-status-live {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: var(--badge-live-bg);
+  color: var(--badge-live-fg);
+  border: 1px solid var(--badge-live-border);
 }
 
 .catalog-search-bar {
   width: 100%;
   padding: 0.85rem 1.15rem;
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--control-border);
   border-radius: 12px;
   font-size: 0.95rem;
-  background: var(--tag-bg);
+  background: var(--control-bg);
   color: var(--text-color);
   margin-bottom: 1.25rem;
   outline: none;
@@ -570,6 +661,10 @@ h3 {
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
+.catalog-search-bar::placeholder {
+  color: var(--text-muted);
+}
+
 /* ==========================================================================
    Modern Buttons (Glow, Glass, Ghost)
    ========================================================================== */
@@ -578,23 +673,25 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #ffffff !important;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text) !important;
   padding: 0.75rem 1.65rem;
+  min-height: 44px;
   border-radius: 10px;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--btn-primary-border);
+  box-shadow: var(--btn-primary-shadow);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
 }
 
 .btn-glow:hover, .btn-primary:hover {
+  background: var(--btn-primary-hover-bg);
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  color: #ffffff !important;
+  box-shadow: var(--btn-primary-shadow-hover);
+  color: var(--btn-primary-text) !important;
   text-decoration: none;
 }
 
@@ -603,51 +700,52 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--tag-bg);
+  background: var(--btn-secondary-bg);
   backdrop-filter: blur(12px);
-  color: var(--text-color) !important;
+  color: var(--btn-secondary-text) !important;
   padding: 0.75rem 1.5rem;
+  min-height: 44px;
   border-radius: 10px;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   text-decoration: none;
-  border: 1px solid var(--card-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--btn-secondary-border);
+  box-shadow: var(--btn-secondary-shadow);
   transition: all 0.25s ease;
   cursor: pointer;
 }
 
 .btn-glass:hover, .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--accent-color);
-  color: var(--text-color) !important;
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  color: var(--btn-secondary-hover-text) !important;
   transform: translateY(-2px);
   text-decoration: none;
-}
-  transform: translateY(-2px);
 }
 
 .btn-card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.45rem 1rem;
+  padding: 0.55rem 1.1rem;
+  min-height: 44px;
   border-radius: 8px;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 600;
   font-family: var(--font-sans);
   text-decoration: none;
-  background: var(--tag-bg);
-  color: var(--text-color) !important;
-  border: 1px solid var(--card-border);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text) !important;
+  border: 1px solid var(--control-border);
+  box-shadow: var(--btn-secondary-shadow);
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .btn-card:hover {
-  background: var(--text-color);
-  color: var(--bg-color) !important;
-  border-color: var(--text-color);
+  background: var(--btn-card-hover-bg);
+  color: var(--btn-card-hover-text) !important;
+  border-color: var(--btn-card-hover-bg);
   text-decoration: none;
 }
 
@@ -1110,7 +1208,7 @@ body.sim-fullscreen-active {
 
 .kb-key-accent {
   background: #10b981;
-  color: #ffffff;
+  color: #052e22;
   border-color: #34d399;
 }
 
@@ -1143,10 +1241,11 @@ body.sim-fullscreen-active {
   gap: 6px;
 }
 
+/* Inside the always-dark phone mockup: pin the bright value in both themes */
 .space-lang-badge {
   font-size: 0.65rem;
   font-weight: 700;
-  color: var(--accent-color);
+  color: #34d399;
   background: rgba(16, 185, 129, 0.15);
   border: 1px solid rgba(16, 185, 129, 0.3);
   padding: 1px 6px;
@@ -1369,10 +1468,11 @@ body.sim-fullscreen-active {
 }
 
 .filter-btn {
-  background: var(--tag-bg);
+  background: var(--btn-secondary-bg);
   color: var(--text-secondary);
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--control-border);
   padding: 0.5rem 1.15rem;
+  min-height: 44px;
   border-radius: 9999px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -1383,14 +1483,14 @@ body.sim-fullscreen-active {
 
 .filter-btn:hover {
   border-color: var(--accent-color);
-  color: var(--text-color);
+  color: var(--accent-hover);
 }
 
 .filter-btn.active {
-  background: var(--accent-color);
-  color: #ffffff;
-  border-color: var(--accent-color);
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.35);
+  background: var(--accent-solid);
+  color: var(--accent-solid-text);
+  border-color: var(--accent-solid);
+  box-shadow: var(--accent-solid-shadow);
 }
 
 /* ==========================================================================
@@ -1875,5 +1975,41 @@ html.has-scroll-focus .phone-mockup-frame.is-fullscreen {
     translate: none !important;
     transition: none !important;
     will-change: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Large-Display Type Steps & Input Modality
+   The 1160px container measure stays intentional; card type steps up with
+   viewport width (capped) instead of the measure widening. Keyed to
+   viewport width, not pointer modality, so browser zoom, narrow windows,
+   tablets and 2-in-1s all land on the right step.
+   ========================================================================== */
+@media (min-width: 1440px) {
+  .app-card { padding: 2rem; }
+  .app-title-area h3 { font-size: 1.4rem; }
+  .app-description { font-size: 1rem; }
+  .app-features { font-size: 0.95rem; }
+  .app-category { font-size: 0.78rem; }
+  .app-subtitle { font-size: 0.85rem; }
+  .tech-tag { font-size: 0.78rem; }
+  .metric-value { font-size: 2.6rem; }
+  .metric-label { font-size: 0.9rem; }
+  .metric-desc { font-size: 0.95rem; }
+}
+
+@media (min-width: 1900px) {
+  .app-title-area h3 { font-size: 1.5rem; }
+  .app-description { font-size: 1.06rem; }
+  .app-features { font-size: 1rem; }
+  .metric-value { font-size: 2.8rem; }
+}
+
+/* Modality changes affordances only, never type size: coarse pointers
+   should not get sticky hover-lifts after a tap. */
+@media (hover: none), (pointer: coarse) {
+  .btn-glow:hover, .btn-glass:hover, .btn-secondary:hover,
+  .card:hover, .app-card:hover, .bento-card:hover {
+    transform: none;
   }
 }
