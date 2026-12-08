@@ -94,7 +94,7 @@
       <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
         <div class="status-pill">
           <span class="status-dot"></span>
-          <span>v0.2.19 LIVE &bull; HOST 0.2.42 &bull; HOST BETA 0.2.47</span>
+          <span>v0.2.37 LIVE &bull; HOST 0.2.48</span>
         </div>
       </div>
 
@@ -115,7 +115,7 @@
         </a>
 
         <a href="#capabilities" class="btn-glass">
-          <span>What&rsquo;s in v0.2.19</span>
+          <span>What&rsquo;s in v0.2.37</span>
           <span>&darr;</span>
         </a>
 
@@ -353,21 +353,21 @@
       </div>
     </div>
 
-    <!-- Live Capabilities (v0.2.19) -->
+    <!-- Live Capabilities (v0.2.37) -->
     <section id="capabilities" style="margin-top: 6rem;">
       <div style="text-align: center; max-width: 720px; margin: 0 auto 3rem auto;">
         <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
           <span class="badge-status badge-status-release">
             <span class="status-dot"></span>
-            LIVE ON GOOGLE PLAY &bull; v0.2.19 &amp; HOST 0.2.42
+            LIVE ON GOOGLE PLAY &bull; v0.2.37 &amp; HOST 0.2.48
           </span>
         </div>
-        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Live on Google Play (v0.2.19)</h2>
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Live on Google Play (v0.2.37)</h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.65;">
-          The capabilities below are live in Android <code>v0.2.19</code> on Google Play and Companion <code>0.2.42</code>.
+          The capabilities below are live in Android <code>v0.2.37</code> on Google Play and Companion <code>0.2.48</code>.
         </p>
         <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-top: 0.75rem;">
-          <strong>Companion beta:</strong> a newer host build (<code>0.2.47</code>) is on the npm <code>beta</code> channel for early testers. Install it with <code>npm i -g @infomity/remogent@beta</code>. The default <code>latest</code> channel stays at <code>0.2.42</code>.
+          <strong>Companion:</strong> install or update the PC host with <code>npm i -g @infomity/remogent</code>. The latest release is <code>0.2.48</code>; hosts <code>0.2.31</code> and newer can update with one tap from the app.
         </p>
       </div>
 
@@ -438,10 +438,34 @@
           <div class="feature-card-header">
             <div class="feature-card-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: var(--kick-pink);">&#9889;</div>
             <h3 style="font-size: 1.12rem;">PC Session Import &amp; 8 MB History</h3>
-            <span style="font-size: 0.75rem; color: var(--kick-pink); font-family: var(--font-mono); display: block;">COMPANION 0.2.42</span>
+            <span style="font-size: 0.75rem; color: var(--kick-pink); font-family: var(--font-mono); display: block;">COMPANION 0.2.48</span>
           </div>
           <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
             Import existing PC Claude, Codex &amp; Antigravity chats into Remogent, auto-discover custom proxy models, inspect Host Diagnostics &amp; redacted logs, update your PC companion with one tap from the app, and keep up to 500 chats (30 days / 8 MB each).
+          </p>
+        </div>
+
+        <!-- Capability 7: Quota Monitor & Account Picker -->
+        <div class="card">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: var(--kick-amber);">&#9201;</div>
+            <h3 style="font-size: 1.12rem;">Quota Monitor &amp; Reset Alerts</h3>
+            <span style="font-size: 0.75rem; color: var(--kick-amber); font-family: var(--font-mono); display: block;">COMPANION 0.2.48</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
+            See live per-engine quota bars, probe accounts on demand, and get a notification when a quota resets. The account picker shows per-bucket bars and lists the account that resets soonest first.
+          </p>
+        </div>
+
+        <!-- Capability 8: Media Viewer & Multi-Select -->
+        <div class="card">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: var(--kick-cyan);">&#127916;</div>
+            <h3 style="font-size: 1.12rem;">Media Viewer &amp; Multi-Select</h3>
+            <span style="font-size: 0.75rem; color: var(--kick-cyan); font-family: var(--font-mono); display: block;">FILES &amp; SESSIONS</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
+            Play audio and video from your PC with resume and seek, sort files by name or date, and select several chats at once to End or Delete them, with confirmations on destructive actions.
           </p>
         </div>
 
