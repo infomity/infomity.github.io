@@ -10,7 +10,7 @@
   - Play Store URL: `https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard`
   - Showcase: `https://infomity.github.io/bangla-keyboard/`
   - Privacy Policy: `https://infomity.github.io/bangla-keyboard/privacy/`
-- **Remogent**: Live on Google Play (`io.github.infomity.remogent`, v0.2.1 Production; v0.2.18 in Play Store Production review; Companion `0.2.42` on npm `@latest` and `@beta`).
+- **Remogent**: Live on Google Play (`io.github.infomity.remogent`, v0.2.37 Production; v0.2.39 on Play Internal; Companion `0.2.48` on npm `@latest` and `@beta`).
   - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.remogent`
   - Showcase: `https://infomity.github.io/remogent/`
   - Privacy Policy: `https://infomity.github.io/remogent/privacy/`
@@ -44,4 +44,4 @@
 
 ## Next Actions / Open Items
 0. **Owner action (cannot be done by an agent):** open `https://infomity.github.io/#toggle-goatcounter` once in each of your own browsers so your visits are not counted, then check stats at `https://infomity.goatcounter.com` (login required). Unverified: dashboard actually receiving hits.
-1. Once `v0.2.18` passes Google Play Production review, update `remogent/index.html` status pill to `v0.2.18 LIVE` and update live capability details if needed.
+1. Keep `remogent/index.html` badges/capabilities synced when future Android Production or `@infomity/remogent@latest` releases ship (next candidate: Companion `0.2.49` and Android `0.2.39`).

@@ -497,7 +497,7 @@
         <li><strong>Host identity:</strong> a self-signed certificate and access token, created when you first run the host.</li>
         <li><strong>Chat history:</strong> a per-session local transcript store (<code>~/.remogent/sessions/</code>, migrated from <code>~/.remogent/sessions.json</code>) so chats can be listed and resumed after a restart. Files are restricted to your user account and capped at up to 500 chats, 30 days and 8 MiB per chat. Persistence can be disabled with <code>--no-persist</code>. When you trigger <em>Import PC sessions</em>, the host reads local Claude Code, Codex CLI or Antigravity CLI transcripts on your computer and saves imported copies into <code>~/.remogent/sessions/</code>.</li>
         <li><strong>Permission rules &amp; attachments:</strong> allow/deny tool rules in <code>~/.remogent/rules.json</code> and phone-sent images/documents in <code>~/.remogent/attachments/</code>.</li>
-        <li><strong>Push notification registry:</strong> when you turn on "Notify me" in the app, your phone's FCM device token is registered with your host in <code>~/.remogent/push.json</code> so it can ping your device when an approval or finished turn occurs while the app is closed. Tokens are pruned automatically when notifications are disabled or invalidated.</li>
+        <li><strong>Push notification registry:</strong> when you turn on "Notify me" in the app, your phone's FCM device token is registered with your host in <code>~/.remogent/push.json</code> so it can ping your device when an approval, finished turn, or quota reset occurs while the app is closed. Tokens are pruned automatically when notifications are disabled or invalidated.</li>
         <li><strong>Log file:</strong> when the autostart service is used, a local log such as <code>~/.remogent/daemon.log</code> (with tokens redacted when viewed in Host Diagnostics).</li>
       </ul>
       <p>
@@ -529,10 +529,10 @@
 
       <h2>6. Third-Party Components and Services</h2>
       <ul>
-        <li><strong>Push Notifications (Google Firebase Cloud Messaging &amp; Stateless Relay):</strong> When you turn on "Notify me" in Settings, the app uses Firebase Cloud Messaging (FCM) to wake your device when an approval is required or a turn finishes while the app is closed.
+        <li><strong>Push Notifications (Google Firebase Cloud Messaging &amp; Stateless Relay):</strong> When you turn on "Notify me" in Settings, the app uses Firebase Cloud Messaging (FCM) to wake your device when an approval is required, a turn finishes, or an enabled quota resets while the app is closed.
           <ul>
             <li><strong>Opt-in only:</strong> Notifications default to off. Firebase auto-initialization is disabled in the app manifest until you explicitly enable "Notify me".</li>
-            <li><strong>Content-free data messages:</strong> Wake-up pings dispatched through the project's stateless push relay (<code>remogent-push.remogent.workers.dev</code>) and Google FCM contain only the event kind ("approval" or "turn") and an opaque session ID. No prompts, chats, code, file paths, model responses, or user identifiers are ever sent to Google or the relay.</li>
+            <li><strong>Content-free data messages:</strong> Wake-up pings dispatched through the project's stateless push relay (<code>remogent-push.remogent.workers.dev</code>) and Google FCM contain only the event kind ("approval", "turn", or "quota_reset") and an opaque session ID or public engine name. No prompts, chats, code, file paths, model responses, or user identifiers are ever sent to Google or the relay.</li>
             <li><strong>Token lifecycle:</strong> An FCM registration token is issued by Google and stored on your PC host. When you turn "Notify me" off, the token is deleted from your device via <code>deleteToken()</code> and unregistered from your host.</li>
             <li>FCM is operated by Google under Google's Privacy Policy (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>).</li>
           </ul>

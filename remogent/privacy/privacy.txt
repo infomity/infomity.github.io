@@ -65,7 +65,7 @@ On your computer (kept by the Remogent Host, entirely under your control):
 
 - Permission rules & attachments: allow/deny tool rules in ~/.remogent/rules.json and phone-sent images/documents in ~/.remogent/attachments/.
 
-- Push notification registry: when you turn on "Notify me" in the app, your phone's FCM device token is registered with your host in ~/.remogent/push.json so it can ping your device when an approval or finished turn occurs while the app is closed. Tokens are pruned automatically when notifications are disabled or invalidated.
+- Push notification registry: when you turn on "Notify me" in the app, your phone's FCM device token is registered with your host in ~/.remogent/push.json so it can ping your device when an approval, finished turn, or quota reset occurs while the app is closed. Tokens are pruned automatically when notifications are disabled or invalidated.
 
 - Log file: when the autostart service is used, a local log such as ~/.remogent/daemon.log (with tokens redacted when viewed in Host Diagnostics).
 
@@ -103,9 +103,9 @@ No camera permission: the app does not request CAMERA. QR codes are read by Goog
 
 6. Third-Party Components and Services
 
-- Push Notifications (Google Firebase Cloud Messaging & Stateless Relay): When you turn on "Notify me" in Settings, the app uses Firebase Cloud Messaging (FCM) to wake your device when an approval is required or a turn finishes while the app is closed.
+- Push Notifications (Google Firebase Cloud Messaging & Stateless Relay): When you turn on "Notify me" in Settings, the app uses Firebase Cloud Messaging (FCM) to wake your device when an approval is required, a turn finishes, or an enabled quota resets while the app is closed.
   * Opt-in only: Notifications default to off. Firebase auto-initialization is disabled in the app manifest until you explicitly enable "Notify me".
-  * Content-free data messages: Wake-up pings dispatched through the project's stateless push relay (remogent-push.remogent.workers.dev) and Google FCM contain only the event kind ("approval" or "turn") and an opaque session ID. No prompts, chats, code, file paths, model responses, or user identifiers are ever sent to Google or the relay.
+  * Content-free data messages: Wake-up pings dispatched through the project's stateless push relay (remogent-push.remogent.workers.dev) and Google FCM contain only the event kind ("approval", "turn", or "quota_reset") and an opaque session ID or public engine name. No prompts, chats, code, file paths, model responses, or user identifiers are ever sent to Google or the relay.
   * Token lifecycle: An FCM registration token is issued by Google and stored on your PC host. When you turn "Notify me" off, the token is deleted from your device via deleteToken() and unregistered from your host.
   * FCM is operated by Google under Google's Privacy Policy (policies.google.com/privacy).
 
