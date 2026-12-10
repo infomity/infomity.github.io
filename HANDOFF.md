@@ -30,15 +30,16 @@
 - `index.html`: Studio hub page with interactive software catalog, hero showcase buttons, and telemetry metrics.
 - `bangla-keyboard/index.html`: Bengali phonetic keyboard product showcase with interactive simulated QWERTY input, Play Store screenshots, and Google Play link.
 - `bangla-keyboard/privacy/index.html` & `privacy.txt`: Standalone privacy policy satisfying Google Play requirements.
-- `remogent/index.html`: AI terminal agent client showcase with 3-step setup guide, Play Store screenshots, and Google Play link.
+- `remogent/index.html`: AI terminal agent client showcase with 3-step setup guide, Play Store screenshots, Google Play link, optimized SEO title/description, and `SoftwareApplication` JSON-LD schema.
 - `remogent/privacy/index.html` & `privacy.txt`: Standalone privacy policy detailing zero telemetry, direct P2P connection, and push notifications.
 - `privacy/index.html`: Studio-wide privacy charter linking to both application-specific disclosures.
+- `sitemap.xml` & `robots.txt`: Root crawl directives and canonical URL sitemap for GitHub Pages (`https://infomity.github.io/sitemap.xml`).
 - `assets/css/style.css`: Unified ZeBeyond / Obsidian dark theme styling and bidirectional scroll-focus transitions (`?v=20261207a`).
 - `assets/js/scroll-focus.js`: Shared dependency-free symmetric center-band scroll-focus controller (`?v=20261204d`).
 
 ## Validation
 - Verified `assets/js/scroll-focus.js` with `node --check` (exit 0).
-- Verified HTML markup integrity across `index.html`, `bangla-keyboard/index.html`, and `remogent/index.html` with Python `HTMLParser` (exit 0).
+- Verified HTML markup integrity and `<link rel="canonical">` presence across all 6 HTML pages (`index.html`, `remogent/index.html`, `bangla-keyboard/index.html`, `privacy/index.html`, `remogent/privacy/index.html`, `bangla-keyboard/privacy/index.html`), JSON-LD `SoftwareApplication` parsing in `remogent/index.html`, and XML validity of `sitemap.xml` (2026-12-10, exit 0).
 - Light/dark contrast rework (2026-12-07): all shipped-token text pairings computed >=4.5:1 in light (pill 6.78, primary 5.48-7.68, badges 6.37-8.06, muted 5.19-5.43) and dark primary 5.83-7.69; CSS braces balanced (257); verified visually via headless Edge screenshots at 1600px in both themes (light catalog cards/badges/filter pills readable; phone widths <500px remain unverifiable headless, as before).
 
 ## Next Actions / Open Items
