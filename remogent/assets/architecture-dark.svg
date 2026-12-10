@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 870" width="1240" height="870" role="img" aria-labelledby="t d">
+<title id="t">Remogent architecture</title>
+<desc id="d">An Android app (chat UI, terminal, approvals, biometric shield, secure storage, attachments, pairing, pinned-TLS WebSocket client) connects directly to a PC host (WSS server, session manager, PTY terminals, local state, Claude, Gemini, Antigravity and Codex adapters, setup and autostart), which drives the Claude Code, Gemini, Antigravity and Codex CLIs and local shells. An optional push relay sends content-free wake-up pings. No cloud relay for chats.</desc>
+<style>:root{--text:#E6EDF3;--muted:#9AA7B5;--line:#8B98A9;--panel:#111827;--panel-s:#334155;--ui-f:#06281F;--ui-s:#34D399;--sec-f:#1B1A4A;--sec-s:#818CF8;--net-f:#08304A;--net-s:#38BDF8;--host-f:#04302D;--host-s:#2DD4BF;--store-f:#3A2A08;--store-s:#FBBF24;--cli-f:#1E293B;--cli-s:#64748B;--cli-t:#F1F5F9;--plan-s:#64748B;}
+text{font-family:Inter,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;fill:var(--text)}
+.h1{font-size:22px;font-weight:700}
+.sub{font-size:13px;fill:var(--muted)}
+.ti{font-size:14.5px;font-weight:600}
+.ti-s{font-size:12.5px;font-weight:600}
+.bd{font-size:12px;fill:var(--muted)}
+.cap{font-size:11px;font-weight:700;letter-spacing:.09em;fill:var(--muted)}
+.mid{text-anchor:middle}
+.oc{fill:var(--cli-t)}
+.ocm{fill:var(--cli-t);opacity:.72}
+.nt{fill:var(--net-s)}
+rect.panel{fill:var(--panel);stroke:var(--panel-s);stroke-width:1.5}
+rect.ui{fill:var(--ui-f);stroke:var(--ui-s);stroke-width:1.5}
+rect.sec{fill:var(--sec-f);stroke:var(--sec-s);stroke-width:1.5}
+rect.net{fill:var(--net-f);stroke:var(--net-s);stroke-width:1.5}
+rect.host{fill:var(--host-f);stroke:var(--host-s);stroke-width:1.5}
+rect.store{fill:var(--store-f);stroke:var(--store-s);stroke-width:1.5}
+rect.cli{fill:var(--cli-f);stroke:var(--cli-s);stroke-width:1.5}
+rect.plan{fill:none;stroke:var(--plan-s);stroke-width:1.5;stroke-dasharray:5 4}
+.ln{stroke:var(--line);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.link{stroke:var(--net-s);stroke-width:3;fill:none;stroke-linecap:round}
+.dash{stroke-dasharray:6 5}
+.ar{fill:var(--line)}
+.arn{fill:var(--net-s)}</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="arn" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<text class="h1" x="30" y="44">Remogent architecture</text>
+<text class="sub" x="30" y="68">Your phone talks directly to your PC: no cloud relay for chats, no account, no telemetry, $0 recurring cost.</text>
+<rect class="panel" x="30" y="100" width="340" height="700" rx="16"/>
+<text class="cap" x="52" y="128">ANDROID APP  ·  KOTLIN  ·  COMPOSE</text>
+<rect class="panel" x="590" y="100" width="420" height="700" rx="16"/>
+<text class="cap" x="612" y="128">PC HOST  ·  NODE.JS  ·  TYPESCRIPT</text>
+<rect class="net" x="52" y="150" width="296" height="76" rx="10"/>
+<text class="ti " x="66" y="172">Remogent client</text>
+<text class="bd " x="66" y="191">OkHttp WSS · pinned cert SHA-256</text>
+<text class="bd " x="66" y="207">Bearer token · heartbeat · alt addresses</text>
+<rect class="sec" x="52" y="246" width="296" height="64" rx="10"/>
+<text class="ti " x="66" y="268">Secure storage</text>
+<text class="bd " x="66" y="287">Android Keystore · AES-256-GCM</text>
+<text class="bd " x="66" y="303">Host profiles · token · cert fingerprint</text>
+<path class="ln" d="M200 246 V228" marker-end="url(#ah)"/>
+<rect class="ui" x="52" y="326" width="296" height="70" rx="10"/>
+<text class="ti " x="66" y="348">Chat-first UI</text>
+<text class="bd " x="66" y="367">Drawer · Markdown · Mermaid · tool cards</text>
+<text class="bd " x="66" y="383">Chips: folder · agent · model · mode</text>
+<rect class="ui" x="52" y="410" width="296" height="60" rx="10"/>
+<text class="ti " x="66" y="432">Terminal</text>
+<text class="bd " x="66" y="451">Interactive PC shells over PTY</text>
+<text class="bd " x="66" y="467">Pick PowerShell · cmd · Git Bash · bash</text>
+<rect class="ui" x="52" y="484" width="296" height="60" rx="10"/>
+<text class="ti " x="66" y="506">Approval sheet</text>
+<text class="bd " x="66" y="525">Allow once · For session · Deny</text>
+<text class="bd " x="66" y="541">Diff preview · notification actions</text>
+<rect class="sec" x="52" y="558" width="296" height="56" rx="10"/>
+<text class="ti " x="66" y="580">Biometric Shield</text>
+<text class="bd " x="66" y="599">Fingerprint / face before risky approvals</text>
+<rect class="ui" x="52" y="628" width="296" height="58" rx="10"/>
+<text class="ti " x="66" y="650">Attachments &amp; file viewer</text>
+<text class="bd " x="66" y="669">Camera · photos · screen capture</text>
+<text class="bd " x="66" y="685">Open PC files linked in replies</text>
+<rect class="ui" x="52" y="700" width="296" height="84" rx="10"/>
+<text class="ti " x="66" y="722">Pairing</text>
+<text class="bd " x="66" y="741">Scan QR (Google code scanner) · deep link</text>
+<text class="bd " x="66" y="757">Manual entry · primary + alt addresses</text>
+<text class="bd " x="66" y="773">Profile saved in Secure storage</text>
+<path class="ln" d="M359 190 V657 M348 361 H359 M348 440 H359 M348 514 H359 M348 586 H359 M348 657 H359"/>
+<path class="link" d="M348 190 H612" marker-end="url(#ahn)"/>
+<text class="ti-s mid" x="480" y="158">WSS · protocol v1</text>
+<text class="bd mid" x="480" y="174">pinned TLS · bearer token</text>
+<text class="bd mid" x="480" y="214">LAN Wi-Fi (QR, mDNS)</text>
+<text class="bd mid" x="480" y="230">Tailscale / WireGuard</text>
+<text class="bd mid" x="480" y="246">USB via adb reverse</text>
+<text class="ti-s mid nt" x="480" y="270">No cloud relay</text>
+<text class="bd mid" x="480" y="300">One socket carries</text>
+<text class="bd mid" x="480" y="316">chat events + PTY bytes</text>
+<path class="ln dash" d="M612 742 H348" marker-end="url(#ah)"/>
+<text class="ti-s mid" x="480" y="714">One-time pairing QR</text>
+<text class="bd mid" x="480" y="730">host · port · token · fp · alt</text>
+<text class="bd mid" x="480" y="764">shown by setup / pair</text>
+<rect class="net" x="612" y="150" width="376" height="72" rx="10"/>
+<text class="ti " x="626" y="172">WSS server</text>
+<text class="bd " x="626" y="191">Self-signed TLS · token auth · protocol v1</text>
+<text class="bd " x="626" y="207">/health endpoint · mDNS beacon</text>
+<path class="ln" d="M703 222 V238" marker-end="url(#ah)"/>
+<path class="ln" d="M897 222 V238" marker-end="url(#ah)"/>
+<rect class="host" x="612" y="238" width="182" height="84" rx="10"/>
+<text class="ti " x="626" y="260">Session manager</text>
+<text class="bd " x="626" y="279">Chats · events · approvals</text>
+<text class="bd " x="626" y="295">Stall watchdog · restore</text>
+<rect class="host" x="806" y="238" width="182" height="84" rx="10"/>
+<text class="ti " x="820" y="260">PTY terminals</text>
+<text class="bd " x="820" y="279">node-pty raw shells</text>
+<text class="bd " x="820" y="295">No approval gate</text>
+<path class="ln" d="M703 322 V338" marker-end="url(#ah)"/>
+<rect class="store" x="612" y="338" width="376" height="52" rx="10"/>
+<text class="ti " x="626" y="360">Local state  ~/.remogent</text>
+<text class="bd " x="626" y="379">Identity (TLS cert + token) · chat transcripts · photos</text>
+<text class="cap" x="612" y="414">ENGINE ADAPTERS</text>
+<rect class="host" x="612" y="424" width="376" height="48" rx="10"/>
+<text class="ti " x="626" y="446">Claude adapter</text>
+<text class="bd " x="626" y="465">stream-json · control requests · --resume</text>
+<rect class="host" x="612" y="478" width="376" height="48" rx="10"/>
+<text class="ti " x="626" y="500">Gemini adapter</text>
+<text class="bd " x="626" y="519">ACP · JSON-RPC 2.0 over stdio</text>
+<rect class="host" x="612" y="532" width="376" height="48" rx="10"/>
+<text class="ti " x="626" y="554">Antigravity adapter</text>
+<text class="bd " x="626" y="573">ACP via agy acp · same dialect</text>
+<rect class="host" x="612" y="586" width="376" height="48" rx="10"/>
+<text class="ti " x="626" y="608">Codex adapter</text>
+<text class="bd " x="626" y="627">app-server · JSON-RPC over stdio</text>
+<path class="ln" d="M612 280 H601 V610"/>
+<path class="ln" d="M601 448 H612" marker-end="url(#ah)"/>
+<path class="ln" d="M601 502 H612" marker-end="url(#ah)"/>
+<path class="ln" d="M601 556 H612" marker-end="url(#ah)"/>
+<path class="ln" d="M601 610 H612" marker-end="url(#ah)"/>
+<rect class="host" x="612" y="700" width="376" height="84" rx="10"/>
+<text class="ti " x="626" y="722">Setup &amp; autostart</text>
+<text class="bd " x="626" y="741">remogent setup · doctor · pair · install · status</text>
+<text class="bd " x="626" y="757">Runs at sign-in, restarts on crash:</text>
+<text class="bd " x="626" y="773">Task Scheduler · launchd · systemd --user</text>
+<text class="cap" x="1060" y="142">OPTIONAL</text>
+<rect class="plan" x="1060" y="150" width="150" height="90" rx="10"/>
+<text class="ti " x="1074" y="172">Push relay</text>
+<text class="bd " x="1074" y="191">Cloudflare Worker</text>
+<text class="bd " x="1074" y="207">content-free FCM ping</text>
+<text class="bd " x="1074" y="223">no prompts or replies</text>
+<path class="ln dash" d="M988 186 H1060" marker-end="url(#ah)"/>
+<text class="bd" x="1060" y="258">wakes the phone via FCM</text>
+<rect class="cli" x="1060" y="270" width="150" height="66" rx="10"/>
+<text class="ti oc" x="1074" y="292">PC shells</text>
+<text class="bd ocm" x="1074" y="311">PowerShell · cmd</text>
+<text class="bd ocm" x="1074" y="327">Git Bash · bash · zsh</text>
+<path class="ln" d="M988 280 H1060" marker-end="url(#ah)"/>
+<text class="cap" x="1060" y="414">ENGINE CLIs</text>
+<rect class="cli" x="1060" y="424" width="150" height="48" rx="10"/>
+<text class="ti oc" x="1074" y="446">Claude Code</text>
+<text class="bd ocm" x="1074" y="465">claude</text>
+<path class="ln" d="M988 448 H1060" marker-end="url(#ah)"/>
+<rect class="cli" x="1060" y="478" width="150" height="48" rx="10"/>
+<text class="ti oc" x="1074" y="500">Gemini CLI</text>
+<text class="bd ocm" x="1074" y="519">gemini</text>
+<path class="ln" d="M988 502 H1060" marker-end="url(#ah)"/>
+<rect class="cli" x="1060" y="532" width="150" height="48" rx="10"/>
+<text class="ti oc" x="1074" y="554">Antigravity CLI</text>
+<text class="bd ocm" x="1074" y="573">agy</text>
+<path class="ln" d="M988 556 H1060" marker-end="url(#ah)"/>
+<rect class="cli" x="1060" y="586" width="150" height="48" rx="10"/>
+<text class="ti oc" x="1074" y="608">Codex CLI</text>
+<text class="bd ocm" x="1074" y="627">codex</text>
+<path class="ln" d="M988 610 H1060" marker-end="url(#ah)"/>
+<rect class="ui" x="30" y="827" width="14" height="14" rx="3"/>
+<text class="bd" x="52" y="839">App UI</text>
+<rect class="sec" x="119.6" y="827" width="14" height="14" rx="3"/>
+<text class="bd" x="141.6" y="839">Security &amp; storage</text>
+<rect class="net" x="288.4" y="827" width="14" height="14" rx="3"/>
+<text class="bd" x="310.4" y="839">Network</text>
+<rect class="host" x="384.59999999999997" y="827" width="14" height="14" rx="3"/>
+<text class="bd" x="406.59999999999997" y="839">Host logic</text>
+<rect class="store" x="500.59999999999997" y="827" width="14" height="14" rx="3"/>
+<text class="bd" x="522.5999999999999" y="839">Local state</text>
+<rect class="cli" x="623.1999999999999" y="827" width="14" height="14" rx="3"/>
+<text class="bd" x="645.1999999999999" y="839">CLI / shell</text>
+<rect class="plan" x="745.8" y="827" width="14" height="14" rx="3"/>
+<text class="bd" x="767.8" y="839">Optional</text>
+</svg>
