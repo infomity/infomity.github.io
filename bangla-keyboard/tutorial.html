@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://infomity.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://infomity.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangla Keyboard Tutorial — Complete Guide & Deep Dive | Infomity</title>
+  <meta name="description" content="Complete tutorial for Bangla Keyboard (Phonetic): phonetic engine internals, features, privacy model, pro tips, troubleshooting, and build instructions. Type how it sounds, get the right spelling.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://infomity.github.io/bangla-keyboard/tutorial.html" />
+  <meta property="og:title" content="Bangla Keyboard Tutorial — Complete Guide & Deep Dive | Infomity">
+  <meta property="og:description" content="Complete tutorial for Bangla Keyboard (Phonetic): phonetic engine internals, features, privacy model, pro tips, troubleshooting, and build instructions.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://infomity.github.io/bangla-keyboard/tutorial.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261207a">
+  <style>
+    .tutorial-content { max-width: 860px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    .tutorial-content h1 { font-size: clamp(1.8rem, 1.4rem + 1.8vw, 2.8rem); line-height: 1.2; margin-bottom: 1rem; }
+    .tutorial-content h2 { font-size: clamp(1.4rem, 1.15rem + 1vw, 1.8rem); margin: 3rem 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--card-border); }
+    .tutorial-content h3 { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem); margin: 2rem 0 0.75rem; }
+    .tutorial-content h4 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--text-secondary); }
+    .tutorial-content p { font-size: 1.02rem; line-height: 1.75; color: var(--text-secondary); margin: 1rem 0; }
+    .tutorial-content code { font-family: var(--font-mono); background: var(--tag-bg); border: 1px solid var(--tag-border); padding: 0.15em 0.45em; border-radius: 4px; font-size: 0.9em; color: var(--accent-color); }
+    .tutorial-content pre { background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.25rem; overflow-x: auto; margin: 1.5rem 0; }
+    .tutorial-content pre code { background: none; border: none; padding: 0; font-size: 0.88rem; line-height: 1.6; color: var(--text-color); }
+    .tutorial-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.92rem; }
+    .tutorial-content th, .tutorial-content td { border: 1px solid var(--card-border); padding: 0.75rem 1rem; text-align: left; }
+    .tutorial-content th { background: var(--tag-bg); color: var(--text-color); font-weight: 600; }
+    .tutorial-content tr:nth-child(even) td { background: var(--bg-secondary); }
+    .tutorial-content ul, .tutorial-content ol { margin: 1rem 0 1rem 1.5rem; line-height: 1.75; }
+    .tutorial-content li { margin: 0.4rem 0; }
+    .tutorial-content blockquote { border-left: 3px solid var(--accent-color); padding-left: 1.25rem; margin: 1.5rem 0; color: var(--text-secondary); font-style: italic; }
+    .tutorial-content .lead { font-size: 1.1rem; color: var(--text-color); line-height: 1.7; margin-bottom: 2rem; }
+    .tutorial-content .toc { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.5rem; margin: 2rem 0; }
+    .tutorial-content .toc h3 { margin-top: 0; font-size: 1.1rem; }
+    .tutorial-content .toc ul { list-style: none; margin-left: 0; }
+    .tutorial-content .toc li { margin: 0.35rem 0; }
+    .tutorial-content .toc a { color: var(--text-secondary); text-decoration: none; }
+    .tutorial-content .toc a:hover { color: var(--accent-color); }
+    .tutorial-content .highlight-box { background: linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(6,182,212,0.08) 100%); border: 1px solid var(--card-border-hover); border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; }
+    .tutorial-content .highlight-box h4 { margin-top: 0; color: var(--accent-color); }
+    .tutorial-content .feature-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .tutorial-content .feature-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.25rem; }
+    .tutorial-content .feature-card h4 { margin-top: 0; color: var(--text-color); }
+    .tutorial-content .kbd { font-family: var(--font-mono); background: var(--tag-bg); border: 1px solid var(--tag-border); padding: 0.15em 0.5em; border-radius: 4px; font-size: 0.85em; }
+    .tutorial-content .version-badge { display: inline-block; background: var(--badge-live-bg); color: var(--badge-live-fg); border: 1px solid var(--badge-live-border); padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; font-family: var(--font-mono); }
+    .tutorial-content hr { border: none; border-top: 1px solid var(--card-border); margin: 3rem 0; }
+    .tutorial-content .back-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; color: var(--accent-color); font-weight: 500; }
+    .tutorial-content .back-link:hover { text-decoration: underline; }
+    .tutorial-content .pro-tip { background: rgba(245,158,11,0.1); border-left: 3px solid var(--kick-amber); padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+    .tutorial-content .pro-tip strong { color: var(--kick-amber); }
+    .tutorial-content .warning-box { background: rgba(239,68,68,0.1); border-left: 3px solid #ef4444; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+    @media (max-width: 640px) {
+      .tutorial-content { padding: 1.5rem 0.75rem 3rem; }
+      .tutorial-content table { font-size: 0.85rem; }
+      .tutorial-content th, .tutorial-content td { padding: 0.5rem 0.75rem; }
+    }
+  </style>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      if ('IntersectionObserver' in window && (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.classList.add('has-scroll-focus');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+<!-- Floating Capsule Navbar -->
+<header class="navbar-wrapper">
+  <div class="navbar-container">
+    <a href="../" class="navbar-brand">
+      <div class="app-icon" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: var(--accent-color);">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+      </div>
+      <div class="navbar-brand-text">
+        <span class="navbar-name">Infomity</span>
+        <span class="navbar-badge">STUDIO &bull; LABS</span>
+      </div>
+    </a>
+
+    <nav class="navbar-links">
+      <a href="../" class="nav-link">Home</a>
+      <a href="../#apps" class="nav-link">All Apps</a>
+      <a href="../remogent/" class="nav-link">Remogent</a>
+      <a href="./" class="nav-link">Bangla Keyboard</a>
+      <a href="./tutorial.html" class="nav-link" style="color: var(--accent-color); font-weight: 600;">Tutorial</a>
+      <a href="./privacy/" class="nav-link" style="color: var(--accent-color); font-weight: 600;">Privacy Policy</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
+        <span id="themeIcon">🌙</span>
+      </button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <article class="tutorial-content">
+    <a href="./" class="back-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      Back to Bangla Keyboard
+    </a>
+
+    <header style="margin-bottom: 2.5rem;">
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <span class="version-badge">v1.0.60</span>
+        <span class="version-badge" style="background: var(--badge-source-bg); color: var(--badge-source-fg); border-color: var(--badge-source-border);">Open Source</span>
+        <span class="version-badge" style="background: var(--badge-release-bg); color: var(--badge-release-fg); border-color: var(--badge-release-border);">Zero Network</span>
+      </div>
+      <h1>Bangla Keyboard (Phonetic) — Complete Tutorial &amp; Deep Dive</h1>
+      <p class="lead">Type <code>ami banglay gan gai</code> → get <strong>আমি বাংলায় গান গাই</strong>. A from-scratch phonetic engine that understands Bangla orthography — not just a character map. 100% offline, zero telemetry, 200k+ word lexicon.</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of Contents">
+      <h3>Table of Contents</h3>
+      <ul>
+        <li><a href="#why">Why This Keyboard Exists</a></li>
+        <li><a href="#philosophy">Core Philosophy</a></li>
+        <li><a href="#features">Feature Tour with Live Examples</a></li>
+        <li><a href="#engine">How the Engine Thinks (Advanced)</a></li>
+        <li><a href="#privacy">Privacy &amp; Offline Guarantee</a></li>
+        <li><a href="#install">Installation &amp; Setup</a></li>
+        <li><a href="#pro-tips">Pro Tips Cheat Sheet</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#build">Building from Source</a></li>
+        <li><a href="#links">Links &amp; Resources</a></li>
+      </ul>
+    </nav>
+
+    <hr>
+
+    <section id="why">
+      <h2>Why This Keyboard Exists</h2>
+      <p>Most Bangla keyboards on Android fall into two camps:</p>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Examples</th><th>The Problem</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fixed-layout</td><td>Bijoy, Munir, Probhat</td><td>Steep learning curve; muscle memory doesn't transfer from QWERTY</td></tr>
+          <tr><td>Phonetic wrappers</td><td>Avro-based forks</td><td>Map characters 1:1, don't understand Bangla orthography rules</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Bangla Keyboard (Phonetic)</strong> takes a third approach: a <strong>from-scratch phonetic engine</strong> (<code>SmartPhoneticEngine.kt</code>) that tokenizes your Roman input, runs a dictionary-aware DFS search over 200,000+ Bangla words, and ranks candidates by real usage frequency. The result: you type <em>how the word sounds</em>, the keyboard figures out the spelling.</p>
+    </section>
+
+    <section id="philosophy">
+      <h2>Core Philosophy</h2>
+      <div class="feature-row">
+        <div class="feature-card">
+          <h4>Lowercase Only</h4>
+          <p>No Shift key in Bangla mode. <code>t</code> = ত/ট, <code>d</code> = দ/ড — the engine decides from context.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Dictionary-First</h4>
+          <p>If a word exists in the bundled frequency list (200k+ words from AI4Bharat IndicCorp v2, CC0), you get the right spelling. If not, sensible fallbacks keep you typing.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Zero Network, Zero Telemetry</h4>
+          <p>No <code>INTERNET</code> permission. Nothing leaves your device. Ever.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Respect Muscle Memory</h4>
+          <p>iPhone UK-style layout, QWERTY for English, swipe space bar to switch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Feature Tour with Live Examples</h2>
+
+      <h3>1. Phonetic Typing That Works</h3>
+      <table>
+        <thead>
+          <tr><th>You Type</th><th>You Get</th><th>Why It's Smart</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ami banglay gan gai</code></td><td>আমি বাংলায় গান গাই</td><td>Full sentence, all ambiguities resolved</td></tr>
+          <tr><td><code>acho</code></td><td>আছো</td><td><code>ch</code> = ছ (not চ) because আছো ≫ আচো in frequency</td></tr>
+          <tr><td><code>kor</code> / <code>boi</code></td><td>কর / বই</td><td><code>o</code> after consonant = silent (halts conjunct)</td></tr>
+          <tr><td><code>kkh</code> / <code>prem</code></td><td>ক্ষ / প্রেম</td><td>Conjuncts form automatically</td></tr>
+          <tr><td><code>bangla</code></td><td>বাংলা</td><td><code>ng</code> = ং before consonant</td></tr>
+          <tr><td><code>bangali</code></td><td>বাঙালি</td><td><code>ng</code> = ঙ before vowel</td></tr>
+          <tr><td><code>dukhi</code></td><td>দুঃখী</td><td><strong>Untyped visarga</strong> ঃ inserted mid-word</td></tr>
+          <tr><td><code>shonge</code></td><td>সঙ্গে</td><td><strong>Untyped conjunct</strong> ঙ্ক (ng + hidden গ) before vowel</td></tr>
+          <tr><td><code>hoyatsap</code></td><td>হোয়াটসঅ্যাপ</td><td><strong>Full vowel</strong> অ্যা after consonant (WhatsApp loanword)</td></tr>
+          <tr><td><code>bishshash</code></td><td>বিশ্বাস</td><td><strong>Silent ব-ফলা</strong> filled from dictionary</td></tr>
+          <tr><td><code>dondo</code></td><td>দ্বন্দ্ব</td><td><strong>ব-ফলা</strong> via <code>o</code> (like typing <code>w</code>)</td></tr>
+          <tr><td><code>pochish</code></td><td>পঁচিশ</td><td><strong>Chandrabindu</strong> ঁ on inherent vowel <code>o</code></td></tr>
+        </tbody>
+      </table>
+      <div class="pro-tip"><strong>Pro tip:</strong> The suggestion strip shows alternatives. Tap any chip to pick it — the keyboard remembers your choice for that spelling (session-only, cleared on "Reset learned words").</div>
+
+      <h3>2. Language Switch: Swipe Space Bar</h3>
+      <ul>
+        <li><strong>Swipe left/right horizontally on the space bar</strong> → toggles Bangla ⇄ English</li>
+        <li>Space bar label shows current mode: <code>EN</code> <code>BN</code></li>
+        <li>Haptic feedback on switch</li>
+        <li><strong>Smart field detection</strong>: Password &amp; email fields → auto English; URL fields → start English, full toggle support</li>
+      </ul>
+
+      <h3>3. Long-Press Power Keys (Bangla Mode)</h3>
+      <table>
+        <thead><tr><th>Key</th><th>Long-Press Gives</th></tr></thead>
+        <tbody>
+          <tr><td><code>t</code></td><td>ট ঠ ৎ (retroflex + khanda-ta)</td></tr>
+          <tr><td><code>d</code></td><td>ড ঢ (retroflex)</td></tr>
+          <tr><td><code>n</code></td><td>ণ ঙ ঞ (nasal variants)</td></tr>
+          <tr><td><code>r</code></td><td>ড় ঢ় (nukta forms)</td></tr>
+          <tr><td><code>.</code> / <code>।</code></td><td><code>। . , ? ! '</code> (punctuation menu)</td></tr>
+          <tr><td><code>৳</code> / <code>$</code></td><td><code>৳ $ € £ ¥</code> (currency menu)</td></tr>
+        </tbody>
+      </table>
+      <div class="pro-tip"><strong>Customizable:</strong> Setup → <em>Long-press symbols preset</em> → <strong>Standard</strong> (digits/symbols on letters) or <strong>Punctuation</strong> (~ <code>`</code> | \ / ^ _ = [ ] ...)</div>
+
+      <h3>4. Emoji Panel (Monochrome Vector, Zero Bloat)</h3>
+      <ul>
+        <li>Tap <code>☺</code> → categorized emoji grid (smileys, animals, food, travel, objects, symbols, flags)</li>
+        <li>Clean category separator line, smooth scrolling</li>
+        <li><strong>Long-press <code>☺</code></strong> → opens Android system keyboard picker (switch to Gboard, Samsung, etc.)</li>
+      </ul>
+
+      <h3>5. Number Row (Optional, Live Toggle)</h3>
+      <ul>
+        <li>Setup → <em>Show number row</em> → adds <code>1–0</code> above letters on <strong>every page</strong></li>
+        <li>Keys keep their size; keyboard height <strong>never changes</strong> between pages</li>
+        <li><strong>Bangla digits</strong>: Toggle <em>Use Bangla digits</em> → labels become <code>০১২৩৪৫৬৭৮৯</code></li>
+        <li>Works in both Bangla and English modes</li>
+      </ul>
+
+      <h3>6. Next-Word Suggestions (Bilingual)</h3>
+      <ul>
+        <li>After a Bangla word + space, strip shows likely next words</li>
+        <li>Built from bundled <strong>bigram list</strong> (<code>bn_next.tsv</code>) — nothing learned from your typing</li>
+        <li>English mode: standard QWERTY suggestions from 82k-word list</li>
+        <li>Toggle off in Setup if you prefer clean strip</li>
+      </ul>
+
+      <h3>7. Typing Helpers You'll Actually Use</h3>
+      <table>
+        <thead><tr><th>Feature</th><th>Trigger</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Double space</td><td>Space twice</td><td><code>.</code> (English) / <code>।</code> (Bangla)</td></tr>
+          <tr><td>Hold Backspace</td><td>Long-press</td><td>Delete char-by-char → then word-by-word (accelerating)</td></tr>
+          <tr><td>Roman fallback chip</td><td>Type unknown word</td><td>Your exact Roman text appears as 3rd suggestion (e.g. <code>hissain</code> → <code>hissain</code> chip)</td></tr>
+          <tr><td>Doubled letters</td><td><code>bhallo</code>, <code>tumii</code>, <code>guloo</code></td><td>Still finds <code>ভালো</code>, <code>তুমি</code>, <code>গুলো</code></td></tr>
+          <tr><td>Backtick separator</td><td><code>kor</code> vs <code>ko`r</code></td><td><code>kor</code> = কর (conjunct), <code>ko`r</code> = কোর (separated)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>8. Themes &amp; Sizing (No Restart Needed)</h3>
+      <table>
+        <thead><tr><th>Setting</th><th>Options</th><th>Live Preview</th></tr></thead>
+        <tbody>
+          <tr><td>Theme</td><td>Light / Dark / System</td><td>Instant</td></tr>
+          <tr><td>Key height</td><td>Small / Normal / Tall</td><td>Instant</td></tr>
+          <tr><td>Key preview bubble</td><td>On / Off</td><td>Instant</td></tr>
+          <tr><td>Key click sound</td><td>On / Off</td><td>Synthesized in-app (works even if system touch sounds off)</td></tr>
+          <tr><td>Haptics</td><td>Light tick (API 27+ <code>KEYBOARD_RELEASE</code>)</td><td>Respects system intensity</td></tr>
+        </tbody>
+      </table>
+
+      <h3>9. Physical Keyboard Support (Bluetooth/USB)</h3>
+      <ul>
+        <li>Letters type <strong>phonetically in Bangla layout</strong> (Space/Backspace work on the composing word)</li>
+        <li>Digits &amp; punctuation type as printed on keys</li>
+        <li>Ctrl/Alt shortcuts, arrows, Enter → pass straight to app</li>
+        <li>Password/raw fields → left to system (no interference)</li>
+        <li><strong>Terminal/PTY apps</strong> (<code>InputType.TYPE_NULL</code>): Direct commit mode, English default, raw <code>KEYCODE_DEL</code>/<code>KEYCODE_ENTER</code></li>
+      </ul>
+
+      <h3>10. Free-Hand Typing Practice (Built-In)</h3>
+      <p>Setup → <strong>Input tests</strong> → <em>Open free-hand test</em></p>
+      <ul>
+        <li>English &amp; Bangla prompts</li>
+        <li>Live <strong>accuracy %</strong> and <strong>WPM</strong> tracking</li>
+        <li>Color-coded feedback (green=correct, red=wrong)</li>
+        <li>Great for building phonetic muscle memory</li>
+      </ul>
+
+      <h3>11. Accessibility (TalkBack Ready)</h3>
+      <ul>
+        <li>Every key has spoken label + click/long-click actions</li>
+        <li>Space bar: "Switch language" action</li>
+        <li>Emoji tabs announce category + selection state</li>
+        <li>Settings gear: "Open settings" action</li>
+      </ul>
+    </section>
+
+    <section id="engine">
+      <h2>How the Engine Thinks (For Curious Minds)</h2>
+      <p>The engine runs <strong>six prioritized search passes</strong> over the tokenized input:</p>
+      <ol>
+        <li><strong>Exact dictionary matches</strong> — prefix DFS, frequency-ranked</li>
+        <li><strong>য-ফলা pass</strong> — untyped <code>য</code> after consonants (<code>shongkha</code> → সংখ্যা)</li>
+        <li><strong>Chandrabindu pass</strong> — untyped <code>ঁ</code> on vowels (<code>bachbo</code> → বাঁচবো)</li>
+        <li><strong>ব-ফলা pass</strong> — <code>o</code> as <code>w</code> (<code>dondo</code> → দ্বন্দ্ব), common words only</li>
+        <li><strong>Visarga pass</strong> — untyped <code>ঃ</code> mid-word (<code>dukhi</code> → দুঃখী), common only</li>
+        <li><strong>ঙ্ক conjunct pass</strong> — <code>ng</code> + untyped <code>গ</code> before vowel (<code>shonge</code> → সঙ্গে)</li>
+      </ol>
+      <p><strong>Fallback layers</strong> (when dictionary has no match):</p>
+      <ul>
+        <li>Loose spelling: <code>bhallo</code> → <code>ভালো</code>, <code>baalo</code> → <code>বালো</code>, <code>shsh</code> collapse</li>
+        <li>Two-word split: <code>bachbona</code> → <code>বাঁচবো না</code> (second half must be very common)</li>
+        <li>Vowel variants enumeration (capped at 16)</li>
+        <li>Retroflex consonant variants (English loanwords: <code>target</code> → টার্গেট)</li>
+        <li>Your typed Roman text as a chip (so names/English words never get stuck)</li>
+      </ul>
+      <div class="pro-tip"><strong>All passes are ordered by priority</strong> — dictionary words never get displaced by guesses.</div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy &amp; Offline Guarantee</h2>
+      <table>
+        <thead><tr><th>Permission / Feature</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><code>INTERNET</code></td><td>❌ Not declared</td></tr>
+          <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>❌ Not declared</td></tr>
+          <tr><td>Analytics/Telemetry</td><td>❌ None</td></tr>
+          <tr><td>Keystroke logging</td><td>❌ Unit test <code>NoKeystrokeLoggingTest</code> enforces this</td></tr>
+          <tr><td>Cloud sync</td><td>❌ None</td></tr>
+          <tr><td>Account required</td><td>❌ None</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Everything runs on-device.</strong> The 200k word list, bigrams, and English dictionary are bundled in the APK (assets). User picks are stored in <code>SharedPreferences</code> (cleared by "Reset learned words").</p>
+    </section>
+
+    <section id="install">
+      <h2>Installation &amp; Setup (2 Minutes)</h2>
+
+      <h3>From Google Play (Recommended)</h3>
+      <ol>
+        <li>Open <a href="https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard" target="_blank" rel="noopener">Play Store listing</a> or visit <a href="https://infomity.github.io/bangla-keyboard/" target="_blank" rel="noopener">infomity.github.io/bangla-keyboard</a></li>
+        <li>Install → Open app → Tap <strong>"Open keyboard settings"</strong></li>
+        <li>Enable <strong>"Bangla Keyboard (Phonetic)"</strong></li>
+        <li>Tap <strong>"Choose input method"</strong> → Select it</li>
+        <li>Done. Open any text field and start typing.</li>
+      </ol>
+
+      <h3>From Source (Dev Build)</h3>
+      <pre><code># Requires: JDK 17, Android SDK (compileSdk 36)
+git clone https://github.com/infomity/bangla-keyboard.git
+cd bangla-keyboard
+./gradlew assembleDebug
+# APK at app/build/outputs/apk/debug/app-debug.apk</code></pre>
+      <p>Package name: <code>com.infomity.banglakeyboard.debug</code> (runs alongside Play version)</p>
+    </section>
+
+    <section id="pro-tips">
+      <h2>Pro Tips Cheat Sheet</h2>
+      <table>
+        <thead><tr><th>Goal</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td>Type English word in Bangla mode</td><td>Just type it — Roman fallback chip appears as 3rd suggestion</td></tr>
+          <tr><td>Force a conjunct</td><td>Use backtick: <code>ko`r</code> → কোর (vs <code>kor</code> → কর)</td></tr>
+          <tr><td>Type khanda-ta (ৎ)</td><td>Long-press <code>t</code> → pick <code>ৎ</code>, or type <code>t`</code> (backtick)</td></tr>
+          <tr><td>Type chandrabindu (ঁ)</td><td>Type <code>^</code> (caret)</td></tr>
+          <tr><td>Type visarga (ঃ)</td><td>Type <code>:</code> (colon)</td></tr>
+          <tr><td>Type hasant (্)</td><td>Type <code>,,</code> (double comma)</td></tr>
+          <tr><td>Switch language fast</td><td>Swipe space bar horizontally</td></tr>
+          <tr><td>Open emoji picker</td><td>Tap <code>☺</code></td></tr>
+          <tr><td>Open system keyboard picker</td><td>Long-press <code>☺</code></td></tr>
+          <tr><td>Clear learned picks</td><td>Setup → <em>Reset learned words</em></td></tr>
+          <tr><td>Practice typing</td><td>Setup → <em>Input tests</em> → <em>Open free-hand test</em></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <table>
+        <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Keyboard doesn't appear in list</td><td>Reboot device; some OEMs need restart after first IME install</td></tr>
+          <tr><td>Suggestions look wrong</td><td>Tap the correct chip once — engine learns for this session</td></tr>
+          <tr><td>Number row missing</td><td>Setup → enable <em>Show number row</em> (applies instantly)</td></tr>
+          <tr><td>Bangla digits not showing</td><td>Setup → enable <em>Use Bangla digits</em> (requires number row ON)</td></tr>
+          <tr><td>Physical keyboard types English in Bangla mode</td><td>Check Setup → <em>Hardware keyboard</em> is enabled (default ON in release)</td></tr>
+          <tr><td>TalkBack doesn't announce keys</td><td>Ensure TalkBack is ON <em>before</em> opening keyboard; some OEMs need accessibility service restart</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="build">
+      <h2>Building from Source (Developers)</h2>
+      <pre><code># Prerequisites
+# - JDK 17 (Microsoft build recommended: C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot)
+# - Android SDK with compileSdk 36, build-tools 36.0.0
+
+# Run all unit tests (250+ tests, including phonetic engine corpus audit)
+./gradlew testDebugUnitTest
+
+# Debug APK
+./gradlew assembleDebug
+
+# Release APK + AAB (requires keystore.properties with signing config)
+./gradlew assembleRelease bundleRelease</code></pre>
+
+      <h3>Test Highlights</h3>
+      <ul>
+        <li><code>PhoneticVocabularyTest</code> — 15 tests, 460+ cases</li>
+        <li><code>PhoneticCommonWordsTest</code> — 8 tests, 206 cases</li>
+        <li><code>PhoneticEdgeCasesAndLoanwordsTest</code> — 8 tests, 113 cases (retroflex, loanwords, OOV)</li>
+        <li><code>TopCorpusAuditTest</code> — 1,999/2,000 top words reachable, 1,998/2,000 in top-3</li>
+      </ul>
+    </section>
+
+    <section id="links">
+      <h2>Links &amp; Resources</h2>
+      <table>
+        <thead><tr><th>Resource</th><th>Link</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Play Store</strong></td><td><a href="https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard" target="_blank" rel="noopener">com.infomity.banglakeyboard</a></td></tr>
+          <tr><td><strong>Website / Landing Page</strong></td><td><a href="https://infomity.github.io/bangla-keyboard/" target="_blank" rel="noopener">infomity.github.io/bangla-keyboard</a></td></tr>
+          <tr><td><strong>GitHub Repo</strong></td><td><a href="https://github.com/infomity/bangla-keyboard" target="_blank" rel="noopener">github.com/infomity/bangla-keyboard</a></td></tr>
+          <tr><td><strong>Privacy Policy</strong></td><td><a href="./privacy/" target="_blank" rel="noopener">PRIVACY_POLICY.md</a></td></tr>
+          <tr><td><strong>Word List Source</strong></td><td>AI4Bharat IndicCorp v2 (CC0) + loanwords — see <code>NOTICE.txt</code></td></tr>
+          <tr><td><strong>Issue Tracker</strong></td><td><a href="https://github.com/infomity/bangla-keyboard/issues" target="_blank" rel="noopener">GitHub Issues</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <footer style="text-align: center; padding: 2rem 0; color: var(--text-muted); font-size: 0.9rem;">
+      <p>Built with Kotlin, Android Views (no Compose), and a lot of late-night phonetic rule debugging.</p>
+      <p><a href="https://github.com/infomity/bangla-keyboard/issues" target="_blank" rel="noopener" style="color: var(--accent-color);">Questions? Open an issue on GitHub.</a></p>
+    </footer>
+  </article>
+</main>
+
+<!-- Modern Engineering Footer -->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="app-icon" style="width: 36px; height: 36px; border-radius: 9px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent-color);">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+      </div>
+      <div>
+        <span class="footer-brand-title">Infomity</span>
+        <span class="footer-brand-subtitle">&copy; 2026 Infomity. Open-Access Software.</span>
+      </div>
+    </div>
+
+    <div class="footer-links-grid">
+      <a href="../" class="footer-link">Studio Home</a>
+      <a href="../#apps" class="footer-link">Apps Catalog</a>
+      <a href="../remogent/" class="footer-link">Remogent</a>
+      <a href="./privacy/" class="footer-link footer-link-highlight">App Privacy Policy</a>
+      <a href="./privacy/privacy.txt" class="footer-link">Raw Policy</a>
+      <a href="https://github.com/infomity" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Org</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMobileMenu() {
+    const container = document.querySelector('.navbar-container');
+    const btn = document.getElementById('mobileMenuBtn');
+    if (!container) return;
+    const isOpen = container.classList.toggle('is-open');
+    if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  document.addEventListener('click', function(e) {
+    const container = document.querySelector('.navbar-container');
+    if (!container || !container.classList.contains('is-open')) return;
+    if (!container.contains(e.target)) {
+      container.classList.remove('is-open');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.querySelectorAll('.navbar-links .nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const container = document.querySelector('.navbar-container');
+      if (container && container.classList.contains('is-open')) {
+        container.classList.remove('is-open');
+        const btn = document.getElementById('mobileMenuBtn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  // Theme toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const html = document.documentElement;
+
+  function updateThemeIcon() {
+    if (html.getAttribute('data-theme') === 'light') {
+      if (themeIcon) themeIcon.textContent = '☀️';
+    } else {
+      if (themeIcon) themeIcon.textContent = '🌙';
+    }
+  }
+  updateThemeIcon();
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      if (html.getAttribute('data-theme') === 'light') {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        html.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      }
+      updateThemeIcon();
+    });
+  }
+</script>
+<script src="../assets/js/scroll-focus.js?v=20261204d"></script>
+<script src="../assets/js/analytics.js?v=20261205b" defer></script>
+</body>
+</html>
