@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    Content-Security-Policy is delivered via meta because GitHub Pages
+    cannot serve custom HTTP response headers. Directives unsupported in
+    meta (frame-ancestors, report-uri, sandbox) are intentionally omitted.
+    Update this block in the four analytics-enabled pages together (the two app privacy pages use a stricter policy).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://infomity.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://infomity.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airgap Keyboard — Private Offline English Keyboard for Android | Infomity</title>
+  <meta name="description" content="Airgap Keyboard is a private English keyboard for Android that works fully offline. No internet permission, no ads, no analytics. Word suggestions, optional auto-correct, emoji, light and dark themes. Coming soon to Google Play.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://infomity.github.io/airgap-keyboard/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Airgap Keyboard — Private Offline English Keyboard for Android | Infomity">
+  <meta property="og:description" content="A private English keyboard that works fully offline and cannot connect to the internet. No ads, no analytics.">
+  <meta property="og:type" content="product">
+  <meta property="og:url" content="https://infomity.github.io/airgap-keyboard/">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261207a">
+
+  <script>
+    // Enforce dark obsidian theme by default unless explicitly toggled to light
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      if ('IntersectionObserver' in window && (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.classList.add('has-scroll-focus');
+      }
+    })();
+  </script>
+
+  <style>
+    @media (min-width: 993px) {
+      .metrics-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 769px) {
+      #screenshotTrack { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Capsule Navbar -->
+  <header class="navbar-wrapper">
+    <div class="navbar-container">
+      <a href="../" class="navbar-brand">
+        <div class="app-icon" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: var(--accent-color);">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="navbar-brand-text">
+          <span class="navbar-name">Infomity</span>
+          <span class="navbar-badge">STUDIO &bull; LABS</span>
+        </div>
+      </a>
+
+      <nav class="navbar-links">
+        <a href="../" class="nav-link">Home</a>
+        <a href="../#apps" class="nav-link">All Apps</a>
+        <a href="../bangla-keyboard/" class="nav-link">Bangla Keyboard</a>
+        <a href="../remogent/" class="nav-link">Remogent</a>
+        <a href="#screenshots" class="nav-link">Screenshots</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="./privacy/" class="nav-link" style="color: var(--accent-color); font-weight: 600;">Privacy Policy</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section style="text-align: center; max-width: 860px; margin: 2rem auto 3.5rem auto;">
+
+      <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>COMING SOON ON GOOGLE PLAY &bull; ZERO NETWORK PERMISSIONS</span>
+        </div>
+      </div>
+
+      <h1 class="gradient-text" style="font-size: clamp(2.15rem, 1.35rem + 2.6vw, 3.4rem); line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.035em;">
+        A keyboard that cannot connect to the internet
+      </h1>
+
+      <p style="font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.35rem); color: var(--text-secondary); line-height: 1.7; max-width: 720px; margin: 0 auto 2.25rem auto;">
+        Airgap Keyboard is a private English keyboard for Android that works fully offline. It has no internet permission, so it cannot send what you type off your device. No ads, no accounts, no analytics.
+      </p>
+
+      <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem;">
+        <span class="btn-glow" role="note" style="cursor: default;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 01-.61-1.614V3.428c0-.62.226-1.19.609-1.614zm11.605 11.608l2.259 2.258-12.02 6.94 9.761-9.198zm0-2.844L5.453 1.38l12.02 6.94-2.259 2.258zm1.436 1.422l3.414 1.972a1.88 1.88 0 010 3.256l-3.414 1.972-2.348-2.348 2.348-2.852z"/>
+          </svg>
+          <span>Coming soon on Google Play</span>
+        </span>
+
+        <a href="#screenshots" class="btn-glass">
+          <span>See screenshots</span>
+          <span>&darr;</span>
+        </a>
+
+        <a href="./privacy/" class="btn-card" style="padding: 0.75rem 1.25rem; font-size: 0.92rem;">
+          <span>Privacy Policy</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- App Screenshots Showcase -->
+    <section id="screenshots" style="margin: 5rem 0;">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 2.25rem auto;">
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.65rem;">See Airgap Keyboard in Action</h2>
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin: 0;">
+          Click or swipe any screen to inspect it full-size.
+        </p>
+      </div>
+
+      <div class="screenshot-showcase-shell">
+        <div class="screenshot-track" id="screenshotTrack" role="region" aria-label="Airgap Keyboard Play Store screenshots">
+          <button type="button" class="screenshot-card" data-title="Private by design" data-caption="Setup screen with options. No internet permission at all">
+            <div class="screenshot-bezel"><img src="./screenshots/01-private-by-design.png" alt="Private by design: Setup screen with options. No internet permission at all" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Type faster" data-caption="Word suggestions as you type, with optional auto-correct">
+            <div class="screenshot-bezel"><img src="./screenshots/02-type-faster.png" alt="Type faster: Word suggestions as you type, with optional auto-correct" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Easy on the eyes" data-caption="Light and dark themes">
+            <div class="screenshot-bezel"><img src="./screenshots/03-dark-theme.png" alt="Easy on the eyes: Light and dark themes" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Numbers and symbols" data-caption="Everything a tap away">
+            <div class="screenshot-bezel"><img src="./screenshots/04-numbers-symbols.png" alt="Numbers and symbols: Everything a tap away" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Emoji built in" data-caption="Organised by category">
+            <div class="screenshot-bezel"><img src="./screenshots/05-emoji.png" alt="Emoji built in: Organised by category" loading="lazy"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <div class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-label">Network Permissions</div>
+        <div class="metric-value">0</div>
+        <p class="metric-desc">The internet permission is not requested, so the app cannot open a connection.</p>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Data Collected</div>
+        <div class="metric-value">None</div>
+        <p class="metric-desc">No personal data, device identifiers, analytics or crash reports.</p>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Ads &amp; Trackers</div>
+        <div class="metric-value">0</div>
+        <p class="metric-desc">No advertising and no third-party tracking code.</p>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div id="features" style="margin-top: 5rem;">
+      <div style="text-align: center; max-width: 650px; margin: 0 auto 3rem auto;">
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Private by design</h2>
+        <p style="color: var(--text-secondary); font-size: 1.05rem;">
+          Everything Airgap Keyboard does happens on your device.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--kick-emerald);">
+              🚫
+            </div>
+            <h3 style="font-size: 1.15rem;">Cannot go online</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">NO INTERNET PERMISSION</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            The app does not request the internet permission, so Android does not let it open a connection at all. There are no ads, no accounts, no analytics and no crash reporting. You can confirm it yourself in the app permissions screen in Android settings.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: var(--kick-cyan);">
+              ⌨️
+            </div>
+            <h3 style="font-size: 1.15rem;">Suggestions and auto-correct</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">ON-DEVICE WORD LIST</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            Word suggestions come from a word list bundled inside the app. Auto-correct is optional and fixes likely typos; one Backspace brings back exactly what you typed.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: var(--kick-amber);">
+              🧠
+            </div>
+            <h3 style="font-size: 1.15rem;">Learns privately</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">STAYS ON YOUR DEVICE</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            Words you use and where your thumb tends to land are remembered only in the app’s private storage. Cloud backup is off, and one button, Reset learned words and touch, erases it all.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: var(--kick-purple);">
+              🔐
+            </div>
+            <h3 style="font-size: 1.15rem;">Careful with sensitive fields</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">PASSWORDS AND URLS</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            In password and URL fields, and in fields that ask for no suggestions, the keyboard offers no suggestions, does not auto-correct and remembers nothing.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: var(--kick-pink);">
+              😀
+            </div>
+            <h3 style="font-size: 1.15rem;">Everyday essentials</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">EMOJI, NUMBERS, THEMES</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            An optional number row, symbols a tap away, an emoji panel organised by category, light and dark themes, and optional key sound and vibration.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--kick-emerald);">
+              🎯
+            </div>
+            <h3 style="font-size: 1.15rem;">Free-hand typing practice</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">BUILT-IN TEST</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            A built-in practice screen lets you try the keyboard and check your accuracy without leaving the app.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Availability -->
+    <section style="margin: 6rem auto 4rem auto; max-width: 720px; text-align: center;">
+      <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Availability</h2>
+      <p style="color: var(--text-secondary); font-size: 1.02rem; line-height: 1.7;">
+        Airgap Keyboard is being tested and is coming soon to Google Play. It runs on Android 7.0 and newer. Read the full <a href="./privacy/">privacy policy</a>, or contact the publisher at <a href="mailto:infomity.inc@gmail.com">infomity.inc@gmail.com</a>.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="app-icon" style="width: 36px; height: 36px; border-radius: 9px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent-color);">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <span class="footer-brand-title">Infomity</span>
+          <span class="footer-brand-subtitle">&copy; 2026 Infomity.</span>
+        </div>
+      </div>
+
+      <div class="footer-links-grid">
+        <a href="../" class="footer-link">Studio Home</a>
+        <a href="../#apps" class="footer-link">Apps Catalog</a>
+        <a href="../bangla-keyboard/" class="footer-link">Bangla Keyboard</a>
+        <a href="../remogent/" class="footer-link">Remogent</a>
+        <a href="./privacy/" class="footer-link footer-link-highlight">App Privacy Policy</a>
+        <a href="./privacy/privacy.txt" class="footer-link">Raw Policy</a>
+        <a href="https://github.com/infomity" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Org</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox -->
+  <div id="screenshotLightbox" class="screenshot-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="screenshot-lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <div class="screenshot-lightbox-stage">
+      <button type="button" class="screenshot-lightbox-step" id="lightboxPrev" aria-label="Previous screenshot">&#8592;</button>
+      <img id="lightboxImg" class="screenshot-lightbox-img" src="" alt="">
+      <button type="button" class="screenshot-lightbox-step" id="lightboxNext" aria-label="Next screenshot">&#8594;</button>
+    </div>
+    <div class="screenshot-lightbox-meta">
+      <div id="lightboxTitle" style="font-weight: 700; font-size: 1.05rem; color: #f8fafc;"></div>
+      <div id="lightboxCaption" style="font-size: 0.88rem; color: #94a3b8; margin-top: 0.25rem;"></div>
+    </div>
+  </div>
+
+  
+  <script>
+    function toggleMobileMenu() {
+      const container = document.querySelector('.navbar-container');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!container) return;
+      const isOpen = container.classList.toggle('is-open');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    document.addEventListener('click', function(e) {
+      const container = document.querySelector('.navbar-container');
+      if (!container || !container.classList.contains('is-open')) return;
+      if (!container.contains(e.target)) {
+        container.classList.remove('is-open');
+        const btn = document.getElementById('mobileMenuBtn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.querySelectorAll('.navbar-links .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const container = document.querySelector('.navbar-container');
+        if (container && container.classList.contains('is-open')) {
+          container.classList.remove('is-open');
+          const btn = document.getElementById('mobileMenuBtn');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+
+    function updateThemeIcon() {
+      if (html.getAttribute('data-theme') === 'light') {
+        if (themeIcon) themeIcon.textContent = '☀️';
+      } else {
+        if (themeIcon) themeIcon.textContent = '🌙';
+      }
+    }
+    updateThemeIcon();
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        if (html.getAttribute('data-theme') === 'light') {
+          html.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          html.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+        }
+        updateThemeIcon();
+      });
+    }
+
+    // Screenshot lightbox
+    (function() {
+      const cards = Array.from(document.querySelectorAll('#screenshotTrack .screenshot-card'));
+      const box = document.getElementById('screenshotLightbox');
+      const img = document.getElementById('lightboxImg');
+      const titleEl = document.getElementById('lightboxTitle');
+      const capEl = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      if (!cards.length || !box || !img) return;
+
+      let active = 0;
+      let touchStartX = null;
+
+      function showAt(idx) {
+        active = (idx + cards.length) % cards.length;
+        const card = cards[active];
+        const cardImg = card.querySelector('img');
+        img.src = cardImg ? cardImg.src : '';
+        img.alt = cardImg ? cardImg.alt : '';
+        titleEl.textContent = card.dataset.title || '';
+        capEl.textContent = card.dataset.caption || '';
+        box.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBox() {
+        box.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach((card, i) => card.addEventListener('click', () => showAt(i)));
+      if (closeBtn) closeBtn.addEventListener('click', closeBox);
+      if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showAt(active - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showAt(active + 1); });
+      box.addEventListener('click', (e) => { if (e.target === box) closeBox(); });
+
+      box.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 45) showAt(active + (dx < 0 ? 1 : -1));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!box.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeBox();
+        else if (e.key === 'ArrowLeft') showAt(active - 1);
+        else if (e.key === 'ArrowRight') showAt(active + 1);
+      });
+    })();
+  </script>
+  <script src="../assets/js/scroll-focus.js?v=20261204d"></script>
+  <script src="../assets/js/analytics.js?v=20261205b" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+Privacy Policy - Airgap Keyboard
+Publisher: Infomity
+Package: io.github.infomity.airgapkeyboard
+Effective date: December 13, 2026
+Web version: https://infomity.github.io/airgap-keyboard/privacy/
+
+SUMMARY
+Airgap Keyboard is an English keyboard for Android that works fully offline. It does not collect, transmit, or share your personal data or anything you type. The few things it keeps (settings, words it learns from you, and where your thumb usually lands) stay on your device and can be erased at any time.
+
+1. WHAT THE APP DOES WITH WHAT YOU TYPE
+- Everything you type is processed locally on your device, only to suggest words, correct likely typos, and place your taps on the right key.
+- Typed text, suggestions, and the words you pick are never sent to us or to anyone else.
+- The app has no internet permission and makes no network connections. It cannot send data off your device.
+- To rank suggestions, the app remembers words you have typed or picked from the suggestion strip, in a list kept only in the app's private storage (up to 3,000 words, least recently used dropped first). A word that is not in the bundled dictionary is only suggested after you have typed it twice or picked it once. The app also remembers corrections you made yourself (up to 500 entries) so it does not repeat a fix you undid. Both lists can be erased at any time with "Reset learned words and touch" in the app's Setup screen.
+- In password and URL fields, and in fields that ask for no suggestions, the app does not offer suggestions, does not auto-correct, and does not remember what you type.
+- The app never writes the text you type to any log.
+
+2. DATA STORED ON YOUR DEVICE
+The app saves only the following, in private app storage on your device: your settings (number row, vibration, key sound, key preview, double-space full stop, auto-correct, adaptive touch, long-press symbol options, keyboard theme, key height), your recently used emoji, the learned words and corrections described above, and a small set of numbers describing the average offset of your taps for each key (no text). None of it leaves your device, and it is removed when you uninstall the app. Automatic cloud backup of app data is disabled.
+
+3. DATA WE COLLECT
+None. We do not collect personal information, device identifiers, location, contacts, usage analytics, or crash reports. The app contains no advertising, no analytics, and no third-party tracking code.
+
+4. PERMISSIONS
+The app requests no permissions beyond the standard ability to act as a keyboard (input method) that you enable yourself in Android settings. In particular it does not request the internet permission.
+
+5. WORD LIST
+Suggestions come from a word list bundled inside the app, so no lookups happen online. See "Third-party notices" in the app for the word list's source and license.
+
+6. CHILDREN
+The app does not knowingly collect any information from anyone, including children.
+
+7. VERIFICATION
+You can check the key claim yourself: the app's AndroidManifest.xml (for example, after unpacking the APK with apktool, or by viewing the app's permissions in Android settings) shows that the internet permission is not requested. A network monitor such as PCAPdroid will show no traffic from the app.
+
+8. CHANGES
+If this policy changes, the updated version will be posted at this address with a new effective date.
+
+9. CONTACT
+Publisher: Infomity
+Email: infomity.inc@gmail.com
+Website: https://infomity.github.io/
