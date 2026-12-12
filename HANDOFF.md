@@ -6,7 +6,7 @@
 - **Brand Identity**: Obsidian dark aesthetic, zero telemetry, edge-native compute, complete user sovereignty, zero ads/trackers.
 
 ## Current Status
-- **Bengal Keyboard**: Live on Google Play (`com.infomity.banglakeyboard`, v1.0.52).
+- **Bengal Keyboard**: Live on Google Play (`com.infomity.banglakeyboard`, v1.0.72; showcase badge and tutorial badge updated 2026-12-12, plus one sentence on optional English auto-correct in the phonetic card).
   - Play Store URL: `https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard`
   - Showcase: `https://infomity.github.io/bangla-keyboard/`
   - Privacy Policy: `https://infomity.github.io/bangla-keyboard/privacy/`
