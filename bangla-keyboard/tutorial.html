@@ -229,7 +229,8 @@
           <tr><td><code>d</code></td><td>ড ঢ (retroflex)</td></tr>
           <tr><td><code>n</code></td><td>ণ ঙ ঞ (nasal variants)</td></tr>
           <tr><td><code>r</code></td><td>ড় ঢ় (nukta forms)</td></tr>
-          <tr><td><code>.</code> / <code>।</code></td><td><code>। . , ? ! '</code> (punctuation menu)</td></tr>
+          <tr><td><code>.</code> / <code>।</code></td><td><code>,</code> (types a comma directly; the hint sits in the key's corner)</td></tr>
+          <tr><td><code>s</code> / <code>f</code> / <code>g</code> / <code>z</code></td><td><code>ঁ</code> / <code>ঃ</code> / <code>্</code> / <code>`</code> (chandrabindu, visarga, hasant, separator)</td></tr>
           <tr><td><code>৳</code> / <code>$</code></td><td><code>৳ $ € £ ¥</code> (currency menu)</td></tr>
         </tbody>
       </table>
@@ -267,6 +268,8 @@
           <tr><td>Roman fallback chip</td><td>Type unknown word</td><td>Your exact Roman text appears as 3rd suggestion (e.g. <code>hissain</code> → <code>hissain</code> chip)</td></tr>
           <tr><td>Doubled letters</td><td><code>bhallo</code>, <code>tumii</code>, <code>guloo</code></td><td>Still finds <code>ভালো</code>, <code>তুমি</code>, <code>গুলো</code></td></tr>
           <tr><td>Backtick separator</td><td><code>kor</code> vs <code>ko`r</code></td><td><code>kor</code> = কর (conjunct), <code>ko`r</code> = কোর (separated)</td></tr>
+          <tr><td>English auto-correct (optional)</td><td>Setup → <em>auto-correct</em> (off by default), then Space or punctuation in English mode</td><td>Fixes confident typos and neighbour-key slips (<code>hoq</code> → <code>how</code>, <code>thw</code> → <code>the</code>). One Backspace undoes it and that word is not corrected again. Skipped in password, URL, e-mail and terminal fields.</td></tr>
+          <tr><td>Auto-space take-back</td><td>Pick a chip, then type <code>. , ! ? ; :</code> or <code>।</code></td><td>The space the chip added is removed so punctuation sits next to the word</td></tr>
         </tbody>
       </table>
 
@@ -396,6 +399,7 @@ cd bangla-keyboard
           <tr><td>Keyboard doesn't appear in list</td><td>Reboot device; some OEMs need restart after first IME install</td></tr>
           <tr><td>Suggestions look wrong</td><td>Tap the correct chip once — engine learns for this session</td></tr>
           <tr><td>Number row missing</td><td>Setup → enable <em>Show number row</em> (applies instantly)</td></tr>
+          <tr><td>English auto-correct doesn't act</td><td>It is off by default: Setup → turn on the auto-correct switch. It only acts on Space/punctuation in English mode and never on words it knows or that you undid before.</td></tr>
           <tr><td>Bangla digits not showing</td><td>Setup → enable <em>Use Bangla digits</em> (requires number row ON)</td></tr>
           <tr><td>Physical keyboard types English in Bangla mode</td><td>Check Setup → <em>Hardware keyboard</em> is enabled (default ON in release)</td></tr>
           <tr><td>TalkBack doesn't announce keys</td><td>Ensure TalkBack is ON <em>before</em> opening keyboard; some OEMs need accessibility service restart</td></tr>
