@@ -435,8 +435,8 @@
         <div class="meta-tags">
           <span class="meta-tag"><strong>Package:</strong> com.infomity.banglakeyboard</span>
           <span class="meta-tag"><strong>Publisher:</strong> Infomity</span>
-          <span class="meta-tag"><strong>Effective Date:</strong> November 9, 2026</span>
-          <span class="meta-tag"><strong>Target API:</strong> Android 8.0+ (API 26+)</span>
+          <span class="meta-tag"><strong>Effective Date:</strong> December 15, 2026</span>
+          <span class="meta-tag"><strong>Supported:</strong> Android 5.0+ (API 21+)</span>
         </div>
       </header>
 
@@ -458,7 +458,7 @@
           </div>
           <div class="summary-item">
             <strong>🔒 No Keystroke Logging</strong>
-            What you type is processed in memory for rendering and is never written to disk. Only the suggestions you tap are remembered, privately on your device, and you can erase them with <em>Reset learned words</em>.
+            The app keeps no log of what you type or of your keystroke order. It remembers single words you pick or type, plus a few touch numbers, only in private storage on your device, and you can erase it with <em>Reset learned words and touch</em>.
           </div>
           <div class="summary-item">
             <strong>📦 100% Offline Vocabulary</strong>
@@ -477,7 +477,7 @@
         Unlike many modern keyboards that transmit user telemetry to remote cloud servers for analysis, <strong>Bangla Keyboard does not collect, record, transmit, share, or sell any personal information or usage statistics</strong>. Specifically:
       </p>
       <ul>
-        <li><strong>Keystroke &amp; Input Text:</strong> We do not log, store, or monitor any text, passwords, credit card numbers, personal communications, or search queries you type.</li>
+        <li><strong>Keystroke &amp; Input Text:</strong> We do not log or monitor the text you type, your keystroke order, passwords, credit card numbers, personal communications, or search queries. The only typed items kept are single words saved for suggestions, in private storage on your device (see section 3), never from password, e-mail or URL fields.</li>
         <li><strong>Personal Identifiers:</strong> We do not collect names, email addresses, phone numbers, contacts, device identifiers (IMEI, Android ID, MAC address), or IP addresses.</li>
         <li><strong>Location Data:</strong> The application does not request or access GPS, coarse location, or cell-tower data.</li>
         <li><strong>Usage Analytics:</strong> We do not collect behavioral telemetry, session duration, keypress counts, or feature interaction metrics.</li>
@@ -485,11 +485,12 @@
 
       <h2>2. Device Permissions Declaration</h2>
       <p>
-        To ensure complete auditability, the application requests <strong>only the minimum system permissions</strong> required to operate as an Android Input Method Editor (IME):
+        To ensure complete auditability, the application requests <strong>no Android system permissions</strong> (no internet, storage, contacts, location, microphone or vibration permission). It only runs as an Android Input Method Editor (IME) that you enable yourself in Android settings:
       </p>
       <ul>
-        <li><code>android.permission.VIBRATE</code> — <em>(Optional)</em> Used exclusively to provide haptic tactile feedback when physical key touches occur. This is managed locally by Android's <code>Vibrator</code> service.</li>
-        <li><code>android.permission.WAKE_LOCK</code> — <em>(System standard)</em> Handled by the Android OS framework to keep the keyboard UI responsive during active typing.</li>
+        <li><strong>No system permission entries:</strong> our own <code>AndroidManifest.xml</code> contains no <code>uses-permission</code> entries.</li>
+        <li><strong>One internal library entry:</strong> the built app also contains a single permission entry named after the app's own package (<code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), added automatically by a standard Android library (AndroidX) so the app can receive its own internal messages. It gives access to nothing on your device.</li>
+        <li><strong>Key vibration:</strong> Optional haptic feedback uses Android's built-in touch feedback, which needs no permission, and can be switched off in Settings.</li>
       </ul>
       <p>
         <strong>Network Permission Absence:</strong> Neither <code>android.permission.INTERNET</code> nor <code>android.permission.ACCESS_NETWORK_STATE</code> is present in our manifest. As a result, the Android operating system enforces a strict sandbox boundary that physically prevents the app from creating network sockets, DNS queries, or background web requests.
@@ -502,10 +503,14 @@
       <ul>
         <li><strong>Ephemeral RAM Processing:</strong> When you press keys (e.g. <code>a</code>-<code>m</code>-<code>i</code>), the characters are processed in local volatile RAM by the <code>InputMethodService</code> to compute candidate Bengali matches (<code>আমি</code>, <code>আমরা</code>).</li>
         <li><strong>Offline Pre-compiled Dictionary:</strong> Word suggestions are drawn from an internal static database derived from the CC0-licensed <strong>AI4Bharat IndicCorp v2</strong> corpus. No queries leave your phone.</li>
-        <li><strong>Automatic Discard:</strong> Once a word is committed to your active text field, intermediate buffer state is cleared from memory. The text you type is never written to disk.</li>
-        <li><strong>Suggestions You Pick:</strong> Words you tap in the suggestion strip are remembered in the app's private storage (at most 500 entries) so the same choice is offered first next time. They are never sent anywhere and can be erased at any time with <em>Reset learned words</em> in the Setup screen. Words you merely type are not recorded.</li>
+        <li><strong>Automatic Discard:</strong> Once a word is committed to your active text field, the intermediate keystroke buffer is cleared from memory. The app keeps no log of your text or keystroke order. The only typed items it saves are single words, as described below.</li>
+        <li><strong>Words You Pick or Type:</strong> Words you tap in the suggestion strip are remembered in the app's private storage (up to 500 picks) so the same choice is offered first next time. Words you commit by typing (Space or Enter) are also saved, separately for Bangla and English (up to 3,000 words per language); a word that is not in the built-in word list is only offered back once you have typed it a second time or picked it. Only single words are saved, never sentences or surrounding text, and nothing is saved from password, e-mail, URL, terminal-style or "no suggestions" fields. Nothing is ever sent anywhere.</li>
+        <li><strong>English Corrections:</strong> If you erase an English word and retype a similar one (for example "form" retyped as "from"), the pair is saved (up to 500 pairs) and may be offered after it has happened twice. English words you restore with Backspace after an auto-correction are saved too, so they are not corrected again.</li>
+        <li><strong>Adaptive Touch:</strong> Three numbers are saved: how many taps have been seen and the average sideways and vertical offset of your taps from the key centres. No letters or key order are stored. It can be switched off in Setup.</li>
+        <li><strong>Custom Phonetic Map:</strong> If you import a CSV/TSV file in Setup, its pairs are copied into private app storage (up to 2 MB is read). The app never reads other files.</li>
         <li><strong>Next-Word Suggestions:</strong> These come from a word-pair list bundled with the app. Nothing is learned from your typing for them.</li>
-        <li><strong>Other Items Kept On Your Device:</strong> Your settings (number row, Bangla digits, key vibration, key sound, key preview, next-word suggestions, double space, keyboard theme and key height), your last language mode, and your recently used emoji (up to 24). All of it stays in private app storage, is removed when you uninstall the app, and cloud backup of app data is disabled.</li>
+        <li><strong>Settings and Other Items:</strong> Your settings (number row, Bangla digits, key vibration, key sound, key preview, next-word suggestions, double space, English auto-correct, adaptive touch, long-press symbols and hints, symbol layout, keyboard theme and key height), your last language mode, your recently used emoji (up to 24), and a small generated key-click sound file in the app cache.</li>
+        <li><strong>Where It Lives and How to Erase It:</strong> All of the above stays in private app storage, is removed when you uninstall the app, and cloud backup of app data is disabled. In Setup, <em>Reset learned words and touch</em> erases the picks, learned words, saved corrections, restored-word list and touch numbers, and <em>Reset map</em> erases the imported phonetic map.</li>
       </ul>
 
       <h2>4. Sensitive Field Protection (Passwords, PINs &amp; Phone Fields)</h2>
@@ -527,6 +532,9 @@
         <li>Analytics frameworks (Google Firebase Analytics, Mixpanel, AppsFlyer, Segment, etc.)</li>
         <li>Cloud crash reporting tools that scrape logcat (Crashlytics, Sentry, Bugsnag)</li>
       </ul>
+      <p>
+        If you have chosen to share usage and diagnostics data with Google on your device, Google Play may give us anonymous crash and performance summaries. The app itself sends nothing.
+      </p>
 
       <h2>6. Children's Online Privacy Protection (COPPA &amp; GDPR-K)</h2>
       <p>
