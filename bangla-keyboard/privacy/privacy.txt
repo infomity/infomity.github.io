@@ -13,10 +13,10 @@ SUMMARY
 Bangla Keyboard works entirely on your device. It does not collect,
 transmit, or share your personal data, keystrokes, credentials, or anything
 you type. To make suggestions better for you, it keeps a few things in
-private storage on your device: your settings, the words you type and pick,
-and how your thumb lands on the keys. None of it ever leaves your device and
-you can erase it (see section 5). The application requests no Android system
-permissions and makes zero internet connections.
+private storage on your device: your settings and the words you type and
+pick. None of it ever leaves your device and you can erase it (see
+section 5). The application requests no Android system permissions and
+makes zero internet connections.
 
 
 1. WHAT THE APP DOES WITH WHAT YOU TYPE
@@ -69,16 +69,12 @@ app storage on your device (outside the fields listed in section 2):
   500 pairs) and may be offered as a suggestion after it has happened twice.
   English words you restore with Backspace after an auto-correction are saved
   too, so the app does not correct them again.
-- How your thumb lands (Adaptive touch): three numbers only, namely how many
-  taps have been seen and the average sideways and vertical offset of your
-  taps from the key centres. No letters or key order are stored. This can be
-  switched off in Setup.
 - A custom phonetic map you import: if you import a CSV/TSV file in Setup, its
   pairs are copied into private app storage (up to 2 MB is read). The app
   never reads other files.
 - Your settings: number row, Bangla digits, key vibration, key sound, key
   preview bubble, next-word suggestions, double-space full stop, English
-  auto-correct, adaptive touch, long-press symbols and hints, symbol layout,
+  auto-correct, long-press symbols and hints, symbol layout,
   keyboard theme (system, light or dark) and key height
 - Your last selected language mode (Bangla or English)
 - Your recently used emoji (up to 24)
@@ -91,10 +87,10 @@ disabled.
 
 5. ERASING WHAT THE APP LEARNED
 -------------------------------
-In the Setup screen, "Reset learned words and touch" erases the picks, the
-learned Bangla and English words, the saved corrections, the restored-word
-list and the adaptive-touch numbers. "Reset map" erases the imported phonetic
-map. Uninstalling the app removes everything.
+In the Setup screen, "Reset learned words" erases the picks, the learned
+Bangla and English words, the saved corrections and the restored-word list.
+"Reset map" erases the imported phonetic map. Uninstalling the app removes
+everything.
 
 
 6. OFFLINE DICTIONARY & WORD LIST
