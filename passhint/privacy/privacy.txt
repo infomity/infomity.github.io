@@ -1,0 +1,48 @@
+Privacy Policy - PassHint
+Publisher: Infomity
+Package: io.github.infomity.passhint
+Effective date: December 20, 2026
+Web version: https://infomity.github.io/passhint/privacy/
+
+SUMMARY
+PassHint is an Android app that helps you remember which password you used on a site. It does not collect, transmit, or share your personal data or anything you save in it. Everything it keeps stays on your device, encrypted.
+
+1. WHAT THE APP STORES
+The entries you type in are stored only on your device: the website, your login id, a password hint, tags and notes. They are kept in an encrypted database, and the encryption key is protected by the Android Keystore. Your settings (theme, and whether unmasked hints are allowed) are kept in the app's private storage.
+PassHint is designed for masked hints, where a * replaces some characters (for example m*pa**d). In Settings you can choose to allow full, unmasked hints. If you do, whatever you type is stored the same way, encrypted on your device only. What you store is your choice.
+
+2. DATA WE COLLECT
+None. We do not collect personal information, device identifiers, location, contacts, usage analytics, or crash reports. The app contains no advertising, no analytics, and no third-party tracking code. We never receive your entries.
+
+3. NETWORK ACCESS
+The app does not request the internet permission, so Android does not let it open a network connection. It has no accounts and no cloud sync.
+
+4. PERMISSIONS
+- Biometric and fingerprint (USE_BIOMETRIC, USE_FINGERPRINT): used only to show the Android unlock prompt (fingerprint, face or screen lock). Your biometric data is handled by Android and never reaches the app.
+The app requests no other permissions. In particular it does not request the internet permission or storage access.
+
+5. SHARING, COPYING, IMPORT AND EXPORT
+- Share to PassHint: if you share text (such as a website) from another app to PassHint, it is used to fill in the website field of a new entry. Nothing is saved until you save the entry.
+- Copy buttons: when you tap Copy next to a website or login id, that value is placed on the Android clipboard. On Android 13 and newer it is marked as sensitive. The hint is never copied. Other apps may be able to read the clipboard, depending on your Android version.
+- Export: you can export your entries to a JSON file in a location you choose with the Android file picker. The exported file is not encrypted. Keep it somewhere safe and delete it when you no longer need it.
+- Import: the app reads only a file you pick.
+
+6. SCREEN CAPTURE, LOCKING AND BACKUPS
+Screenshots, screen recording and the recent apps preview are blocked inside the app, and the app locks when you leave it. Android backup is turned off for this app, so its data is not included in cloud backups or device-to-device transfers.
+
+7. CHILDREN
+The app is not directed at children and does not knowingly collect any information from anyone, including children.
+
+8. DELETING YOUR DATA
+Delete an entry inside the app, or uninstall PassHint to remove all of its data from your device. Files you exported yourself are not removed by uninstalling; delete them separately.
+
+9. VERIFICATION
+You can check the key claim yourself: the app's AndroidManifest.xml (for example, after unpacking the APK with apktool, or by viewing the app's permissions in Android settings) shows that the internet permission is not requested. A network monitor such as PCAPdroid will show no traffic from the app.
+
+10. CHANGES
+If this policy changes, the updated version will be posted at this address with a new effective date.
+
+11. CONTACT
+Publisher: Infomity
+Email: infomity.inc@gmail.com
+Website: https://infomity.github.io/

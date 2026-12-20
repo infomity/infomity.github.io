@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    Content-Security-Policy is delivered via meta because GitHub Pages
+    cannot serve custom HTTP response headers. Directives unsupported in
+    meta (frame-ancestors, report-uri, sandbox) are intentionally omitted.
+    Update this block in the four analytics-enabled pages together (the two app privacy pages use a stricter policy).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://infomity.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://infomity.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassHint — Password Hint Lookup for Android, Private and Offline | Infomity</title>
+  <meta name="description" content="PassHint is a private Android app that remembers which password you used on each site. It stores the site, your login id and a hint you write yourself, such as m*pa**d. No internet permission, no ads, no analytics. Encrypted on your device.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://infomity.github.io/passhint/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PassHint — Password Hint Lookup for Android, Private and Offline | Infomity">
+  <meta property="og:description" content="Remember which password you used, not the password. Private, offline and encrypted. No ads, no analytics.">
+  <meta property="og:type" content="product">
+  <meta property="og:url" content="https://infomity.github.io/passhint/">
+  <meta property="og:image" content="https://infomity.github.io/passhint/screenshots/icon-512.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261220a">
+
+  <script>
+    // Enforce dark obsidian theme by default unless explicitly toggled to light
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      if ('IntersectionObserver' in window && (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.classList.add('has-scroll-focus');
+      }
+    })();
+  </script>
+
+  <style>
+    @media (min-width: 993px) {
+      .metrics-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 769px) {
+      #screenshotTrack { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Capsule Navbar -->
+  <header class="navbar-wrapper">
+    <div class="navbar-container">
+      <a href="../" class="navbar-brand">
+        <div class="app-icon" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: var(--accent-color);">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="navbar-brand-text">
+          <span class="navbar-name">Infomity</span>
+          <span class="navbar-badge">STUDIO &bull; LABS</span>
+        </div>
+      </a>
+
+      <nav class="navbar-links">
+        <a href="../" class="nav-link">Home</a>
+        <a href="../#apps" class="nav-link">All Apps</a>
+        <a href="../bangla-keyboard/" class="nav-link">Bangla Keyboard</a>
+        <a href="../remogent/" class="nav-link">Remogent</a>
+        <a href="../airgap-keyboard/" class="nav-link">Airgap Keyboard</a>
+        <a href="#screenshots" class="nav-link">Screenshots</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="./privacy/" class="nav-link" style="color: var(--accent-color); font-weight: 600;">Privacy Policy</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section style="text-align: center; max-width: 860px; margin: 2rem auto 3.5rem auto;">
+
+      <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>COMING SOON TO GOOGLE PLAY &bull; ZERO NETWORK PERMISSIONS</span>
+        </div>
+      </div>
+
+      <h1 class="gradient-text" style="font-size: clamp(2.15rem, 1.35rem + 2.6vw, 3.4rem); line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.035em;">
+        Remember which password you used, not the password
+      </h1>
+
+      <p style="font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.35rem); color: var(--text-secondary); line-height: 1.7; max-width: 720px; margin: 0 auto 2.25rem auto;">
+        PassHint is a private Android app for people who reuse a few passwords and only forget which one a site uses. Save the site, your login id and a hint you write yourself, then find it fast. No internet permission, no ads, no accounts, no analytics.
+      </p>
+
+      <div class="hero-cta" style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem;">
+        <a href="#screenshots" class="btn-glow" style="text-decoration: none;">
+          <span>See screenshots</span>
+          <span>&darr;</span>
+        </a>
+
+        <a href="#features" class="btn-glass">
+          <span>How it works</span>
+        </a>
+
+        <a href="./privacy/" class="btn-card" style="padding: 0.75rem 1.25rem; font-size: 0.92rem;">
+          <span>Privacy Policy</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- App Screenshots Showcase -->
+    <section id="screenshots" style="margin: 5rem 0;">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 2.25rem auto;">
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.65rem;">See PassHint in Action</h2>
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin: 0;">
+          Click or swipe any screen to inspect it full-size. The entries shown are made-up demo data.
+        </p>
+      </div>
+
+      <div class="screenshot-showcase-shell">
+        <div class="screenshot-track" id="screenshotTrack" role="region" aria-label="PassHint screenshots">
+          <button type="button" class="screenshot-card" data-title="Find it in seconds" data-caption="Search by site or login id">
+            <div class="screenshot-bezel"><img src="./screenshots/01-find-it-fast.png" alt="Find it in seconds: Search by site or login id" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Tap to reveal the hint" data-caption="It hides itself again after a few seconds">
+            <div class="screenshot-bezel"><img src="./screenshots/02-reveal-hint.png" alt="Tap to reveal the hint: It hides itself again after a few seconds" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Save a hint, not a vault" data-caption="Site, login id and a masked hint">
+            <div class="screenshot-bezel"><img src="./screenshots/03-save-a-hint.png" alt="Save a hint, not a vault: Site, login id and a masked hint" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Private by design" data-caption="No internet permission. Encrypted on your device">
+            <div class="screenshot-bezel"><img src="./screenshots/04-private-by-design.png" alt="Private by design: No internet permission. Encrypted on your device" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Light and dark themes" data-caption="Easy on the eyes, day or night">
+            <div class="screenshot-bezel"><img src="./screenshots/05-light-and-dark.png" alt="Light and dark themes: Easy on the eyes, day or night" loading="lazy"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <div class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-label">Network Permissions</div>
+        <div class="metric-value">0</div>
+        <p class="metric-desc">The internet permission is not requested, so the app cannot open a connection.</p>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Data Collected</div>
+        <div class="metric-value">None</div>
+        <p class="metric-desc">No personal data, device identifiers, analytics or crash reports.</p>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Ads &amp; Trackers</div>
+        <div class="metric-value">0</div>
+        <p class="metric-desc">No advertising and no third-party tracking code.</p>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div id="features" style="margin-top: 5rem;">
+      <div style="text-align: center; max-width: 650px; margin: 0 auto 3rem auto;">
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Small, private and quick</h2>
+        <p style="color: var(--text-secondary); font-size: 1.05rem;">
+          Everything PassHint does happens on your device.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--kick-emerald);">
+              🔎
+            </div>
+            <h3 style="font-size: 1.15rem;">Find it in seconds</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">SEARCH SITE, LOGIN ID OR TAG</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            You reuse a few passwords and only forget which one a site uses. Type a few letters and the right entry is on screen, with the site, your login id and your hint.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: var(--kick-cyan);">
+              🎭
+            </div>
+            <h3 style="font-size: 1.15rem;">A hint, not a vault</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">E.G. m*pa**d</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            Write a masked hint that only you can read. It stays hidden until you tap Reveal, then hides itself again after a few seconds. PassHint is a lookup aid, so it does not autofill or sync with your browser.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: var(--kick-amber);">
+              🔒
+            </div>
+            <h3 style="font-size: 1.15rem;">Encrypted on your device</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">LOCAL DATABASE, KEYSTORE KEY</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            Entries live in an encrypted database on your phone, and the key is protected by the Android Keystore. Android backup is switched off, so nothing is copied to the cloud.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: var(--kick-purple);">
+              🛡️
+            </div>
+            <h3 style="font-size: 1.15rem;">Locked when you leave</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">FINGERPRINT, FACE OR SCREEN LOCK</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            Unlock with your fingerprint, face or screen lock. The app locks as soon as you leave it, and screenshots, screen recording and the recent apps preview are blocked inside it.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: var(--kick-pink);">
+              📤
+            </div>
+            <h3 style="font-size: 1.15rem;">Share to add</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">FROM YOUR BROWSER</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            Share a website from your browser to start a new entry with the site already filled in. One tap copies the website or the login id; the hint is never copied.
+          </p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header">
+            <div class="feature-card-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--kick-emerald);">
+              🗂️
+            </div>
+            <h3 style="font-size: 1.15rem;">Tags, notes, import and export</h3>
+            <span style="font-size: 0.8rem; color: var(--accent-color); font-family: var(--font-mono); display: block;">JSON FILE, LIGHT AND DARK</span>
+          </div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            Add tags and notes to any entry, move your entries in or out as a JSON file you choose, and pick a light, dark or system theme. Exported files are not encrypted, so keep them somewhere safe.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- What it is -->
+    <section id="about" style="margin: 6rem auto 0 auto; max-width: 820px;">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 2rem auto;">
+        <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.65rem;">What PassHint is, and is not</h2>
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin: 0;">
+          A quick lookup for the one thing you forget.
+        </p>
+      </div>
+      <div class="card" style="padding: 1.5rem 1.75rem;">
+        <ul style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8;">
+          <li><strong style="color: var(--text-color);">It is a lookup aid.</strong> It remembers which of your passwords a site uses, through a hint you write yourself.</li>
+          <li><strong style="color: var(--text-color);">It is not a password manager.</strong> There is no autofill, no browser sync and no passkey support.</li>
+          <li><strong style="color: var(--text-color);">Masked hints are best.</strong> Replace some characters with <code>*</code>. Settings also lets you allow full, unmasked hints; they are stored encrypted on your device only.</li>
+          <li><strong style="color: var(--text-color);">Your data stays yours.</strong> Nothing is uploaded, and uninstalling the app removes everything it stored.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Availability -->
+    <section style="margin: 4rem auto 4rem auto; max-width: 720px; text-align: center;">
+      <h2 style="font-size: clamp(1.55rem, 1.3rem + 1vw, 2.05rem); margin-bottom: 0.75rem;">Availability</h2>
+      <p style="color: var(--text-secondary); font-size: 1.02rem; line-height: 1.7;">
+        PassHint is coming soon to Google Play and runs on Android 8.0 and newer. Read the full <a href="./privacy/">privacy policy</a>, or contact the publisher at <a href="mailto:infomity.inc@gmail.com">infomity.inc@gmail.com</a>.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="app-icon" style="width: 36px; height: 36px; border-radius: 9px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent-color);">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <span class="footer-brand-title">Infomity</span>
+          <span class="footer-brand-subtitle">&copy; 2026 Infomity.</span>
+        </div>
+      </div>
+
+      <div class="footer-links-grid">
+        <a href="../" class="footer-link">Studio Home</a>
+        <a href="../#apps" class="footer-link">Apps Catalog</a>
+        <a href="../bangla-keyboard/" class="footer-link">Bangla Keyboard</a>
+        <a href="../remogent/" class="footer-link">Remogent</a>
+        <a href="../airgap-keyboard/" class="footer-link">Airgap Keyboard</a>
+        <a href="./privacy/" class="footer-link footer-link-highlight">App Privacy Policy</a>
+        <a href="./privacy/privacy.txt" class="footer-link">Raw Policy</a>
+        <a href="https://github.com/infomity" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Org</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox -->
+  <div id="screenshotLightbox" class="screenshot-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="screenshot-lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <div class="screenshot-lightbox-stage">
+      <button type="button" class="screenshot-lightbox-step" id="lightboxPrev" aria-label="Previous screenshot">&#8592;</button>
+      <img id="lightboxImg" class="screenshot-lightbox-img" src="" alt="">
+      <button type="button" class="screenshot-lightbox-step" id="lightboxNext" aria-label="Next screenshot">&#8594;</button>
+    </div>
+    <div class="screenshot-lightbox-meta">
+      <div id="lightboxTitle" style="font-weight: 700; font-size: 1.05rem; color: #f8fafc;"></div>
+      <div id="lightboxCaption" style="font-size: 0.88rem; color: #94a3b8; margin-top: 0.25rem;"></div>
+    </div>
+  </div>
+
+  
+  <script>
+    function toggleMobileMenu() {
+      const container = document.querySelector('.navbar-container');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!container) return;
+      const isOpen = container.classList.toggle('is-open');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    document.addEventListener('click', function(e) {
+      const container = document.querySelector('.navbar-container');
+      if (!container || !container.classList.contains('is-open')) return;
+      if (!container.contains(e.target)) {
+        container.classList.remove('is-open');
+        const btn = document.getElementById('mobileMenuBtn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.querySelectorAll('.navbar-links .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const container = document.querySelector('.navbar-container');
+        if (container && container.classList.contains('is-open')) {
+          container.classList.remove('is-open');
+          const btn = document.getElementById('mobileMenuBtn');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+
+    function updateThemeIcon() {
+      if (html.getAttribute('data-theme') === 'light') {
+        if (themeIcon) themeIcon.textContent = '☀️';
+      } else {
+        if (themeIcon) themeIcon.textContent = '🌙';
+      }
+    }
+    updateThemeIcon();
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        if (html.getAttribute('data-theme') === 'light') {
+          html.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          html.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+        }
+        updateThemeIcon();
+      });
+    }
+
+    // Screenshot lightbox
+    (function() {
+      const cards = Array.from(document.querySelectorAll('#screenshotTrack .screenshot-card'));
+      const box = document.getElementById('screenshotLightbox');
+      const img = document.getElementById('lightboxImg');
+      const titleEl = document.getElementById('lightboxTitle');
+      const capEl = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      if (!cards.length || !box || !img) return;
+
+      let active = 0;
+      let touchStartX = null;
+
+      function showAt(idx) {
+        active = (idx + cards.length) % cards.length;
+        const card = cards[active];
+        const cardImg = card.querySelector('img');
+        img.src = cardImg ? cardImg.src : '';
+        img.alt = cardImg ? cardImg.alt : '';
+        titleEl.textContent = card.dataset.title || '';
+        capEl.textContent = card.dataset.caption || '';
+        box.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBox() {
+        box.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach((card, i) => card.addEventListener('click', () => showAt(i)));
+      if (closeBtn) closeBtn.addEventListener('click', closeBox);
+      if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showAt(active - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showAt(active + 1); });
+      box.addEventListener('click', (e) => { if (e.target === box) closeBox(); });
+
+      box.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 45) showAt(active + (dx < 0 ? 1 : -1));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!box.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeBox();
+        else if (e.key === 'ArrowLeft') showAt(active - 1);
+        else if (e.key === 'ArrowRight') showAt(active + 1);
+      });
+    })();
+  </script>
+  <script src="../assets/js/scroll-focus.js?v=20261204d"></script>
+  <script src="../assets/js/analytics.js?v=20261205b" defer></script>
+
+</body>
+</html>

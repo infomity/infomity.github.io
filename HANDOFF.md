@@ -18,6 +18,9 @@
   - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.remogent`
   - Showcase: `https://infomity.github.io/remogent/`
   - Privacy Policy: `https://infomity.github.io/remogent/privacy/`
+- **PassHint**: NOT yet live on Google Play (v0.1.0 on Play Internal testing, package `io.github.infomity.passhint`). Page and privacy policy published 2026-12-20 (checked only by tag balance, sitemap XML parse and headless Edge screenshots at 1440px; phone widths unchecked). Home catalog card (badge "coming soon"), filter counts (All 9, Mobile 3) and home footer link added the same day.
+  - Showcase: `https://infomity.github.io/passhint/` (status pill says coming soon; no Play button until the app is public)
+  - Privacy Policy: `https://infomity.github.io/passhint/privacy/` (mirrors `E:\hissain\github\MyPassManager\PRIVACY_POLICY.md`, which is the source copy)
 - **Deployment State**: Deployed to GitHub Pages (`origin/main`).
 
 ## Important Decisions & Constraints
@@ -36,6 +39,7 @@
 - `bangla-keyboard/privacy/index.html` & `privacy.txt`: Standalone privacy policy satisfying Google Play requirements.
 - `airgap-keyboard/index.html`: English offline keyboard showcase (Play button, 5 screenshots, feature cards, "What's new" section for the current Play version, availability text). Screenshots in `airgap-keyboard/screenshots/`.
 - `airgap-keyboard/privacy/index.html` & `privacy.txt`: Standalone privacy policy; must mirror `E:\hissain\github\airgap_keyboard\PRIVACY_POLICY.md` (the app repo copy is the source).
+- `passhint/index.html`: password-hint lookup app showcase (5 screenshots in `passhint/screenshots/`, `icon-512.png`, feature cards, "is / is not" section, availability text). `passhint/privacy/index.html` & `privacy.txt`: standalone policy; mirror `MyPassManager\PRIVACY_POLICY.md`. Both were generated from the Airgap pages as templates. Sitemap has both URLs.
 - `remogent/index.html`: AI terminal agent client showcase with 3-step setup guide, Play Store screenshots, Google Play link, optimized SEO title/description, and `SoftwareApplication` JSON-LD schema.
 - `remogent/privacy/index.html` & `privacy.txt`: Standalone privacy policy detailing zero telemetry, direct P2P connection, and push notifications.
 - `privacy/index.html`: Studio-wide privacy charter linking to both application-specific disclosures.
@@ -49,6 +53,7 @@
 - Light/dark contrast rework (2026-12-07): all shipped-token text pairings computed >=4.5:1 in light (pill 6.78, primary 5.48-7.68, badges 6.37-8.06, muted 5.19-5.43) and dark primary 5.83-7.69; CSS braces balanced (257); verified visually via headless Edge screenshots at 1600px in both themes (light catalog cards/badges/filter pills readable; phone widths <500px remain unverifiable headless, as before).
 
 ## Next Actions / Open Items
+PassHint follow-ups (2026-12-20): `passhint/`, its sitemap entries and the home catalog card were pushed selectively; another session's uncommitted hero-cta/cache-buster edits (index.html, style.css, showcase pages, handoff item 4) were deliberately left out, so do not assume they are live. To do: link PassHint in the other pages' nav/footer, and when the app is public add the Play button on `passhint/index.html`, replace the card's "coming soon" badge (`badge-status-beta`) with a live one plus Play link, and flip the pill and status line above.
 0. **Owner action (cannot be done by an agent):** open `https://infomity.github.io/#toggle-goatcounter` once in each of your own browsers so your visits are not counted, then check stats at `https://infomity.goatcounter.com` (login required). Unverified: dashboard actually receiving hits.
 1. Keep `remogent/index.html` badges/capabilities synced when future Android Production or `@infomity/remogent@latest` releases ship (next candidate: Companion `0.2.49` and Android `0.2.39`).
 2. On each Airgap Keyboard Play release: update the status pill version and the "What's new" list in `airgap-keyboard/index.html`, and re-sync `airgap-keyboard/privacy/` (html + txt, effective date) with the app repo's `PRIVACY_POLICY.md`. Not yet done: the Airgap page lacks `og:image` and `SoftwareApplication` JSON-LD (Remogent has both); the page uses 5 Play screenshots that predate 0.1.7 (still accurate, no new UI shown).
