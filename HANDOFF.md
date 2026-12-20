@@ -18,7 +18,7 @@
   - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.remogent`
   - Showcase: `https://infomity.github.io/remogent/`
   - Privacy Policy: `https://infomity.github.io/remogent/privacy/`
-- **PassHint**: NOT yet live on Google Play (v0.1.0 on Play Internal testing, package `io.github.infomity.passhint`). Page and privacy policy published 2026-12-20 (checked only by tag balance, sitemap XML parse and headless Edge screenshots at 1440px; phone widths unchecked). Home catalog card (badge "coming soon"), filter counts (All 9, Mobile 3) and home footer link added the same day.
+- **PassHint**: NOT yet live on Google Play (v0.1.0 on Play Internal testing, package `io.github.infomity.passhint`). Page and privacy policy published 2026-12-20 (checked only by tag balance, sitemap XML parse and headless Edge screenshots at 1440px; phone widths unchecked). Home catalog card (badge "coming soon"), filter counts (All 9, Mobile 3), home footer link and home top-nav link (after Airgap Keyboard) added the same day.
   - Showcase: `https://infomity.github.io/passhint/` (status pill says coming soon; no Play button until the app is public)
   - Privacy Policy: `https://infomity.github.io/passhint/privacy/` (mirrors `E:\hissain\github\MyPassManager\PRIVACY_POLICY.md`, which is the source copy)
 - **Deployment State**: Deployed to GitHub Pages (`origin/main`).
