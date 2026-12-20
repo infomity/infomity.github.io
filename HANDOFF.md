@@ -10,6 +10,10 @@
   - Play Store URL: `https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard`
   - Showcase: `https://infomity.github.io/bangla-keyboard/`
   - Privacy Policy: `https://infomity.github.io/bangla-keyboard/privacy/`
+- **Airgap Keyboard**: Live on Google Play (`io.github.infomity.airgapkeyboard`, v0.1.7 Production; page and catalog card updated 2026-12-20 from "coming soon" to live, with a "What's new in 0.1.7" section).
+  - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.airgapkeyboard`
+  - Showcase: `https://infomity.github.io/airgap-keyboard/`
+  - Privacy Policy: `https://infomity.github.io/airgap-keyboard/privacy/` (synced 2026-12-20 with the app's `PRIVACY_POLICY.md`: adaptive-touch text removed, next-word list added, button name is "Reset learned words")
 - **Remogent**: Live on Google Play (`io.github.infomity.remogent`, v0.2.37 Production; v0.2.39 on Play Internal; Companion `0.2.48` on npm `@latest` and `@beta`).
   - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.remogent`
   - Showcase: `https://infomity.github.io/remogent/`
@@ -30,6 +34,8 @@
 - `index.html`: Studio hub page with interactive software catalog, hero showcase buttons, and telemetry metrics.
 - `bangla-keyboard/index.html`: Bengali phonetic keyboard product showcase with interactive simulated QWERTY input, Play Store screenshots, and Google Play link.
 - `bangla-keyboard/privacy/index.html` & `privacy.txt`: Standalone privacy policy satisfying Google Play requirements.
+- `airgap-keyboard/index.html`: English offline keyboard showcase (Play button, 5 screenshots, feature cards, "What's new" section for the current Play version, availability text). Screenshots in `airgap-keyboard/screenshots/`.
+- `airgap-keyboard/privacy/index.html` & `privacy.txt`: Standalone privacy policy; must mirror `E:\hissain\github\airgap_keyboard\PRIVACY_POLICY.md` (the app repo copy is the source).
 - `remogent/index.html`: AI terminal agent client showcase with 3-step setup guide, Play Store screenshots, Google Play link, optimized SEO title/description, and `SoftwareApplication` JSON-LD schema.
 - `remogent/privacy/index.html` & `privacy.txt`: Standalone privacy policy detailing zero telemetry, direct P2P connection, and push notifications.
 - `privacy/index.html`: Studio-wide privacy charter linking to both application-specific disclosures.
@@ -45,3 +51,5 @@
 ## Next Actions / Open Items
 0. **Owner action (cannot be done by an agent):** open `https://infomity.github.io/#toggle-goatcounter` once in each of your own browsers so your visits are not counted, then check stats at `https://infomity.goatcounter.com` (login required). Unverified: dashboard actually receiving hits.
 1. Keep `remogent/index.html` badges/capabilities synced when future Android Production or `@infomity/remogent@latest` releases ship (next candidate: Companion `0.2.49` and Android `0.2.39`).
+2. On each Airgap Keyboard Play release: update the status pill version and the "What's new" list in `airgap-keyboard/index.html`, and re-sync `airgap-keyboard/privacy/` (html + txt, effective date) with the app repo's `PRIVACY_POLICY.md`. Not yet done: the Airgap page lacks `og:image` and `SoftwareApplication` JSON-LD (Remogent has both); the page uses 5 Play screenshots that predate 0.1.7 (still accurate, no new UI shown).
+3. 2026-12-20 Airgap changes (live-state update, privacy sync, sitemap lastmod) were checked only by sitemap XML parse and open/close tag balance; not viewed in a browser.
