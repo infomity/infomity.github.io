@@ -1,14 +1,14 @@
 Privacy Policy - PassHint
 Publisher: Infomity
 Package: io.github.infomity.passhint
-Effective date: December 20, 2026
+Effective date: December 21, 2026
 Web version: https://infomity.github.io/passhint/privacy/
 
 SUMMARY
 PassHint is an Android app that helps you remember which password you used on a site. It does not collect, transmit, or share your personal data or anything you save in it. Everything it keeps stays on your device, encrypted.
 
 1. WHAT THE APP STORES
-The entries you type in are stored only on your device: the website, your login id, a password hint, tags and notes. They are kept in an encrypted database, and the encryption key is protected by the Android Keystore. Your settings (theme, and whether unmasked hints are allowed) are kept in the app's private storage.
+The entries you type in are stored only on your device: the website, your login id, a password hint, tags and notes, plus whether you marked an entry as a favorite, and when it was last edited or used. They are kept in an encrypted database, and the encryption key is protected by the Android Keystore. Your settings (theme, auto-lock delay, clipboard-clear delay, whether unmasked hints are allowed, and your sort choice) are kept in the app's private storage. If you set an optional app PIN, only a salted, one-way hash of it is stored, never the PIN itself.
 PassHint is designed for masked hints, where a * replaces some characters (for example m*pa**d). In Settings you can choose to allow full, unmasked hints. If you do, whatever you type is stored the same way, encrypted on your device only. What you store is your choice.
 
 2. DATA WE COLLECT
@@ -23,18 +23,19 @@ The app requests no other permissions. In particular it does not request the int
 
 5. SHARING, COPYING, IMPORT AND EXPORT
 - Share to PassHint: if you share text (such as a website) from another app to PassHint, it is used to fill in the website field of a new entry. Nothing is saved until you save the entry.
-- Copy buttons: when you tap Copy next to a website or login id, that value is placed on the Android clipboard. On Android 13 and newer it is marked as sensitive. The hint is never copied. Other apps may be able to read the clipboard, depending on your Android version.
-- Export: you can export your entries to a JSON file in a location you choose with the Android file picker. The exported file is not encrypted. Keep it somewhere safe and delete it when you no longer need it.
-- Import: the app reads only a file you pick.
+- Copy buttons: when you tap Copy next to a website or login id, that value is placed on the Android clipboard. On Android 13 and newer it is marked as sensitive. By default the app clears the clipboard after 30 seconds (you can change or turn this off in Settings). The hint is never copied. Other apps may be able to read the clipboard while the value is on it, depending on your Android version.
+- Encrypted backup: in Settings you can save your entries to a file protected by a passphrase you choose (AES-256-GCM, key derived from the passphrase). We never see the passphrase and cannot recover it: without it the file cannot be opened.
+- Plain export: you can also export your entries to an unencrypted JSON file. Keep it somewhere safe and delete it when you no longer need it.
+- Files are written to a location you choose with the Android file picker. Import reads only a file you pick.
 
 6. SCREEN CAPTURE, LOCKING AND BACKUPS
-Screenshots, screen recording and the recent apps preview are blocked inside the app, and the app locks when you leave it. Android backup is turned off for this app, so its data is not included in cloud backups or device-to-device transfers.
+Screenshots, screen recording and the recent apps preview are blocked inside the app. The app locks when the screen turns off and when you leave it, either immediately or after a delay you choose in Settings. You can add an app PIN that is asked after the device unlock. After repeated wrong PINs the app pauses further attempts, and if you turn on the optional erase setting, 10 wrong PINs in a row delete all entries on the device. Android backup is turned off for this app, so its data is not included in cloud backups or device-to-device transfers.
 
 7. CHILDREN
 The app is not directed at children and does not knowingly collect any information from anyone, including children.
 
 8. DELETING YOUR DATA
-Delete an entry inside the app, or uninstall PassHint to remove all of its data from your device. Files you exported yourself are not removed by uninstalling; delete them separately.
+Deleting an entry moves it to the trash inside the app, where it is removed permanently after 30 days; you can restore it or delete it for good sooner. Uninstalling PassHint removes all of its data from your device. Files you exported or backed up yourself are not removed by uninstalling; delete them separately.
 
 9. VERIFICATION
 You can check the key claim yourself: the app's AndroidManifest.xml (for example, after unpacking the APK with apktool, or by viewing the app's permissions in Android settings) shows that the internet permission is not requested. A network monitor such as PCAPdroid will show no traffic from the app.

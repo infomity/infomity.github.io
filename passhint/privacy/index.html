@@ -435,7 +435,7 @@
         <div class="meta-tags">
           <span class="meta-tag"><strong>Package:</strong> io.github.infomity.passhint</span>
           <span class="meta-tag"><strong>Publisher:</strong> Infomity</span>
-          <span class="meta-tag"><strong>Effective Date:</strong> December 20, 2026</span>
+          <span class="meta-tag"><strong>Effective Date:</strong> December 21, 2026</span>
           <span class="meta-tag"><strong>Android:</strong> 8.0+ (API 26+)</span>
         </div>
       </header>
@@ -461,7 +461,7 @@
           </div>
           <div class="summary-item">
             <strong>🛡️ Locked by default</strong>
-            The app asks for your fingerprint, face or screen lock, locks when you leave it, and blocks screenshots inside it.
+            The app asks for your fingerprint, face or screen lock, can add an optional app PIN, locks when you leave it, and blocks screenshots inside it.
           </div>
           <div class="summary-item">
             <strong>🧹 No ads or trackers</strong>
@@ -472,7 +472,7 @@
 
       <h2>1. What the app stores</h2>
       <p>
-        The entries you type in are stored only on your device: the website, your login id, a password hint, tags and notes. They are kept in an encrypted database, and the encryption key is protected by the Android Keystore. Your settings (theme, and whether unmasked hints are allowed) are kept in the app&rsquo;s private storage.
+        The entries you type in are stored only on your device: the website, your login id, a password hint, tags and notes, plus whether you marked an entry as a favorite, and when it was last edited or used. They are kept in an encrypted database, and the encryption key is protected by the Android Keystore. Your settings (theme, auto-lock delay, clipboard-clear delay, whether unmasked hints are allowed, and your sort choice) are kept in the app&rsquo;s private storage. If you set an optional app PIN, only a salted, one-way hash of it is stored, never the PIN itself.
       </p>
       <p>
         PassHint is designed for <strong>masked hints</strong>, where a <code>*</code> replaces some characters (for example <code>m*pa**d</code>). In Settings you can choose to allow full, unmasked hints. If you do, whatever you type is stored the same way, encrypted on your device only. What you store is your choice.
@@ -499,14 +499,15 @@
       <h2>5. Sharing, copying, import and export</h2>
       <ul>
         <li><strong>Share to PassHint:</strong> if you share text (such as a website) from another app to PassHint, it is used to fill in the website field of a new entry. Nothing is saved until you save the entry.</li>
-        <li><strong>Copy buttons:</strong> when you tap Copy next to a website or login id, that value is placed on the Android clipboard. On Android 13 and newer it is marked as sensitive. The hint is never copied. Other apps may be able to read the clipboard, depending on your Android version.</li>
-        <li><strong>Export:</strong> you can export your entries to a JSON file in a location you choose with the Android file picker. <strong>The exported file is not encrypted.</strong> Keep it somewhere safe and delete it when you no longer need it.</li>
-        <li><strong>Import:</strong> the app reads only a file you pick.</li>
+        <li><strong>Copy buttons:</strong> when you tap Copy next to a website or login id, that value is placed on the Android clipboard. On Android 13 and newer it is marked as sensitive. By default the app clears the clipboard after 30 seconds (you can change or turn this off in Settings). The hint is never copied. Other apps may be able to read the clipboard while the value is on it, depending on your Android version.</li>
+        <li><strong>Encrypted backup:</strong> in Settings you can save your entries to a file protected by a passphrase you choose (AES-256-GCM, key derived from the passphrase). We never see the passphrase and cannot recover it: without it the file cannot be opened.</li>
+        <li><strong>Plain export:</strong> you can also export your entries to an unencrypted JSON file. <strong>That file is not encrypted.</strong> Keep it somewhere safe and delete it when you no longer need it.</li>
+        <li><strong>Files and import:</strong> files are written to a location you choose with the Android file picker. Import reads only a file you pick.</li>
       </ul>
 
       <h2>6. Screen capture, locking and backups</h2>
       <p>
-        Screenshots, screen recording and the recent apps preview are blocked inside the app, and the app locks when you leave it. Android backup is turned off for this app, so its data is not included in cloud backups or device-to-device transfers.
+        Screenshots, screen recording and the recent apps preview are blocked inside the app. The app locks when the screen turns off and when you leave it, either immediately or after a delay you choose in Settings. You can add an app PIN that is asked after the device unlock. After repeated wrong PINs the app pauses further attempts, and if you turn on the optional erase setting, 10 wrong PINs in a row delete all entries on the device. Android backup is turned off for this app, so its data is not included in cloud backups or device-to-device transfers.
       </p>
 
       <h2>7. Children</h2>
@@ -516,7 +517,7 @@
 
       <h2>8. Deleting your data</h2>
       <p>
-        Delete an entry inside the app, or uninstall PassHint to remove all of its data from your device. Files you exported yourself are not removed by uninstalling; delete them separately.
+        Deleting an entry moves it to the trash inside the app, where it is removed permanently after 30 days; you can restore it or delete it for good sooner. Uninstalling PassHint removes all of its data from your device. Files you exported or backed up yourself are not removed by uninstalling; delete them separately.
       </p>
 
       <h2>9. Verification</h2>
