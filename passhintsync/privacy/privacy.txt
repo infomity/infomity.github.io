@@ -1,0 +1,33 @@
+# PassHint Sync Privacy Policy
+
+Effective date: December 25, 2026
+
+Publisher: Infomity. Android package: `io.github.infomity.passhintsync`. Covers the Android app and the PassHint Sync browser extension.
+
+PassHint Sync helps you remember which password you used on a site. We run no server and receive none of your data.
+
+## What is stored on your device
+Website, login id, masked password hint, tags, notes, favorite mark and timestamps. The Android app keeps them in an encrypted database protected by the Android Keystore. The app can also allow a full, unmasked hint; such an entry stays on the phone.
+
+## Google Drive sync (optional)
+If you turn it on, the website, domain, login id, masked hint, tags, favorite mark, timestamps and random entry ids are encrypted on your device (AES-256-GCM, key derived from your sync passphrase) and stored in a hidden app folder in your own Google Drive. Notes, last-used time and entries without a properly masked hint are not uploaded. We cannot read this data and cannot recover your passphrase. The app requests only access to its own app folder (`drive.appdata`). Your passphrase is not stored. If you switch on "Remember on this phone" (Android, off by default), the derived key is stored encrypted using the Android Keystore. Google handles sign-in and storage under Google's privacy policy.
+
+Use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.
+
+## Browser extension
+The extension keeps your entries in the browser's local storage, encrypted with a key derived from your passphrase. The key is held in memory until the extension locks or the browser closes. It never reads password fields. Offering to save a sign-in is optional and needs your permission for site access: the extension then reads the site address and the login id you type on a sign-in form. A login id waiting for the password step is held in memory and is unusable after 5 minutes. Sites you choose never to save are stored as hashes. It connects only to Google's API hosts.
+
+## Data we collect
+None: no analytics, advertising, tracking or crash reporting of our own.
+
+## Other features
+Encrypted backup and import use files you choose. Sharing text to the app pre-fills the website field. Copied values are cleared from the clipboard after a delay you can change.
+
+## Deleting your data
+Delete entries in the app (they stay in Trash for 30 days). Uninstalling removes local data but not the Drive copy or backup files. To remove the Drive copy, use the extension's "Delete Drive copy only", or Google Drive on the web: Settings > Manage apps > PassHint Sync > Delete hidden app data. Delete backup files yourself.
+
+## Children
+The app is not directed at children.
+
+## Changes and contact
+Updates are posted at this address with a new date. Email: infomity.inc@gmail.com

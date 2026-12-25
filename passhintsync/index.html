@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    Content-Security-Policy is delivered via meta because GitHub Pages
+    cannot serve custom HTTP response headers. Directives unsupported in
+    meta (frame-ancestors, report-uri, sandbox) are intentionally omitted.
+    Update this block in the four analytics-enabled pages together (the two app privacy pages use a stricter policy).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://infomity.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://infomity.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassHint Sync — Password Hint Lookup with Encrypted Sync | Infomity</title>
+  <meta name="description" content="Remember which password you used on each site with masked hints, encrypted and optionally synced to your own Google Drive.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://infomity.github.io/passhintsync/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PassHint Sync — Password Hint Lookup with Encrypted Sync | Infomity">
+  <meta property="og:description" content="Remember which password you used on each site with masked hints, encrypted and optionally synced to your own Google Drive.">
+  <meta property="og:type" content="product">
+  <meta property="og:url" content="https://infomity.github.io/passhintsync/">
+  <meta property="og:image" content="https://infomity.github.io/passhintsync/screenshots/icon-512.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261220a">
+
+  <script>
+    // Enforce dark obsidian theme by default unless explicitly toggled to light
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      if ('IntersectionObserver' in window && (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.classList.add('has-scroll-focus');
+      }
+    })();
+  </script>
+
+  <style>
+    @media (min-width: 993px) {
+      .metrics-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 769px) {
+      #screenshotTrack { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Capsule Navbar -->
+  <header class="navbar-wrapper">
+    <div class="navbar-container">
+      <a href="../" class="navbar-brand">
+        <div class="app-icon" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: var(--accent-color);">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="navbar-brand-text">
+          <span class="navbar-name">Infomity</span>
+          <span class="navbar-badge">STUDIO &bull; LABS</span>
+        </div>
+      </a>
+
+      <nav class="navbar-links">
+        <a href="../" class="nav-link">Home</a>
+        <a href="../#apps" class="nav-link">All Apps</a>
+        <a href="../bangla-keyboard/" class="nav-link">Bangla Keyboard</a>
+        <a href="../remogent/" class="nav-link">Remogent</a>
+        <a href="../airgap-keyboard/" class="nav-link">Airgap Keyboard</a>
+        <a href="#screenshots" class="nav-link">Screenshots</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="./privacy/" class="nav-link" style="color: var(--accent-color); font-weight: 600;">Privacy Policy</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="text-align: center; max-width: 860px; margin: 2rem auto 3.5rem auto;">
+      <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+        <div class="status-pill"><span class="status-dot"></span><span>COMING SOON TO GOOGLE PLAY</span></div>
+      </div>
+      <h1 class="gradient-text" style="font-size: clamp(2.15rem, 1.35rem + 2.6vw, 3.4rem); line-height: 1.15; margin-bottom: 1.25rem;">Which password did you use?</h1>
+      <p style="font-size: 1.15rem; color: var(--text-secondary); line-height: 1.7; max-width: 720px; margin: 0 auto 2.25rem auto;">PassHint Sync remembers which password you used on a site, without needing the password itself. Masked hints, encrypted and synced to your own Google Drive if you choose.</p>
+      <div class="hero-cta" style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem;">
+        <a href="#screenshots" class="btn-glow" style="text-decoration: none;"><span>See screenshots</span></a>
+        <a href="./privacy/" class="btn-glass"><span>Privacy Policy</span></a>
+      </div>
+    </section>
+    <section id="screenshots" style="margin: 5rem 0;">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 2.25rem auto;">
+        <h2>See PassHint Sync in Action</h2>
+        <p style="color: var(--text-secondary);">The entries shown are made-up demo data.</p>
+      </div>
+      <div class="screenshot-showcase-shell">
+        <div class="screenshot-track" id="screenshotTrack" role="region" aria-label="PassHint Sync screenshots">
+          <button type="button" class="screenshot-card" data-title="Find it in seconds" data-caption="Search by site, login id or tag">
+            <div class="screenshot-bezel"><img src="./screenshots/screenshot_1.png" alt="Find it in seconds: Search by site, login id or tag" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Tap to reveal the hint" data-caption="It hides itself again after a few seconds">
+            <div class="screenshot-bezel"><img src="./screenshots/screenshot_2.png" alt="Tap to reveal the hint: It hides itself again after a few seconds" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Add a site in a few taps" data-caption="Site, login id and a masked hint">
+            <div class="screenshot-bezel"><img src="./screenshots/screenshot_3.png" alt="Add a site in a few taps: Site, login id and a masked hint" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Favorites and tag filters" data-caption="Keep the sites you use most on top">
+            <div class="screenshot-bezel"><img src="./screenshots/screenshot_4.png" alt="Favorites and tag filters: Keep the sites you use most on top" loading="lazy"></div>
+          </button>
+          <button type="button" class="screenshot-card" data-title="Light and dark themes" data-caption="Easy on the eyes, day or night">
+            <div class="screenshot-bezel"><img src="./screenshots/screenshot_5.png" alt="Light and dark themes: Easy on the eyes, day or night" loading="lazy"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div id="features" style="margin-top: 5rem;">
+      <div class="bento-grid">
+        <div class="card bento-col-4">
+          <div class="feature-card-header"><h3 style="font-size: 1.15rem;">Hints, not passwords</h3></div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); line-height: 1.6; margin: 0;">Save the site, your login id and a masked hint such as m*pa**d. It stays hidden until you reveal it.</p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header"><h3 style="font-size: 1.15rem;">Sync on your terms</h3></div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); line-height: 1.6; margin: 0;">Optional sync through a hidden app folder in your own Google Drive, encrypted on your phone with a passphrase only you know.</p>
+        </div>
+        <div class="card bento-col-4">
+          <div class="feature-card-header"><h3 style="font-size: 1.15rem;">Locked and private</h3></div>
+          <p class="feature-card-desc" style="color: var(--text-secondary); line-height: 1.6; margin: 0;">Encrypted database, fingerprint, face or screen lock, optional app PIN, and screenshots blocked. No ads, no analytics.</p>
+        </div>
+      </div>
+    </div>
+    <section style="margin: 4rem auto; max-width: 720px; text-align: center;">
+      <h2>Availability</h2>
+      <p style="color: var(--text-secondary); line-height: 1.7;">Coming soon to Google Play for Android 8.0 and newer. A companion browser extension is not yet published. PassHint Sync does not fill in passwords, and a forgotten sync passphrase cannot be recovered. Contact <a href="mailto:infomity.inc@gmail.com">infomity.inc@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="app-icon" style="width: 36px; height: 36px; border-radius: 9px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); flex-shrink: 0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; color: var(--accent-color);">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <span class="footer-brand-title">Infomity</span>
+          <span class="footer-brand-subtitle">&copy; 2026 Infomity.</span>
+        </div>
+      </div>
+
+      <div class="footer-links-grid">
+        <a href="../" class="footer-link">Studio Home</a>
+        <a href="../#apps" class="footer-link">Apps Catalog</a>
+        <a href="../bangla-keyboard/" class="footer-link">Bangla Keyboard</a>
+        <a href="../remogent/" class="footer-link">Remogent</a>
+        <a href="../airgap-keyboard/" class="footer-link">Airgap Keyboard</a>
+        <a href="./privacy/" class="footer-link footer-link-highlight">App Privacy Policy</a>
+        <a href="./privacy/privacy.txt" class="footer-link">Raw Policy</a>
+        <a href="https://github.com/infomity" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Org</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox -->
+  <div id="screenshotLightbox" class="screenshot-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="screenshot-lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <div class="screenshot-lightbox-stage">
+      <button type="button" class="screenshot-lightbox-step" id="lightboxPrev" aria-label="Previous screenshot">&#8592;</button>
+      <img id="lightboxImg" class="screenshot-lightbox-img" src="" alt="">
+      <button type="button" class="screenshot-lightbox-step" id="lightboxNext" aria-label="Next screenshot">&#8594;</button>
+    </div>
+    <div class="screenshot-lightbox-meta">
+      <div id="lightboxTitle" style="font-weight: 700; font-size: 1.05rem; color: #f8fafc;"></div>
+      <div id="lightboxCaption" style="font-size: 0.88rem; color: #94a3b8; margin-top: 0.25rem;"></div>
+    </div>
+  </div>
+
+  
+  <script>
+    function toggleMobileMenu() {
+      const container = document.querySelector('.navbar-container');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!container) return;
+      const isOpen = container.classList.toggle('is-open');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    document.addEventListener('click', function(e) {
+      const container = document.querySelector('.navbar-container');
+      if (!container || !container.classList.contains('is-open')) return;
+      if (!container.contains(e.target)) {
+        container.classList.remove('is-open');
+        const btn = document.getElementById('mobileMenuBtn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.querySelectorAll('.navbar-links .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const container = document.querySelector('.navbar-container');
+        if (container && container.classList.contains('is-open')) {
+          container.classList.remove('is-open');
+          const btn = document.getElementById('mobileMenuBtn');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+
+    function updateThemeIcon() {
+      if (html.getAttribute('data-theme') === 'light') {
+        if (themeIcon) themeIcon.textContent = '☀️';
+      } else {
+        if (themeIcon) themeIcon.textContent = '🌙';
+      }
+    }
+    updateThemeIcon();
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        if (html.getAttribute('data-theme') === 'light') {
+          html.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          html.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+        }
+        updateThemeIcon();
+      });
+    }
+
+    // Screenshot lightbox
+    (function() {
+      const cards = Array.from(document.querySelectorAll('#screenshotTrack .screenshot-card'));
+      const box = document.getElementById('screenshotLightbox');
+      const img = document.getElementById('lightboxImg');
+      const titleEl = document.getElementById('lightboxTitle');
+      const capEl = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      if (!cards.length || !box || !img) return;
+
+      let active = 0;
+      let touchStartX = null;
+
+      function showAt(idx) {
+        active = (idx + cards.length) % cards.length;
+        const card = cards[active];
+        const cardImg = card.querySelector('img');
+        img.src = cardImg ? cardImg.src : '';
+        img.alt = cardImg ? cardImg.alt : '';
+        titleEl.textContent = card.dataset.title || '';
+        capEl.textContent = card.dataset.caption || '';
+        box.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBox() {
+        box.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach((card, i) => card.addEventListener('click', () => showAt(i)));
+      if (closeBtn) closeBtn.addEventListener('click', closeBox);
+      if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showAt(active - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showAt(active + 1); });
+      box.addEventListener('click', (e) => { if (e.target === box) closeBox(); });
+
+      box.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 45) showAt(active + (dx < 0 ? 1 : -1));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!box.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeBox();
+        else if (e.key === 'ArrowLeft') showAt(active - 1);
+        else if (e.key === 'ArrowRight') showAt(active + 1);
+      });
+    })();
+  </script>
+  <script src="../assets/js/scroll-focus.js?v=20261204d"></script>
+  <script src="../assets/js/analytics.js?v=20261205b" defer></script>
+
+</body>
+</html>

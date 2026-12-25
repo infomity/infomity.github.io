@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    Content-Security-Policy is delivered via meta because GitHub Pages
+    cannot serve custom HTTP response headers. Directives unsupported in
+    meta (frame-ancestors, report-uri, sandbox) are intentionally omitted.
+    Update this block in the four site pages together if the policy changes.
+    This app privacy page intentionally loads no analytics and has a stricter policy.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — PassHint Sync | Infomity</title>
+  <meta name="description" content="Privacy policy for PassHint Sync (io.github.infomity.passhintsync), Android app and browser extension, by Infomity.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://infomity.github.io/passhintsync/privacy/" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Dark-first obsidian luxury palette (ZeBeyond Design System) */
+      --bg-color: #07090e;
+      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+                     radial-gradient(circle at 100% 20%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+                     radial-gradient(circle at 0% 50%, rgba(99, 102, 241, 0.04) 0%, transparent 40%);
+      --card-bg: rgba(15, 20, 31, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-hover: rgba(16, 185, 129, 0.35);
+      --text-color: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-color: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --tag-bg: rgba(255, 255, 255, 0.04);
+      --tag-border: rgba(255, 255, 255, 0.08);
+      --navbar-bg: rgba(7, 9, 14, 0.25);
+      --navbar-border: rgba(255, 255, 255, 0.10);
+      --navbar-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.05) 0%, transparent 60%),
+                     radial-gradient(circle at 100% 20%, rgba(6, 182, 212, 0.04) 0%, transparent 50%);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-border: #d7e0ec;
+      --card-border-hover: rgba(16, 185, 129, 0.5);
+      --text-color: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #5b6b82;
+      --accent-color: #047857;
+      --accent-glow: rgba(5, 150, 105, 0.15);
+      --tag-bg: #f1f5f9;
+      --tag-border: #e2e8f0;
+      --navbar-bg: rgba(255, 255, 255, 0.62);
+      --navbar-border: rgba(15, 23, 42, 0.14);
+      --navbar-shadow: 0 8px 30px -8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-color);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    [data-theme="light"] body::before {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+    }
+
+    /* Floating Top Bar */
+    .topbar-wrapper {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      max-width: 860px;
+      margin: 1rem auto 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .topbar-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--navbar-bg);
+      backdrop-filter: blur(8px) saturate(140%);
+      -webkit-backdrop-filter: blur(8px) saturate(140%);
+      border: 1px solid var(--navbar-border);
+      border-radius: 9999px;
+      padding: 0.6rem 1.25rem;
+      box-shadow: var(--navbar-shadow);
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      color: var(--text-color);
+      background: var(--tag-bg);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-color);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      box-shadow: 0 0 8px var(--accent-color);
+    }
+
+    .theme-toggle-btn {
+      background: var(--tag-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-color);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent-color);
+      transform: rotate(15deg);
+    }
+
+    /* Document Container */
+    .doc-container {
+      max-width: 860px;
+      margin: 2rem auto 5rem auto;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Plain content wrapper (no outer card) so text uses the full page width */
+    .doc-card {
+      background: none;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .doc-header {
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin: 1rem 0 0.5rem 0;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-theme="light"] .gradient-text {
+      background: linear-gradient(135deg, #0f172a 0%, #334155 70%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .meta-tag {
+      font-size: 0.8rem;
+      background: var(--tag-bg);
+      border: 1px solid var(--card-border);
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .summary-callout {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-left: 4px solid var(--accent-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 2.25rem 0;
+      box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.15);
+    }
+
+    .summary-callout h3 {
+      margin: 0 0 0.5rem 0;
+      color: var(--accent-color);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .summary-item {
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .summary-item strong {
+      color: var(--text-color);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1rem 0;
+      color: var(--text-color);
+      letter-spacing: -0.01em;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 0.5rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin: 0 0 1.25rem 0;
+      line-height: 1.75;
+    }
+
+    ul {
+      color: var(--text-secondary);
+      padding-left: 1.5rem;
+      margin: 0 0 1.5rem 0;
+      line-height: 1.8;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    strong {
+      color: var(--text-color);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--tag-bg);
+      border: 1px solid var(--card-border);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      color: var(--accent-color);
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .doc-footer {
+      border-top: 1px solid var(--card-border);
+      padding-top: 2rem;
+      margin-top: 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .topbar-wrapper {
+        padding: 0 0.75rem;
+      }
+      .topbar-container {
+        padding: 0.5rem 0.85rem;
+      }
+      .status-badge {
+        display: none;
+      }
+      .doc-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .doc-container {
+        padding: 0 1rem;
+        margin: 1.5rem auto 3.5rem auto;
+      }
+      h1 {
+        font-size: 1.85rem;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Minimal Floating Navigation Bar -->
+  <header class="topbar-wrapper">
+    <div class="topbar-container">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <a href="../../" class="btn-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Infomity Studio</span>
+        </a>
+        <span style="color: var(--text-muted);">&bull;</span>
+        <a href="../" class="btn-nav">
+          <span>PassHint Sync</span>
+        </a>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>Encrypted Sync</span>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Document Container -->
+  <main class="doc-container">
+    <article class="doc-card">
+      <header class="doc-header">
+        <h1 class="gradient-text">Privacy Policy</h1>
+        <p>Privacy policy for the <strong>PassHint Sync</strong> Android app and browser extension, published by <strong>Infomity</strong>.</p>
+        <div class="meta-tags">
+          <span class="meta-tag"><strong>Package:</strong> io.github.infomity.passhintsync</span>
+          <span class="meta-tag"><strong>Effective Date:</strong> December 25, 2026</span>
+        </div>
+      </header>
+      <p>PassHint Sync helps you remember which password you used on a site. We run no server and receive none of your data.</p>
+      <h2>What is stored on your device</h2>
+      <p>Website, login id, masked password hint, tags, notes, favorite mark and timestamps. The Android app keeps them in an encrypted database protected by the Android Keystore. The app can also allow a full, unmasked hint; such an entry stays on the phone.</p>
+      <h2>Google Drive sync (optional)</h2>
+      <p>If you turn it on, the website, domain, login id, masked hint, tags, favorite mark, timestamps and random entry ids are encrypted on your device (AES-256-GCM, key derived from your sync passphrase) and stored in a hidden app folder in your own Google Drive. Notes, last-used time and entries without a properly masked hint are not uploaded. We cannot read this data and cannot recover your passphrase. The app requests only access to its own app folder (<code>drive.appdata</code>). Your passphrase is not stored. If you switch on "Remember on this phone" (Android, off by default), the derived key is stored encrypted using the Android Keystore. Google handles sign-in and storage under Google's privacy policy.</p>
+      <p>Use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+      <h2>Browser extension</h2>
+      <p>The extension keeps your entries in the browser's local storage, encrypted with a key derived from your passphrase. The key is held in memory until the extension locks or the browser closes. It never reads password fields. Offering to save a sign-in is optional and needs your permission for site access: the extension then reads the site address and the login id you type on a sign-in form. A login id waiting for the password step is held in memory and is unusable after 5 minutes. Sites you choose never to save are stored as hashes. It connects only to Google's API hosts.</p>
+      <h2>Data we collect</h2>
+      <p>None: no analytics, advertising, tracking or crash reporting of our own.</p>
+      <h2>Other features</h2>
+      <p>Encrypted backup and import use files you choose. Sharing text to the app pre-fills the website field. Copied values are cleared from the clipboard after a delay you can change.</p>
+      <h2>Deleting your data</h2>
+      <p>Delete entries in the app (they stay in Trash for 30 days). Uninstalling removes local data but not the Drive copy or backup files. To remove the Drive copy, use the extension's "Delete Drive copy only", or Google Drive on the web: Settings &gt; Manage apps &gt; PassHint Sync &gt; Delete hidden app data. Delete backup files yourself.</p>
+      <h2>Children</h2>
+      <p>The app is not directed at children.</p>
+      <h2>Changes and contact</h2>
+      <p>Updates are posted at this address with a new date. Email: <a href="mailto:infomity.inc@gmail.com">infomity.inc@gmail.com</a></p>
+      <footer class="doc-footer">
+        <div>&copy; 2026 Infomity. All rights reserved.</div>
+        <div style="display: flex; gap: 1rem;">
+          <a href="./privacy.txt" target="_blank">Raw Plain Text Policy</a>
+          <a href="../../">Infomity Studio</a>
+          <a href="../">PassHint Sync App</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+
+    function updateThemeIcon() {
+      if (html.getAttribute('data-theme') === 'light') {
+        if (themeIcon) themeIcon.textContent = '☀️';
+      } else {
+        if (themeIcon) themeIcon.textContent = '🌙';
+      }
+    }
+    updateThemeIcon();
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        if (html.getAttribute('data-theme') === 'light') {
+          html.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          html.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+        }
+        updateThemeIcon();
+      });
+    }
+  </script>
+
+</body>
+</html>
+
