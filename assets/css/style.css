@@ -2013,3 +2013,9 @@ html.has-scroll-focus .phone-mockup-frame.is-fullscreen {
     transform: none;
   }
 }
+
+/* Long top menus wrap to a second row on desktop instead of overflowing the capsule */
+@media (min-width: 1161px) {
+  .navbar-links { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: center; }
+  .navbar-container { border-radius: 30px; gap: 0.5rem; }
+}
