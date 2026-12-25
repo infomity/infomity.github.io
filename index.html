@@ -356,6 +356,7 @@
           <div class="tech-tags"><span class="tech-tag">Android</span><span class="tech-tag">Encrypted</span><span class="tech-tag">Drive Sync</span></div>
           <div class="app-actions" style="flex-wrap: wrap;">
             <a href="./passhintsync/" class="btn-glow btn-sm" style="flex: 1; min-width: 130px;">Explore Showcase &rarr;</a>
+            <button type="button" class="btn-glass btn-sm play-soon" style="display: inline-flex; align-items: center; gap: 0.35rem; font-family: inherit; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.41 2.41 0 01-.61-1.614V3.428c0-.62.226-1.19.609-1.614zm11.605 11.608l2.259 2.258-12.02 6.94 9.761-9.198zm0-2.844L5.453 1.38l12.02 6.94-2.259 2.258zm1.436 1.422l3.414 1.972a1.88 1.88 0 010 3.256l-3.414 1.972-2.348-2.348 2.348-2.852z"/></svg><span>Play Store</span></button>
             <a href="./passhintsync/privacy/" class="btn-glass btn-sm">Privacy</a>
           </div>
         </article>
@@ -844,5 +845,18 @@
   <script src="./assets/js/scroll-focus.js?v=20261204d"></script>
   <script src="./assets/js/analytics.js?v=20261205b" defer></script>
 
+  <div id="soonToast" role="status" style="position: fixed; left: 50%; bottom: 2rem; transform: translateX(-50%); z-index: 1000; background: #0f172a; color: #f8fafc; border: 1px solid #10b981; border-radius: 9999px; padding: 0.7rem 1.25rem; font-size: 0.92rem; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.25s;"></div>
+  <script>
+    (function() {
+      const toast = document.getElementById('soonToast');
+      let timer;
+      document.querySelectorAll('.play-soon').forEach(b => b.addEventListener('click', () => {
+        toast.textContent = 'Coming soon to Google Play';
+        toast.style.opacity = '1';
+        clearTimeout(timer);
+        timer = setTimeout(() => { toast.style.opacity = '0'; toast.textContent = ''; }, 2500);
+      }));
+    })();
+  </script>
 </body>
 </html>
