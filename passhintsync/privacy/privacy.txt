@@ -15,7 +15,9 @@ If you turn it on, the website, domain, login id, masked hint, tags, favorite ma
 Use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.
 
 ## Browser extension
-The extension keeps your entries in the browser's local storage, encrypted with a key derived from your passphrase. The key is held in memory until the extension locks or the browser closes. It never reads password fields. Offering to save a sign-in is optional and needs your permission for site access: the extension then reads the site address and the login id you type on a sign-in form. A login id waiting for the password step is held in memory and is unusable after 5 minutes. Sites you choose never to save are stored as hashes. It connects only to Google's API hosts.
+Before it reads or stores anything about you, the extension shows what it handles and asks you to agree. It keeps your entries in the browser's local storage, encrypted with a key derived from your passphrase. The key is held in memory until the extension locks or the browser closes. When you open the extension, it reads the address of the current tab to show that site's hints; it keeps no browsing history. It never reads password fields. Offering to save a sign-in is optional and needs your permission for site access: the extension then reads the site address and the login id you type on a sign-in form. A login id waiting for the password step, or waiting for you to save it, is held in memory and is unusable after 5 minutes. Sites you choose never to save are stored as hashes. It connects only to Google's API hosts. Removing the extension deletes its local data.
+
+The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. We do not sell your data, use it for advertising or credit decisions, or transfer it to anyone; no person at Infomity can read it.
 
 ## Data we collect
 None: no analytics, advertising, tracking or crash reporting of our own.
