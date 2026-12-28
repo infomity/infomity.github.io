@@ -1,6 +1,6 @@
 PRIVACY POLICY — BANGLA KEYBOARD
 =================================
-Last Updated: December 15, 2026
+Last Updated: December 28, 2026
 
 Application: Bangla Keyboard
 Package Name: com.infomity.banglakeyboard
@@ -78,7 +78,6 @@ app storage on your device (outside the fields listed in section 2):
   keyboard theme and key height
 - Your last selected language mode (Bangla or English)
 - Your recently used emoji (up to 24)
-- A small generated key-click sound file in the app cache
 
 This data remains strictly on your device and is permanently removed if you
 uninstall the app. Automatic cloud backups of application data are explicitly
