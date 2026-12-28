@@ -75,7 +75,7 @@ app storage on your device (outside the fields listed in section 2):
 - Your settings: number row, Bangla digits, key vibration, key sound, key
   preview bubble, next-word suggestions, double-space full stop, English
   auto-correct, long-press symbols and hints, symbol layout,
-  keyboard theme (system, light or dark) and key height
+  keyboard theme and key height
 - Your last selected language mode (Bangla or English)
 - Your recently used emoji (up to 24)
 - A small generated key-click sound file in the app cache

@@ -128,7 +128,7 @@
 
     <header style="margin-bottom: 2.5rem;">
       <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
-        <span class="version-badge">v1.0.72</span>
+        <span class="version-badge">v1.0.97</span>
         <span class="version-badge" style="background: var(--badge-source-bg); color: var(--badge-source-fg); border-color: var(--badge-source-border);">Open Source</span>
         <span class="version-badge" style="background: var(--badge-release-bg); color: var(--badge-release-fg); border-color: var(--badge-release-border);">Zero Network</span>
       </div>
@@ -246,7 +246,7 @@
         <li><strong>Long-press <code>☺</code></strong> → opens Android system keyboard picker (switch to Gboard, Samsung, etc.)</li>
       </ul>
 
-      <h3>5. Number Row (Optional, Live Toggle)</h3>
+      <h3>5. Number Row (On by Default, Live Toggle)</h3>
       <ul>
         <li>Setup → <em>Show number row</em> → adds <code>1–0</code> above letters on <strong>every page</strong></li>
         <li>Keys keep their size; keyboard height <strong>never changes</strong> between pages</li>
@@ -271,7 +271,7 @@
           <tr><td>Roman fallback chip</td><td>Type unknown word</td><td>Your exact Roman text appears as 3rd suggestion (e.g. <code>hissain</code> → <code>hissain</code> chip)</td></tr>
           <tr><td>Doubled letters</td><td><code>bhallo</code>, <code>tumii</code>, <code>guloo</code></td><td>Still finds <code>ভালো</code>, <code>তুমি</code>, <code>গুলো</code></td></tr>
           <tr><td>Backtick separator</td><td><code>kor</code> vs <code>ko`r</code></td><td><code>kor</code> = কর (conjunct), <code>ko`r</code> = কোর (separated)</td></tr>
-          <tr><td>English auto-correct (optional)</td><td>Setup → <em>auto-correct</em> (off by default), then Space or punctuation in English mode</td><td>Fixes confident typos and neighbour-key slips (<code>hoq</code> → <code>how</code>, <code>thw</code> → <code>the</code>). One Backspace undoes it and that word is not corrected again. Skipped in password, URL, e-mail and terminal fields.</td></tr>
+          <tr><td>English auto-correct (optional)</td><td>On by default (Setup → <em>auto-correct</em>): Space or punctuation in English mode</td><td>Fixes confident typos and neighbour-key slips (<code>hoq</code> → <code>how</code>, <code>thw</code> → <code>the</code>). One Backspace undoes it and that word is not corrected again. Skipped in password, URL, e-mail and terminal fields.</td></tr>
           <tr><td>Auto-space take-back</td><td>Pick a chip, then type <code>. , ! ? ; :</code> or <code>।</code></td><td>The space the chip added is removed so punctuation sits next to the word</td></tr>
         </tbody>
       </table>
@@ -280,10 +280,10 @@
       <table>
         <thead><tr><th>Setting</th><th>Options</th><th>Live Preview</th></tr></thead>
         <tbody>
-          <tr><td>Theme</td><td>Light / Dark / System</td><td>Instant</td></tr>
+          <tr><td>Theme</td><td>System, 9 light themes, 9 dark themes</td><td>Instant</td></tr>
           <tr><td>Key height</td><td>Small / Normal / Tall</td><td>Instant</td></tr>
           <tr><td>Key preview bubble</td><td>On / Off</td><td>Instant</td></tr>
-          <tr><td>Key click sound</td><td>On / Off</td><td>Synthesized in-app (works even if system touch sounds off)</td></tr>
+          <tr><td>Key click sound</td><td>On / Off</td><td>Quiet system keypress sound; muted in silent and vibrate modes</td></tr>
           <tr><td>Haptics</td><td>Light tick (API 27+ <code>KEYBOARD_RELEASE</code>)</td><td>Respects system intensity</td></tr>
         </tbody>
       </table>
@@ -402,7 +402,7 @@ cd bangla-keyboard
           <tr><td>Keyboard doesn't appear in list</td><td>Reboot device; some OEMs need restart after first IME install</td></tr>
           <tr><td>Suggestions look wrong</td><td>Tap the correct chip once — engine learns for this session</td></tr>
           <tr><td>Number row missing</td><td>Setup → enable <em>Show number row</em> (applies instantly)</td></tr>
-          <tr><td>English auto-correct doesn't act</td><td>It is off by default: Setup → turn on the auto-correct switch. It only acts on Space/punctuation in English mode and never on words it knows or that you undid before.</td></tr>
+          <tr><td>English auto-correct doesn't act</td><td>Check that the auto-correct switch in Setup is on (it is by default). It only acts on Space/punctuation in English mode and never on words it knows or that you undid before.</td></tr>
           <tr><td>Bangla digits not showing</td><td>Setup → enable <em>Use Bangla digits</em> (requires number row ON)</td></tr>
           <tr><td>Physical keyboard types English in Bangla mode</td><td>Check Setup → <em>Hardware keyboard</em> is enabled (default ON in release)</td></tr>
           <tr><td>TalkBack doesn't announce keys</td><td>Ensure TalkBack is ON <em>before</em> opening keyboard; some OEMs need accessibility service restart</td></tr>

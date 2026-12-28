@@ -6,11 +6,11 @@
 - **Brand Identity**: Obsidian dark aesthetic, zero telemetry, edge-native compute, complete user sovereignty, zero ads/trackers.
 
 ## Current Status
-- **Bengal Keyboard**: Live on Google Play (`com.infomity.banglakeyboard`, v1.0.72; showcase badge and tutorial badge updated 2026-12-12, plus one sentence on optional English auto-correct in the phonetic card).
+- **Bengal Keyboard**: Live on Google Play (`com.infomity.banglakeyboard`, v1.0.97 per owner 2026-12-28; page, tutorial and What's new updated 2026-12-28).
   - Play Store URL: `https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard`
   - Showcase: `https://infomity.github.io/bangla-keyboard/`
   - Privacy Policy: `https://infomity.github.io/bangla-keyboard/privacy/`
-- **Airgap Keyboard**: Live on Google Play (`io.github.infomity.airgapkeyboard`, v0.1.7 Production; page and catalog card updated 2026-12-20 from "coming soon" to live, with a "What's new in 0.1.7" section).
+- **Airgap Keyboard**: Live on Google Play (`io.github.infomity.airgapkeyboard`, v0.1.18 per owner 2026-12-28; page and What's new updated 2026-12-28).
   - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.airgapkeyboard`
   - Showcase: `https://infomity.github.io/airgap-keyboard/`
   - Privacy Policy: `https://infomity.github.io/airgap-keyboard/privacy/` (synced 2026-12-20 with the app's `PRIVACY_POLICY.md`: adaptive-touch text removed, next-word list added, button name is "Reset learned words")
