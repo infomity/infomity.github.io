@@ -6,7 +6,7 @@
 - **Brand Identity**: Obsidian dark aesthetic, zero telemetry, edge-native compute, complete user sovereignty, zero ads/trackers.
 
 ## Current Status
-- **Bengal Keyboard**: Live on Google Play (`com.infomity.banglakeyboard`, v1.0.97 per owner 2026-12-28; page, tutorial and What's new updated 2026-12-28).
+- **Bengal Keyboard**: Live on Google Play (`com.infomity.banglakeyboard`, v1.0.98 per owner 2026-12-29; page, tutorial and What's new updated 2026-12-29).
   - Play Store URL: `https://play.google.com/store/apps/details?id=com.infomity.banglakeyboard`
   - Showcase: `https://infomity.github.io/bangla-keyboard/`
   - Privacy Policy: `https://infomity.github.io/bangla-keyboard/privacy/`
@@ -53,7 +53,6 @@
 - Light/dark contrast rework (2026-12-07): all shipped-token text pairings computed >=4.5:1 in light (pill 6.78, primary 5.48-7.68, badges 6.37-8.06, muted 5.19-5.43) and dark primary 5.83-7.69; CSS braces balanced (257); verified visually via headless Edge screenshots at 1600px in both themes (light catalog cards/badges/filter pills readable; phone widths <500px remain unverifiable headless, as before).
 
 ## Next Actions / Open Items
-2026-12-29: Bangla 1.0.98 promoted, but the public Play page still showed 1.0.97. The page lists 1.0.98 as "rolling out". Once live: badge and tutorial to v1.0.98, drop that wording.
 2026-12-28 (owner approved): `.hero-cta` phone layout published (css `?v=20261228a`); Bangla privacy no longer claims a generated sound file; tutorial lost the "Open Source" badge, source-build steps and GitHub repo/issue links because `infomity/bangla-keyboard` is private.
 PassHint Sync Play button + coming-soon toast (`.play-soon`, `#soonToast`; showcase and home card) pushed with owner approval and verified live 2026-12-25 (02408df). When public, swap both for real Play links.
 PassHint Sync menu/footer links + desktop menu wrap (css `?v=20261225a`) pushed and live 2026-12-25 (owner approved).
