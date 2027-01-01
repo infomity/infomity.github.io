@@ -18,7 +18,7 @@
   - Play Store URL: `https://play.google.com/store/apps/details?id=io.github.infomity.remogent`
   - Showcase: `https://infomity.github.io/remogent/`
   - Privacy Policy: `https://infomity.github.io/remogent/privacy/`
-- **PassHint**: LIVE on Google Play (v0.2.2, package `io.github.infomity.passhint`). Showcase and home card have Play links (2027-01-01, committed, push pending owner approval).
+- **PassHint**: LIVE on Google Play (v0.2.2, package `io.github.infomity.passhint`). Showcase and home card have Play links (pushed and verified live 2027-01-01).
   - Showcase: `https://infomity.github.io/passhint/`
   - Privacy Policy: `https://infomity.github.io/passhint/privacy/` (mirrors `E:\hissain\github\MyPassManager\PRIVACY_POLICY.md`, which is the source copy)
 - **Deployment State**: Deployed to GitHub Pages (`origin/main`).
